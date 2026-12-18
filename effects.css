@@ -41,7 +41,7 @@
   transition: opacity 0.5s ease;
 }
 
-body > *:not(#webgl-3d-canvas):not(.fx-cursor-dot):not(.fx-cursor-ring):not(#fx-scroll-progress):not(.fx-3d-hud) {
+body > *:not(#webgl-3d-canvas):not(.fx-cursor-dot):not(.fx-cursor-ring):not(#fx-scroll-progress):not(.fx-3d-hud):not(#cert-lightbox-modal) {
   position: relative;
   z-index: 1;
 }

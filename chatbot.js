@@ -1494,6 +1494,44 @@ class PortfolioChatbot {
 
             "projects": [
                 {
+                    "name": "SevaPath – Guided Preparation for Aadhaar Correction Visits",
+                    "description": "Data-driven civic-tech guidance platform built for IIT Madras BSMS4002 (GP1 24/25, GP2 25/25) helping citizens prepare exact documents before Aadhaar Seva Kendra visits.",
+                    "technologies": [
+                        "Design Thinking",
+                        "Civic Tech",
+                        "React",
+                        "Vercel"
+                    ],
+                    "status": "Live (https://sevapath-five.vercel.app)"
+                },
+
+                {
+                    "name": "Vision-Based Queue Analytics System",
+                    "description": "Automated YOLOv8 person detection and multi-object tracking system estimating queue metrics from CCTV feeds (93.3% mAP@0.5; evaluated on ShanghaiTech) with a live Streamlit/Flask dashboard.",
+                    "technologies": [
+                        "Python",
+                        "YOLOv8",
+                        "OpenCV",
+                        "Streamlit",
+                        "Deep Learning"
+                    ],
+                    "status": "Completed (B.Tech Major Project)"
+                },
+
+                {
+                    "name": "EventFlow – Rental Operations Platform",
+                    "description": "Scalable monorepo operations platform managing 18+ database tables, 12+ type-safe oRPC routers, Drizzle ORM, RBAC via Better Auth, and 114 Vitest tests.",
+                    "technologies": [
+                        "React 19",
+                        "Tailwind v4",
+                        "Bun",
+                        "oRPC",
+                        "Drizzle ORM"
+                    ],
+                    "status": "Completed (IITM BSc Capstone)"
+                },
+
+                {
                     "name": "Visual Question Answering System",
                     "description": "Deep learning based Visual Question Answering system for image and video inputs using BLIP, with a Flask backend.",
                     "technologies": [
@@ -1633,8 +1671,8 @@ class PortfolioChatbot {
                 {
                     "degree": "BS in Data Science & Applications",
                     "school": "Indian Institute of Technology Madras",
-                    "year": "2024 - 2026",
-                    "status": "In progress",
+                    "year": "Jan 2024 - Dec 2026",
+                    "status": "BSc Completed (Sep 2026, 126 credits); completing final 16 credits (142 total) in 3 years",
                     "cgpa": "7.24"
                 },
 
@@ -1673,8 +1711,8 @@ class PortfolioChatbot {
             "achievements": [
                 "B.Tech in Computer Engineering from Jamia Millia Islamia with CPI 8.39/10",
                 "Pursuing M.Tech in Computer Engineering with focus on AI & ML at Jamia Millia Islamia",
-                "Pursuing BS in Data Science & Applications from IIT Madras",
-                "Qualified GATE CS&IT 2025",
+                "Completing 142-credit IIT Madras BS in Data Science & Applications in 3 years (2024-2026); BSc Course Completion Certificate awarded Sep 2026; Ram Shriram CSR Scholar",
+                "Qualified GATE 2026 DA (AIR 4412, Score 442), GATE 2026 CS (AIR 5633, Score 533), and GATE 2025 CS (AIR 19312, Score 364)",
                 "Qualified JEE Advanced 2022",
                 "Published technical courses on Udemy"
             ]

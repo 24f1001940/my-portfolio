@@ -1686,508 +1686,651 @@
 
   const certifications = [
     {
-      title:
-        'R Programming - R Programming Language Beginners to Pro',
+      title: 'BSc in Programming and Data Science (Course Completion)',
+      issuer: 'IIT Madras',
+      issued: 'Sep 2026',
+      category: 'IIT Madras',
+      credential_id: '24F1001940',
+      image: 'images/certificates/iitm-bsc-2026.jpg',
+      skills: ['Data Science', 'Machine Learning', 'Full-Stack Development', 'Statistical Computing']
+    },
+    {
+      title: 'Foundation: Introduction to LangChain - Python',
+      issuer: 'LangChain Academy',
+      issued: 'Aug 2026',
+      category: 'AI & Cloud',
+      credential_id: 'e1af5flwcy',
+      image: 'images/certificates/langchain-python-2026.jpg',
+      skills: ['LangChain', 'LangGraph', 'Agentic AI', 'Python']
+    },
+    {
+      title: 'GATE 2026 — Data Science and Artificial Intelligence (DA)',
+      issuer: 'IIT Guwahati (GATE / NCB)',
+      issued: 'Mar 2026',
+      category: 'GATE',
+      credential_id: 'DA26S83040095 | AIR 4412 | Score 442',
+      image: 'images/certificates/gate-2026-da.jpg',
+      skills: ['Machine Learning', 'Probability & Statistics', 'Linear Algebra', 'AI']
+    },
+    {
+      title: 'GATE 2026 — Computer Science and Information Technology (CS)',
+      issuer: 'IIT Guwahati (GATE / NCB)',
+      issued: 'Mar 2026',
+      category: 'GATE',
+      credential_id: 'CS26S33040107 | AIR 5633 | Score 533',
+      image: 'images/certificates/gate-2026-cs.jpg',
+      skills: ['Algorithms', 'Operating Systems', 'DBMS', 'Computer Networks']
+    },
+    {
+      title: 'Diploma in Data Science (Provisional Certificate)',
+      issuer: 'IIT Madras',
+      issued: 'Sep 2025',
+      category: 'IIT Madras',
+      credential_id: '24F1001940',
+      image: 'images/certificates/iitm-diploma-ds-2025.jpg',
+      skills: ['Machine Learning Foundations', 'ML Techniques', 'ML Practice', 'BDM']
+    },
+    {
+      title: 'Diploma in Programming (Provisional Certificate)',
+      issuer: 'IIT Madras',
+      issued: 'Sep 2025',
+      category: 'IIT Madras',
+      credential_id: '24F1001940',
+      image: 'images/certificates/iitm-diploma-prog-2025.jpg',
+      skills: ['MAD I & II', 'DBMS', 'PDSA', 'System Commands', 'Java']
+    },
+    {
+      title: 'R Programming - R Programming Language Beginners to Pro',
       issuer: 'Udemy',
       issued: 'Jun 2025',
-      credential_id:
-        'UC-96714476-5206-430e-b69e-dd1c8da8caa9',
-      skills: [
-        'R (Programming Language)',
-        'Data Analysis',
-        'Data Visualization',
-        'Statistical Programming'
-      ]
+      category: 'Dev & Simulations',
+      credential_id: 'UC-96714476-5206-430e-b69e-dd1c8da8caa9',
+      image: 'images/certificates/udemy-r-programming-2025.jpg',
+      skills: ['R (Programming Language)', 'Data Analysis', 'Data Visualization']
     },
     {
-      title:
-        'Blockchain and its Applications',
-      issuer: 'NPTEL',
+      title: '2025 R Programming Bootcamp for Absolute Beginners',
+      issuer: 'Udemy',
+      issued: 'Jun 2025',
+      category: 'Dev & Simulations',
+      credential_id: 'UC-a9096d27-adeb-4de9-ba39-bc1c99dd695a',
+      image: 'images/certificates/udemy-r-bootcamp-2025.jpg',
+      skills: ['R (Programming Language)', 'Statistical Computing']
+    },
+    {
+      title: 'SQL (Intermediate)',
+      issuer: 'HackerRank',
       issued: 'May 2025',
-      credential_id:
-        'NPTEL25CS08S553703455',
-      skills: [
-        'Blockchain'
-      ]
+      category: 'Dev & Simulations',
+      credential_id: '82F37102B2B3',
+      image: 'images/certificates/hackerrank-sql-intermediate-2025.jpg',
+      skills: ['SQL', 'Joins & Subqueries', 'Aggregations']
     },
     {
-      title:
-        'Building LLM Applications With Prompt Engineering',
+      title: 'Building LLM Applications With Prompt Engineering',
       issuer: 'NVIDIA',
       issued: 'May 2025',
-      credential_id:
-        'v4rq1bLWQO-q2Ymc5WeYfw'
+      category: 'AI & Cloud',
+      credential_id: 'Ab-gYy8sTUOGKS6sGPpn6w',
+      image: 'images/certificates/nvidia-llm-prompt-2025.jpg',
+      skills: ['Large Language Models', 'Prompt Engineering', 'Generative AI']
     },
     {
-      title:
-        'DLA Piper - Global Cyber with Data Privacy Job Simulation',
-      issuer: 'Forage',
+      title: 'MLOps Tools: MLflow and Hugging Face',
+      issuer: 'Duke University (Coursera)',
       issued: 'May 2025',
-      credential_id:
-        'jPdQR9hkxZi2xnByu'
+      category: 'AI & Cloud',
+      credential_id: '0ZHYY4CD861B',
+      image: 'images/certificates/duke-mlops-tools-2025.jpg',
+      skills: ['MLflow', 'Hugging Face', 'MLOps']
     },
     {
-      title:
-        'Foundations of AI and Machine Learning',
-      issuer: 'Coursera',
+      title: 'MLOps | Machine Learning Operations',
+      issuer: 'Duke University (Coursera)',
       issued: 'May 2025',
-      credential_id:
-        '6UGSKTVUYF21'
+      category: 'AI & Cloud',
+      credential_id: 'JUBMWZWC9X30',
+      image: 'images/certificates/duke-mlops-2025.jpg',
+      skills: ['MLOps', 'Microsoft Azure']
     },
     {
-      title:
-        'Fundamentals of digital marketing',
-      issuer:
-        'Google Digital Garage',
-      issued: 'May 2025',
-      credential_id:
-        '385511428'
-    },
-    {
-      title:
-        'Google AI Essentials',
-      issuer: 'Coursera',
-      issued: 'May 2025',
-      skills: [
-        'Artificial Intelligence (AI)',
-        'Machine Learning',
-        'Prompt Engineering',
-        'Emerging Technologies',
-        'Generative AI',
-        'Data Ethics',
-        'Critical Thinking',
-        'Strategic Thinking'
-      ]
-    },
-    {
-      title:
-        'Google IT Support',
-      issuer: 'Google',
-      issued: 'May 2025',
-      credential_id:
-        'L6N954SVI6KW'
-    },
-    {
-      title:
-        'Introducing Generative AI with AWS',
+      title: 'Introducing Generative AI with AWS',
       issuer: 'Udacity',
       issued: 'May 2025',
-      credential_id:
-        'e443737a-3c52-11f0-b3a3-e7d3d7b94855',
-      skills: [
-        'Machine Learning',
-        'Prompt Engineering'
-      ]
+      category: 'AI & Cloud',
+      credential_id: 'e443737a-3c52-11f0-b3a3-e7d3d7b94855',
+      image: 'images/certificates/udacity-genai-aws-2025.jpg',
+      skills: ['Generative AI', 'AWS', 'Prompt Engineering']
     },
     {
-      title:
-        'MLOps | Machine Learning Operations',
-      issuer: 'Duke University',
+      title: 'Google AI Essentials',
+      issuer: 'Google (Coursera)',
       issued: 'May 2025',
-      credential_id:
-        'JUBMWZWC9X30',
-      skills: [
-        'Microsoft Azure'
-      ]
+      category: 'AI & Cloud',
+      credential_id: 'TFB2BUAGEOGZ',
+      image: 'images/certificates/google-ai-essentials-2025.jpg',
+      skills: ['Artificial Intelligence (AI)', 'Prompt Engineering', 'Generative AI', 'Data Ethics']
     },
     {
-      title:
-        'Practical Quantum Computing with IBM Qiskit for Beginners',
-      issuer: 'Packt',
+      title: 'Accelerate Your Job Search with AI',
+      issuer: 'Google (Coursera)',
       issued: 'May 2025',
-      credential_id:
-        'TMC5KZ0ILM1T',
-      skills: [
-        'Theoretical Computer Science',
-        'Jupyter',
-        'Physics',
-        'Computer Science',
-        'Cryptography'
-      ]
+      category: 'AI & Cloud',
+      credential_id: 'P0Y1J8V51J3P',
+      image: 'images/certificates/google-job-ai-2025.jpg',
+      skills: ['Applied AI', 'Productivity']
     },
     {
-      title:
-        'Prompt Engineering for Everyone (Tool-Agnostic)',
-      issuer: 'Udemy',
+      title: 'Foundations of AI and Machine Learning',
+      issuer: 'Coursera',
       issued: 'May 2025',
-      credential_id:
-        'UC-11de9d0e-6396-4463-ad2e-949a4a06d5a9',
-      skills: [
-        'Prompt Engineering'
-      ]
+      category: 'AI & Cloud',
+      credential_id: '6UGSKTVUYF21',
+      image: 'images/certificates/coursera-foundations-ai-2025.jpg',
+      skills: ['Machine Learning', 'Artificial Intelligence']
     },
     {
-      title:
-        'Quantum Algorithms and Cryptography',
+      title: 'Google IT Support',
+      issuer: 'Google (Coursera)',
+      issued: 'May 2025',
+      category: 'Dev & Simulations',
+      credential_id: 'L6N954SVI6KW',
+      image: 'images/certificates/google-it-support-2025.jpg',
+      skills: ['Networking', 'System Administration', 'Security']
+    },
+    {
+      title: 'Quantum Algorithms and Cryptography',
       issuer: 'NPTEL',
       issued: 'May 2025',
-      credential_id:
-        'NPTEL25CS61S653704198',
-      skills: [
-        'Quantum Computing',
-        'Quantum Mechanics',
-        'Cryptography',
-        'Quantum Algorithms'
-      ]
+      category: 'NPTEL',
+      credential_id: 'NPTEL25CS61S653704198',
+      image: 'images/certificates/nptel-quantum-crypto-2025.jpg',
+      skills: ['Quantum Computing', 'Quantum Mechanics', 'Cryptography', 'Quantum Algorithms']
     },
     {
-      title:
-        'Quantum Computing',
-      issuer: 'IBM',
+      title: 'Blockchain and its Applications',
+      issuer: 'NPTEL',
       issued: 'May 2025',
-      credential_id:
-        'PLAN-034A5530450D',
-      skills: [
-        'Quantum Computing',
-        'Quantum Algorithms'
-      ]
+      category: 'NPTEL',
+      credential_id: 'NPTEL25CS08S553703455',
+      skills: ['Blockchain', 'Distributed Systems']
     },
     {
-      title:
-        'Quantum Computing Fundamentals with Microsoft Azure Quantum',
+      title: 'Quantum Enigmas (Quantum Computing)',
+      issuer: 'IBM SkillsBuild',
+      issued: 'May 2025',
+      category: 'AI & Cloud',
+      credential_id: 'PLAN-034A5530450D',
+      image: 'images/certificates/ibm-quantum-2025.jpg',
+      skills: ['Quantum Computing', 'Quantum Algorithms']
+    },
+    {
+      title: 'Practical Quantum Computing with IBM Qiskit for Beginners',
+      issuer: 'Packt (Coursera)',
+      issued: 'May 2025',
+      category: 'AI & Cloud',
+      credential_id: 'TMC5KZ0ILM1T',
+      image: 'images/certificates/packt-qiskit-2025.jpg',
+      skills: ['Qiskit', 'Quantum Computing', 'Cryptography']
+    },
+    {
+      title: 'The Complete Quantum Computing Course for Beginners',
+      issuer: 'Packt (Coursera)',
+      issued: 'May 2025',
+      category: 'AI & Cloud',
+      credential_id: 'X75D12MNCYJ1',
+      image: 'images/certificates/packt-quantum-2025.jpg',
+      skills: ['Quantum Algorithms']
+    },
+    {
+      title: 'Quantum Kitchen: Cooking Up Concepts in Quantum Computing',
       issuer: 'Udemy',
       issued: 'May 2025',
-      credential_id:
-        'UC-50225f5e-4aba-4f10-8c57-8ef05a49645e',
-      skills: [
-        'Quantum Computing',
-        'Microsoft Azure'
-      ]
+      category: 'AI & Cloud',
+      credential_id: 'UC-e7e6c3e9-60c9-46f0-960b-420f54349acf',
+      image: 'images/certificates/udemy-quantum-kitchen-2025.jpg',
+      skills: ['Quantum Computing']
     },
     {
-      title:
-        'TCS iON Career Edge – Young Professional',
+      title: 'Quantum Computing Fundamentals with Microsoft Azure Quantum',
+      issuer: 'Udemy',
+      issued: 'May 2025',
+      category: 'AI & Cloud',
+      credential_id: 'UC-50225f5e-4aba-4f10-8c57-8ef05a49645e',
+      skills: ['Quantum Computing', 'Microsoft Azure']
+    },
+    {
+      title: 'Prompt Engineering for Everyone (Tool-Agnostic)',
+      issuer: 'Udemy',
+      issued: 'May 2025',
+      category: 'AI & Cloud',
+      credential_id: 'UC-11de9d0e-6396-4463-ad2e-949a4a06d5a9',
+      skills: ['Prompt Engineering']
+    },
+    {
+      title: 'TCS iON Career Edge – Young Professional',
       issuer: 'TCS iON',
       issued: 'May 2025',
-      credential_id:
-        '240640-28283315-1016',
-      skills: [
-        'Communication',
-        'Presentation Skills',
-        'Soft Skills',
-        'Resume Writing',
-        'Accounting',
-        'Artificial Intelligence (AI)',
-        'Time Management'
-      ]
+      category: 'Dev & Simulations',
+      credential_id: '240640-28283315-1016',
+      image: 'images/certificates/tcs-ion-career-edge-2025.jpg',
+      skills: ['Communication', 'Presentation Skills', 'Artificial Intelligence (AI)', 'Time Management']
     },
     {
-      title:
-        'The Complete Quantum Computing Course for Beginners',
-      issuer: 'Packt',
+      title: 'DLA Piper - Global Cyber with Data Privacy Job Simulation',
+      issuer: 'Forage',
       issued: 'May 2025',
-      credential_id:
-        'X75D12MNCYJ1',
-      skills: [
-        'Algorithms'
-      ]
+      category: 'Dev & Simulations',
+      credential_id: 'jPdQR9hkxZi2xnByu'
     },
     {
-      title:
-        'AWS Academy Graduate - AWS Academy Cloud Foundation',
-      issuer:
-        'Amazon Web Services (AWS)',
+      title: 'Fundamentals of Digital Marketing',
+      issuer: 'Google Digital Garage',
+      issued: 'May 2025',
+      category: 'Dev & Simulations',
+      credential_id: '385511428'
+    },
+    {
+      title: 'AWS Academy Graduate - AWS Academy Cloud Foundations',
+      issuer: 'Amazon Web Services (AWS)',
       issued: 'Apr 2025',
-      credential_id:
-        'https://www.credly.com/badges/dc780f93-7435-46e3-abd1-0d8e554deb9c/print',
-      skills: [
-        'AWS Pricing',
-        'AWS Architecture',
-        'AWS Cloud'
-      ]
+      category: 'AI & Cloud',
+      credential_id: 'https://www.credly.com/badges/dc780f93-7435-46e3-abd1-0d8e554deb9c/print',
+      image: 'images/certificates/aws-cloud-foundations.png',
+      skills: ['AWS Pricing', 'AWS Architecture', 'AWS Cloud']
     },
     {
-      title:
-        'Emotional Intelligence',
+      title: 'Introduction to Psychology (Elite - 64%)',
+      issuer: 'NPTEL (IIT Kanpur)',
+      issued: 'Apr 2025',
+      category: 'NPTEL',
+      credential_id: 'NPTEL25HS47S634100740',
+      image: 'images/certificates/nptel-psychology-2025.jpg',
+      skills: ['Cognitive Psychology', 'Behavioral Sciences']
+    },
+    {
+      title: 'Emotional Intelligence',
       issuer: 'NPTEL',
       issued: 'Apr 2025',
-      skills: [
-        'Emotional Intelligence',
-        'Self-awareness',
-        'Leadership',
-        'Decision-Making',
-        'Interpersonal Skills'
-      ]
+      category: 'NPTEL',
+      skills: ['Emotional Intelligence', 'Leadership', 'Decision-Making']
     },
     {
-      title:
-        'Introduction to Psychology',
-      issuer: 'NPTEL',
-      issued: 'Apr 2025',
-      skills: [
-        'Cognitive Psychology',
-        'Emotional Intelligence',
-        'Behavioral Sciences'
-      ]
+      title: 'GATE 2025 — Computer Science and Information Technology (CS)',
+      issuer: 'IIT Roorkee (GATE / NCB)',
+      issued: 'Mar 2025',
+      category: 'GATE',
+      credential_id: 'CS25S23047349 | AIR 19312 | Score 364',
+      image: 'images/certificates/gate-2025-cs.jpg',
+      skills: ['Algorithms', 'Data Structures', 'Computer Systems']
     },
     {
-      title:
-        'BCG - Data Science Job Simulation',
+      title: 'Postman API Fundamentals Student Expert',
+      issuer: 'Postman / Canvas Credentials',
+      issued: 'Mar 2025',
+      category: 'Dev & Simulations',
+      credential_id: '67cebd99193b202b45e8ad73',
+      image: 'images/certificates/postman-api-expert-2025.jpg',
+      skills: ['REST APIs', 'API Testing', 'Postman']
+    },
+    {
+      title: 'BCG - Data Science Job Simulation',
       issuer: 'Forage',
       issued: 'Mar 2025',
-      credential_id:
-        'PbsngJhxSy54qcKnw',
-      skills: [
-        'Object-Oriented Programming (OOP)'
-      ]
+      category: 'Dev & Simulations',
+      credential_id: 'PbsngJhxSy54qcKnw',
+      skills: ['Python', 'Data Science']
     },
     {
-      title:
-        'City of Moreton Bay - Entrepreneurship and Innovation Job Simulation',
+      title: 'Electronic Arts - Software Engineering Job Simulation',
       issuer: 'Forage',
       issued: 'Mar 2025',
-      credential_id:
-        'vJTkXhuaCxqxvrem8'
+      category: 'Dev & Simulations',
+      credential_id: 'FygqshTwePyXZ2LXs'
     },
     {
-      title:
-        'Electronic Arts - Software Engineering Job Simulation',
+      title: 'City of Moreton Bay - Entrepreneurship and Innovation Job Simulation',
       issuer: 'Forage',
       issued: 'Mar 2025',
-      credential_id:
-        'FygqshTwePyXZ2LXs'
+      category: 'Dev & Simulations',
+      credential_id: 'vJTkXhuaCxqxvrem8'
     },
     {
-      title:
-        'Postman API Fundamentals Student Expert',
-      issuer:
-        'Canvas Credentials (Badgr)',
-      issued: 'Mar 2025',
-      credential_id:
-        '67cebd99193b202b45e8ad73'
-    },
-    {
-      title:
-        'Hewlett Packard Enterprise - Software Engineering Job Simulation',
+      title: 'Hewlett Packard Enterprise - Software Engineering Job Simulation',
       issuer: 'Forage',
       issued: 'Dec 2024',
-      credential_id:
-        'Z9oxTFYocRxyg7rtk',
-      skills: [
-        'Spring Framework',
-        'Java'
-      ]
+      category: 'Dev & Simulations',
+      credential_id: 'Z9oxTFYocRxyg7rtk',
+      image: 'images/certificates/forage-hpe-se-2024.jpg',
+      skills: ['Spring Framework', 'Java']
     },
     {
-      title:
-        'Cloud Computing',
-      issuer:
-        'Google Developer Groups',
+      title: 'Cloud Computing',
+      issuer: 'Google Developer Groups',
       issued: 'Dec 2024',
-      skills: [
-        'Google Cloud Platform (GCP)',
-        'Cloud Computing'
-      ]
+      category: 'AI & Cloud',
+      skills: ['Google Cloud Platform (GCP)', 'Cloud Computing']
     },
     {
-      title:
-        'AI/ML for Geodata Analysis',
-      issuer:
-        'Indian Space Research Organisation (ISRO)',
+      title: 'Foundational Level in Programming and Data Science',
+      issuer: 'IIT Madras',
+      issued: 'Sep 2024',
+      category: 'IIT Madras',
+      credential_id: '24F1001940',
+      image: 'images/certificates/iitm-foundation-2024.jpg',
+      skills: ['Python', 'Statistics', 'Mathematics', 'Computational Thinking']
+    },
+    {
+      title: 'AI/ML for Geodata Analysis',
+      issuer: 'Indian Space Research Organisation (ISRO / IIRS)',
       issued: 'Aug 2024',
-      credential_id:
-        '4UTnw3WaNu',
-      skills: [
-        'Machine Learning'
-      ]
+      category: 'AI & Cloud',
+      credential_id: '4UTnw3WaNu',
+      image: 'images/certificates/isro-aiml-geodata-2024.jpg',
+      skills: ['Machine Learning', 'Geodata Analysis']
     },
     {
-      title:
-        'Data Visualisation: Empowering Business with Effective Insights',
+      title: 'National Space Day Quiz — Certificate of Participation',
+      issuer: 'ISRO & MyGov',
+      issued: 'Aug 2024',
+      category: 'Dev & Simulations',
+      image: 'images/certificates/isro-national-space-quiz.jpg',
+      skills: ['Space Science', 'Aerospace Awareness']
+    },
+    {
+      title: 'GenAI Job Simulation (BCG)',
       issuer: 'Forage',
       issued: 'Aug 2024',
-      credential_id:
-        'QL5QPegaNqcH6y7Ke'
+      category: 'AI & Cloud',
+      credential_id: 'QL5QPegaNqcH6y7Ke',
+      image: 'images/certificates/forage-bcg-genai-2024.jpg',
+      skills: ['Financial Analysis', 'Generative AI']
     },
     {
-      title:
-        'GenAI Job Simulation',
+      title: 'Getting Started with Artificial Intelligence',
+      issuer: 'IBM SkillsBuild',
+      issued: 'Aug 2024',
+      category: 'AI & Cloud',
+      credential_id: 'https://www.credly.com/badges/8cb38686-2628-46b6-afd2-a579741ccbeb/public_url',
+      image: 'images/certificates/ibm-ai-2024.png',
+      skills: ['Artificial Intelligence']
+    },
+    {
+      title: 'Data Visualisation: Empowering Business with Effective Insights',
       issuer: 'Forage',
       issued: 'Aug 2024',
-      credential_id:
-        'QL5QPegaNqcH6y7Ke'
+      category: 'Dev & Simulations',
+      credential_id: 'QL5QPegaNqcH6y7Ke'
     },
     {
-      title:
-        'Getting Started with Artificial Intelligence',
-      issuer:
-        'IBM SkillsBuild',
-      issued: 'Aug 2024',
-      credential_id:
-        'https://www.credly.com/badges/8cb38686-2628-46b6-afd2-a579741ccbeb/public_url'
-    },
-    {
-      title:
-        'Google Cloud Computing Foundations & Generative AI',
+      title: 'Google Cloud Computing Foundations & Generative AI',
       issuer: 'GDSC',
       issued: 'Feb 2024',
-      skills: [
-        'Machine Learning'
-      ]
+      category: 'AI & Cloud',
+      skills: ['Machine Learning', 'GCP']
     },
     {
-      title:
-        'Software Engineering Virtual Experience Program',
+      title: 'Software Engineering Virtual Experience Program (Wells Fargo)',
       issuer: 'Forage',
       issued: 'Aug 2023',
-      credential_id:
-        'QL5QPegaNqcH6y7Ke'
+      category: 'Dev & Simulations',
+      credential_id: 'QL5QPegaNqcH6y7Ke',
+      image: 'images/certificates/forage-wellsfargo-se-2023.jpg',
+      skills: ['Data Modeling', 'Software Engineering']
     }
   ];
 
   /* =========================================
-     RENDER CERTIFICATIONS
+     RENDER CERTIFICATIONS & LIGHTBOX MODAL
      ========================================= */
 
-  function renderCertifications() {
-    const container =
-      $(SELECTORS.certifications);
+  const CERT_CATEGORIES = [
+    'All',
+    'IIT Madras',
+    'GATE',
+    'AI & Cloud',
+    'NPTEL',
+    'Dev & Simulations'
+  ];
 
-    if (!container) {
-      return;
-    }
+  function ensureCertLightbox() {
+    let modal = document.getElementById('cert-lightbox-modal');
+    if (modal) return modal;
 
-    // Prevent duplicate rendering if this
-    // script is accidentally evaluated twice.
-    if (
-      container.dataset.rendered ===
-      'true'
-    ) {
-      return;
-    }
+    modal = document.createElement('div');
+    modal.id = 'cert-lightbox-modal';
+    modal.className = 'cert-modal';
+    modal.hidden = true;
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'cert-modal-title');
 
-    container.dataset.rendered =
-      'true';
+    const dialog = document.createElement('div');
+    dialog.className = 'cert-modal-dialog';
 
-    const fragment =
-      document.createDocumentFragment();
+    const header = document.createElement('div');
+    header.className = 'cert-modal-header';
 
-    certifications.forEach(cert => {
-      const card =
-        document.createElement(
-          'article'
-        );
+    const title = document.createElement('h3');
+    title.id = 'cert-modal-title';
+    title.className = 'cert-modal-title';
 
-      card.className =
-        'cert-card';
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'cert-modal-close';
+    closeBtn.setAttribute('aria-label', 'Close certificate preview');
+    closeBtn.textContent = '×';
 
-      const title =
-        document.createElement(
-          'h3'
-        );
+    header.append(title, closeBtn);
 
-      title.className =
-        'cert-title';
+    const imgWrap = document.createElement('div');
+    imgWrap.className = 'cert-modal-img-wrap';
 
-      title.textContent =
-        cert.title ||
-        'No Title';
+    const img = document.createElement('img');
+    img.className = 'cert-modal-img';
+    img.alt = '';
+    imgWrap.appendChild(img);
 
-      const issuer =
-        document.createElement(
-          'p'
-        );
+    const issuerMeta = document.createElement('p');
+    issuerMeta.className = 'cert-modal-meta';
+    issuerMeta.id = 'cert-modal-issuer';
 
-      issuer.className =
-        'cert-issuer';
+    const credMeta = document.createElement('p');
+    credMeta.className = 'cert-modal-meta';
+    credMeta.id = 'cert-modal-credential';
 
-      issuer.textContent =
-        `Issued by: ${
-          cert.issuer ||
-          'Unknown Issuer'
-        }`;
+    dialog.append(header, imgWrap, issuerMeta, credMeta);
+    modal.appendChild(dialog);
+    document.body.appendChild(modal);
 
-      const issued =
-        document.createElement(
-          'p'
-        );
+    const closeModal = () => {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+    };
 
-      issued.className =
-        'cert-issued';
-
-      issued.textContent =
-        `Issued: ${
-          cert.issued ||
-          'Unknown Date'
-        }`;
-
-      card.append(
-        title,
-        issuer,
-        issued
-      );
-
-      if (cert.credential_id) {
-        const credential =
-          String(
-            cert.credential_id
-          );
-
-        if (
-          /^https?:\/\//i.test(
-            credential
-          )
-        ) {
-          const link =
-            document.createElement(
-              'a'
-            );
-
-          link.href =
-            credential;
-
-          link.target =
-            '_blank';
-
-          link.rel =
-            'noopener noreferrer';
-
-          link.className =
-            'cert-link';
-
-          link.textContent =
-            'View Credential';
-
-          card.appendChild(
-            link
-          );
-        }
-      }
-
-      if (
-        Array.isArray(
-          cert.skills
-        ) &&
-        cert.skills.length
-      ) {
-        const skills =
-          document.createElement(
-            'p'
-          );
-
-        skills.className =
-          'cert-skills';
-
-        skills.textContent =
-          `Skills: ${
-            cert.skills.join(
-              ', '
-            )
-          }`;
-
-        card.appendChild(
-          skills
-        );
-      }
-
-      fragment.appendChild(
-        card
-      );
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', event => {
+      if (event.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !modal.hidden) closeModal();
     });
 
-    container.appendChild(
-      fragment
-    );
+    return modal;
+  }
+
+  function openCertLightbox(cert) {
+    if (!cert || !cert.image) return;
+    const modal = ensureCertLightbox();
+    const titleEl = modal.querySelector('#cert-modal-title');
+    const imgEl = modal.querySelector('.cert-modal-img');
+    const issuerEl = modal.querySelector('#cert-modal-issuer');
+    const credEl = modal.querySelector('#cert-modal-credential');
+
+    titleEl.textContent = cert.title || 'Certificate Preview';
+    imgEl.src = cert.image;
+    imgEl.alt = `${cert.title || 'Certificate'} — ${cert.issuer || ''}`;
+    issuerEl.textContent = `Issued by: ${cert.issuer || 'Unknown Issuer'} • ${cert.issued || ''}`;
+    credEl.textContent = cert.credential_id ? `Credential ID: ${cert.credential_id}` : '';
+
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    const closeBtn = modal.querySelector('.cert-modal-close');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function createCertCard(cert) {
+    const card = document.createElement('article');
+    card.className = 'cert-card';
+
+    const topRow = document.createElement('div');
+    topRow.className = 'cert-card-top';
+
+    const badge = document.createElement('span');
+    badge.className = 'cert-category-badge';
+    badge.textContent = cert.category || 'Certification';
+
+    const issued = document.createElement('span');
+    issued.className = 'cert-issued';
+    issued.textContent = cert.issued || '';
+
+    topRow.append(badge, issued);
+    card.appendChild(topRow);
+
+    if (cert.image) {
+      const thumbBtn = document.createElement('button');
+      thumbBtn.type = 'button';
+      thumbBtn.className = 'cert-thumb-wrap';
+      thumbBtn.setAttribute('aria-label', `Preview ${cert.title || 'certificate'}`);
+
+      const img = document.createElement('img');
+      img.className = 'cert-thumb';
+      img.src = cert.image;
+      img.alt = `${cert.title || 'Certificate'} by ${cert.issuer || 'Issuer'}`;
+      img.loading = 'lazy';
+
+      const hint = document.createElement('span');
+      hint.className = 'cert-thumb-hint';
+      hint.textContent = 'Click to enlarge';
+
+      thumbBtn.append(img, hint);
+      thumbBtn.addEventListener('click', () => openCertLightbox(cert));
+      card.appendChild(thumbBtn);
+    }
+
+    const title = document.createElement('h3');
+    title.className = 'cert-title';
+    title.textContent = cert.title || 'No Title';
+
+    const issuer = document.createElement('p');
+    issuer.className = 'cert-issuer';
+    issuer.textContent = `Issued by: ${cert.issuer || 'Unknown Issuer'}`;
+
+    card.append(title, issuer);
+
+    if (cert.credential_id && !/^https?:\/\//i.test(String(cert.credential_id))) {
+      const idLine = document.createElement('p');
+      idLine.className = 'cert-issued';
+      idLine.textContent = `ID: ${cert.credential_id}`;
+      card.appendChild(idLine);
+    }
+
+    if (Array.isArray(cert.skills) && cert.skills.length) {
+      const skills = document.createElement('p');
+      skills.className = 'cert-skills';
+      skills.textContent = `Skills: ${cert.skills.join(', ')}`;
+      card.appendChild(skills);
+    }
+
+    const actions = document.createElement('div');
+    actions.className = 'cert-actions';
+
+    if (cert.image) {
+      const previewBtn = document.createElement('button');
+      previewBtn.type = 'button';
+      previewBtn.className = 'cert-preview-btn';
+      previewBtn.textContent = 'Preview Document';
+      previewBtn.addEventListener('click', () => openCertLightbox(cert));
+      actions.appendChild(previewBtn);
+    }
+
+    if (cert.credential_id && /^https?:\/\//i.test(String(cert.credential_id))) {
+      const link = document.createElement('a');
+      link.href = String(cert.credential_id);
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.className = 'cert-link';
+      link.textContent = 'Verify Online';
+      actions.appendChild(link);
+    }
+
+    if (actions.childNodes.length) {
+      card.appendChild(actions);
+    }
+
+    return card;
+  }
+
+  function renderCertifications() {
+    const container = $(SELECTORS.certifications);
+    if (!container || container.dataset.rendered === 'true') {
+      return;
+    }
+
+    container.dataset.rendered = 'true';
+
+    let activeCategory = 'All';
+
+    const filterBar = document.createElement('div');
+    filterBar.className = 'cert-filters';
+    filterBar.setAttribute('role', 'tablist');
+    filterBar.setAttribute('aria-label', 'Filter certifications by category');
+
+    const renderGrid = () => {
+      container.replaceChildren();
+      const filtered =
+        activeCategory === 'All'
+          ? certifications
+          : certifications.filter(cert => cert.category === activeCategory);
+
+      const fragment = document.createDocumentFragment();
+      filtered.forEach(cert => fragment.appendChild(createCertCard(cert)));
+      container.appendChild(fragment);
+    };
+
+    CERT_CATEGORIES.forEach(category => {
+      const count =
+        category === 'All'
+          ? certifications.length
+          : certifications.filter(cert => cert.category === category).length;
+
+      if (count === 0) return;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `cert-filter-btn${category === activeCategory ? ' is-active' : ''}`;
+      btn.textContent = `${category} (${count})`;
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', String(category === activeCategory));
+
+      btn.addEventListener('click', () => {
+        activeCategory = category;
+        Array.from(filterBar.querySelectorAll('.cert-filter-btn')).forEach(other => {
+          const isMatch = other === btn;
+          other.classList.toggle('is-active', isMatch);
+          other.setAttribute('aria-selected', String(isMatch));
+        });
+        renderGrid();
+      });
+
+      filterBar.appendChild(btn);
+    });
+
+    if (container.parentNode) {
+      container.parentNode.insertBefore(filterBar, container);
+    }
+
+    renderGrid();
   }
 
   /* =========================================

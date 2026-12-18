@@ -576,6 +576,24 @@
     "code": "CEN-491",
     "institution": "Jamia Millia Islamia",
     "type": "Dissertation"
+  },
+  {
+    "title": "Big Data and Biological Networks",
+    "code": "BSBT4002",
+    "institution": "IIT Madras",
+    "type": "Online"
+  },
+  {
+    "title": "Design Thinking for Data-Driven App Development",
+    "code": "BSMS4002",
+    "institution": "IIT Madras",
+    "type": "Online"
+  },
+  {
+    "title": "Speech Technology",
+    "code": "BSEE4001",
+    "institution": "IIT Madras",
+    "type": "Online"
   }
 
 

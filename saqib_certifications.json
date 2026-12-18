@@ -1,9 +1,96 @@
 [
   {
+    "title": "BSc in Programming and Data Science (Course Completion)",
+    "issuer": "IIT Madras",
+    "issued": "Sep 2026",
+    "category": "IIT Madras",
+    "credential_id": "24F1001940",
+    "image": "images/certificates/iitm-bsc-2026.jpg",
+    "skills": [
+      "Data Science",
+      "Machine Learning",
+      "Full-Stack Application Development",
+      "Statistical Computing"
+    ]
+  },
+  {
+    "title": "Foundation: Introduction to LangChain - Python",
+    "issuer": "LangChain Academy",
+    "issued": "Aug 2026",
+    "category": "AI & Cloud",
+    "credential_id": "e1af5flwcy",
+    "image": "images/certificates/langchain-python-2026.jpg",
+    "skills": [
+      "LangChain",
+      "LangGraph",
+      "Agentic AI",
+      "Python"
+    ]
+  },
+  {
+    "title": "GATE 2026 — Data Science and Artificial Intelligence (DA)",
+    "issuer": "IIT Guwahati (GATE / NCB)",
+    "issued": "Mar 2026",
+    "category": "GATE",
+    "credential_id": "DA26S83040095 | AIR 4412 | Score 442",
+    "image": "images/certificates/gate-2026-da.jpg",
+    "skills": [
+      "Machine Learning",
+      "Probability & Statistics",
+      "Linear Algebra",
+      "AI"
+    ]
+  },
+  {
+    "title": "GATE 2026 — Computer Science and Information Technology (CS)",
+    "issuer": "IIT Guwahati (GATE / NCB)",
+    "issued": "Mar 2026",
+    "category": "GATE",
+    "credential_id": "CS26S33040107 | AIR 5633 | Score 533",
+    "image": "images/certificates/gate-2026-cs.jpg",
+    "skills": [
+      "Algorithms",
+      "Operating Systems",
+      "DBMS",
+      "Computer Networks"
+    ]
+  },
+  {
+    "title": "Diploma in Data Science (Provisional Certificate)",
+    "issuer": "IIT Madras",
+    "issued": "Sep 2025",
+    "category": "IIT Madras",
+    "credential_id": "24F1001940",
+    "image": "images/certificates/iitm-diploma-ds-2025.jpg",
+    "skills": [
+      "Machine Learning Foundations",
+      "Machine Learning Techniques",
+      "Machine Learning Practice",
+      "Business Data Management"
+    ]
+  },
+  {
+    "title": "Diploma in Programming (Provisional Certificate)",
+    "issuer": "IIT Madras",
+    "issued": "Sep 2025",
+    "category": "IIT Madras",
+    "credential_id": "24F1001940",
+    "image": "images/certificates/iitm-diploma-prog-2025.jpg",
+    "skills": [
+      "Modern Application Development",
+      "DBMS",
+      "PDSA",
+      "System Commands",
+      "Java"
+    ]
+  },
+  {
     "title": "R Programming - R Programming Language Beginners to Pro",
     "issuer": "Udemy",
     "issued": "Jun 2025",
+    "category": "Dev & Simulations",
     "credential_id": "UC-96714476-5206-430e-b69e-dd1c8da8caa9",
+    "image": "images/certificates/udemy-r-programming-2025.jpg",
     "skills": [
       "R (Programming Language)",
       "Data Analysis",
@@ -12,105 +99,139 @@
     ]
   },
   {
-    "title": "Blockchain and its Applications",
-    "issuer": "NPTEL",
-    "issued": "May 2025",
-    "credential_id": "NPTEL25CS08S553703455",
+    "title": "2025 R Programming Bootcamp for Absolute Beginners",
+    "issuer": "Udemy",
+    "issued": "Jun 2025",
+    "category": "Dev & Simulations",
+    "credential_id": "UC-a9096d27-adeb-4de9-ba39-bc1c99dd695a",
+    "image": "images/certificates/udemy-r-bootcamp-2025.jpg",
     "skills": [
-      "Blockchain"
+      "R (Programming Language)",
+      "Statistical Computing"
+    ]
+  },
+  {
+    "title": "SQL (Intermediate)",
+    "issuer": "HackerRank",
+    "issued": "May 2025",
+    "category": "Dev & Simulations",
+    "credential_id": "82F37102B2B3",
+    "image": "images/certificates/hackerrank-sql-intermediate-2025.jpg",
+    "skills": [
+      "SQL",
+      "Joins & Subqueries",
+      "Aggregations"
     ]
   },
   {
     "title": "Building LLM Applications With Prompt Engineering",
     "issuer": "NVIDIA",
     "issued": "May 2025",
-    "credential_id": "v4rq1bLWQO-q2Ymc5WeYfw"
-  },
-  {
-    "title": "DLA Piper - Global Cyber with Data Privacy Job Simulation",
-    "issuer": "Forage",
-    "issued": "May 2025",
-    "credential_id": "jPdQR9hkxZi2xnByu"
-  },
-  {
-    "title": "Foundations of AI and Machine Learning",
-    "issuer": "Coursera",
-    "issued": "May 2025",
-    "credential_id": "6UGSKTVUYF21"
-  },
-  {
-    "title": "Fundamentals of digital marketing",
-    "issuer": "Google Digital Garage",
-    "issued": "May 2025",
-    "credential_id": "385511428"
-  },
-  {
-    "title": "Google AI Essentials",
-    "issuer": "Coursera",
-    "issued": "May 2025",
+    "category": "AI & Cloud",
+    "credential_id": "Ab-gYy8sTUOGKS6sGPpn6w",
+    "image": "images/certificates/nvidia-llm-prompt-2025.jpg",
     "skills": [
-      "Artificial Intelligence (AI)",
-      "Machine Learning",
+      "Large Language Models",
       "Prompt Engineering",
-      "Emerging Technologies",
-      "Generative AI",
-      "Data Ethics",
-      "Critical Thinking",
-      "Strategic Thinking"
+      "Generative AI"
     ]
   },
   {
-    "title": "Google IT Support",
-    "issuer": "Google",
+    "title": "MLOps Tools: MLflow and Hugging Face",
+    "issuer": "Duke University (Coursera)",
     "issued": "May 2025",
-    "credential_id": "L6N954SVI6KW"
+    "category": "AI & Cloud",
+    "credential_id": "0ZHYY4CD861B",
+    "image": "images/certificates/duke-mlops-tools-2025.jpg",
+    "skills": [
+      "MLflow",
+      "Hugging Face",
+      "MLOps"
+    ]
+  },
+  {
+    "title": "MLOps | Machine Learning Operations",
+    "issuer": "Duke University (Coursera)",
+    "issued": "May 2025",
+    "category": "AI & Cloud",
+    "credential_id": "JUBMWZWC9X30",
+    "image": "images/certificates/duke-mlops-2025.jpg",
+    "skills": [
+      "MLOps",
+      "Microsoft Azure"
+    ]
   },
   {
     "title": "Introducing Generative AI with AWS",
     "issuer": "Udacity",
     "issued": "May 2025",
+    "category": "AI & Cloud",
     "credential_id": "e443737a-3c52-11f0-b3a3-e7d3d7b94855",
+    "image": "images/certificates/udacity-genai-aws-2025.jpg",
+    "skills": [
+      "Generative AI",
+      "AWS",
+      "Prompt Engineering"
+    ]
+  },
+  {
+    "title": "Google AI Essentials",
+    "issuer": "Google (Coursera)",
+    "issued": "May 2025",
+    "category": "AI & Cloud",
+    "credential_id": "TFB2BUAGEOGZ",
+    "image": "images/certificates/google-ai-essentials-2025.jpg",
+    "skills": [
+      "Artificial Intelligence (AI)",
+      "Prompt Engineering",
+      "Generative AI",
+      "Data Ethics"
+    ]
+  },
+  {
+    "title": "Accelerate Your Job Search with AI",
+    "issuer": "Google (Coursera)",
+    "issued": "May 2025",
+    "category": "AI & Cloud",
+    "credential_id": "P0Y1J8V51J3P",
+    "image": "images/certificates/google-job-ai-2025.jpg",
+    "skills": [
+      "Applied AI",
+      "Productivity"
+    ]
+  },
+  {
+    "title": "Foundations of AI and Machine Learning",
+    "issuer": "Coursera",
+    "issued": "May 2025",
+    "category": "AI & Cloud",
+    "credential_id": "6UGSKTVUYF21",
+    "image": "images/certificates/coursera-foundations-ai-2025.jpg",
     "skills": [
       "Machine Learning",
-      "Prompt Engineering"
+      "Artificial Intelligence"
     ]
   },
   {
-    "title": "MLOps | Machine Learning Operations",
-    "issuer": "Duke University",
+    "title": "Google IT Support",
+    "issuer": "Google (Coursera)",
     "issued": "May 2025",
-    "credential_id": "JUBMWZWC9X30",
+    "category": "Dev & Simulations",
+    "credential_id": "L6N954SVI6KW",
+    "image": "images/certificates/google-it-support-2025.jpg",
     "skills": [
-      "Microsoft Azure"
-    ]
-  },
-  {
-    "title": "Practical Quantum Computing with IBM Qiskit for Beginners",
-    "issuer": "Packt",
-    "issued": "May 2025",
-    "credential_id": "TMC5KZ0ILM1T",
-    "skills": [
-      "Theoretical Computer Science",
-      "Jupyter",
-      "Physics",
-      "Computer Science",
-      "Cryptography"
-    ]
-  },
-  {
-    "title": "Prompt Engineering for Everyone (Tool-Agnostic)",
-    "issuer": "Udemy",
-    "issued": "May 2025",
-    "credential_id": "UC-11de9d0e-6396-4463-ad2e-949a4a06d5a9",
-    "skills": [
-      "Prompt Engineering"
+      "Networking",
+      "System Administration",
+      "Security"
     ]
   },
   {
     "title": "Quantum Algorithms and Cryptography",
     "issuer": "NPTEL",
     "issued": "May 2025",
+    "category": "NPTEL",
     "credential_id": "NPTEL25CS61S653704198",
+    "image": "images/certificates/nptel-quantum-crypto-2025.jpg",
     "skills": [
       "Quantum Computing",
       "Quantum Mechanics",
@@ -119,19 +240,68 @@
     ]
   },
   {
-    "title": "Quantum Computing",
-    "issuer": "IBM",
+    "title": "Blockchain and its Applications",
+    "issuer": "NPTEL",
     "issued": "May 2025",
+    "category": "NPTEL",
+    "credential_id": "NPTEL25CS08S553703455",
+    "skills": [
+      "Blockchain",
+      "Distributed Systems"
+    ]
+  },
+  {
+    "title": "Quantum Enigmas (Quantum Computing)",
+    "issuer": "IBM SkillsBuild",
+    "issued": "May 2025",
+    "category": "AI & Cloud",
     "credential_id": "PLAN-034A5530450D",
+    "image": "images/certificates/ibm-quantum-2025.jpg",
     "skills": [
       "Quantum Computing",
       "Quantum Algorithms"
     ]
   },
   {
+    "title": "Practical Quantum Computing with IBM Qiskit for Beginners",
+    "issuer": "Packt (Coursera)",
+    "issued": "May 2025",
+    "category": "AI & Cloud",
+    "credential_id": "TMC5KZ0ILM1T",
+    "image": "images/certificates/packt-qiskit-2025.jpg",
+    "skills": [
+      "Qiskit",
+      "Quantum Computing",
+      "Cryptography"
+    ]
+  },
+  {
+    "title": "The Complete Quantum Computing Course for Beginners",
+    "issuer": "Packt (Coursera)",
+    "issued": "May 2025",
+    "category": "AI & Cloud",
+    "credential_id": "X75D12MNCYJ1",
+    "image": "images/certificates/packt-quantum-2025.jpg",
+    "skills": [
+      "Quantum Algorithms"
+    ]
+  },
+  {
+    "title": "Quantum Kitchen: Cooking Up Concepts in Quantum Computing",
+    "issuer": "Udemy",
+    "issued": "May 2025",
+    "category": "AI & Cloud",
+    "credential_id": "UC-e7e6c3e9-60c9-46f0-960b-420f54349acf",
+    "image": "images/certificates/udemy-quantum-kitchen-2025.jpg",
+    "skills": [
+      "Quantum Computing"
+    ]
+  },
+  {
     "title": "Quantum Computing Fundamentals with Microsoft Azure Quantum",
     "issuer": "Udemy",
     "issued": "May 2025",
+    "category": "AI & Cloud",
     "credential_id": "UC-50225f5e-4aba-4f10-8c57-8ef05a49645e",
     "skills": [
       "Quantum Computing",
@@ -139,34 +309,50 @@
     ]
   },
   {
-    "title": "TCS iON Career Edge \u2013 Young Professional",
+    "title": "Prompt Engineering for Everyone (Tool-Agnostic)",
+    "issuer": "Udemy",
+    "issued": "May 2025",
+    "category": "AI & Cloud",
+    "credential_id": "UC-11de9d0e-6396-4463-ad2e-949a4a06d5a9",
+    "skills": [
+      "Prompt Engineering"
+    ]
+  },
+  {
+    "title": "TCS iON Career Edge – Young Professional",
     "issuer": "TCS iON",
     "issued": "May 2025",
+    "category": "Dev & Simulations",
     "credential_id": "240640-28283315-1016",
+    "image": "images/certificates/tcs-ion-career-edge-2025.jpg",
     "skills": [
       "Communication",
       "Presentation Skills",
-      "Soft Skills",
-      "Resume Writing",
-      "Accounting",
       "Artificial Intelligence (AI)",
       "Time Management"
     ]
   },
   {
-    "title": "The Complete Quantum Computing Course for Beginners",
-    "issuer": "Packt",
+    "title": "DLA Piper - Global Cyber with Data Privacy Job Simulation",
+    "issuer": "Forage",
     "issued": "May 2025",
-    "credential_id": "X75D12MNCYJ1",
-    "skills": [
-      "Algorithms"
-    ]
+    "category": "Dev & Simulations",
+    "credential_id": "jPdQR9hkxZi2xnByu"
   },
   {
-    "title": "AWS Academy Graduate - AWS Academy Cloud Foundation",
+    "title": "Fundamentals of Digital Marketing",
+    "issuer": "Google Digital Garage",
+    "issued": "May 2025",
+    "category": "Dev & Simulations",
+    "credential_id": "385511428"
+  },
+  {
+    "title": "AWS Academy Graduate - AWS Academy Cloud Foundations",
     "issuer": "Amazon Web Services (AWS)",
     "issued": "Apr 2025",
+    "category": "AI & Cloud",
     "credential_id": "https://www.credly.com/badges/dc780f93-7435-46e3-abd1-0d8e554deb9c/print",
+    "image": "images/certificates/aws-cloud-foundations.png",
     "skills": [
       "AWS Pricing",
       "AWS Architecture",
@@ -174,59 +360,86 @@
     ]
   },
   {
-    "title": "Emotional Intelligence",
-    "issuer": "NPTEL",
+    "title": "Introduction to Psychology (Elite - 64%)",
+    "issuer": "NPTEL (IIT Kanpur)",
     "issued": "Apr 2025",
+    "category": "NPTEL",
+    "credential_id": "NPTEL25HS47S634100740",
+    "image": "images/certificates/nptel-psychology-2025.jpg",
     "skills": [
-      "Emotional Intelligence",
-      "Self-awareness",
-      "Leadership",
-      "Decision-Making",
-      "Interpersonal Skills"
+      "Cognitive Psychology",
+      "Behavioral Sciences"
     ]
   },
   {
-    "title": "Introduction to Psychology",
+    "title": "Emotional Intelligence",
     "issuer": "NPTEL",
     "issued": "Apr 2025",
+    "category": "NPTEL",
     "skills": [
-      "Cognitive Psychology",
       "Emotional Intelligence",
-      "Behavioral Sciences"
+      "Leadership",
+      "Decision-Making"
+    ]
+  },
+  {
+    "title": "GATE 2025 — Computer Science and Information Technology (CS)",
+    "issuer": "IIT Roorkee (GATE / NCB)",
+    "issued": "Mar 2025",
+    "category": "GATE",
+    "credential_id": "CS25S23047349 | AIR 19312 | Score 364",
+    "image": "images/certificates/gate-2025-cs.jpg",
+    "skills": [
+      "Algorithms",
+      "Data Structures",
+      "Computer Systems"
+    ]
+  },
+  {
+    "title": "Postman API Fundamentals Student Expert",
+    "issuer": "Postman / Canvas Credentials",
+    "issued": "Mar 2025",
+    "category": "Dev & Simulations",
+    "credential_id": "67cebd99193b202b45e8ad73",
+    "image": "images/certificates/postman-api-expert-2025.jpg",
+    "skills": [
+      "REST APIs",
+      "API Testing",
+      "Postman"
     ]
   },
   {
     "title": "BCG - Data Science Job Simulation",
     "issuer": "Forage",
     "issued": "Mar 2025",
+    "category": "Dev & Simulations",
     "credential_id": "PbsngJhxSy54qcKnw",
     "skills": [
-      "Object-Oriented Programming (OOP)"
+      "Python",
+      "Data Science"
     ]
-  },
-  {
-    "title": "City of Moreton Bay - Entrepreneurship and Innovation Job Simulation",
-    "issuer": "Forage",
-    "issued": "Mar 2025",
-    "credential_id": "vJTkXhuaCxqxvrem8"
   },
   {
     "title": "Electronic Arts - Software Engineering Job Simulation",
     "issuer": "Forage",
     "issued": "Mar 2025",
+    "category": "Dev & Simulations",
     "credential_id": "FygqshTwePyXZ2LXs"
   },
   {
-    "title": "Postman API Fundamentals Student Expert",
-    "issuer": "Canvas Credentials (Badgr)",
+    "title": "City of Moreton Bay - Entrepreneurship and Innovation Job Simulation",
+    "issuer": "Forage",
     "issued": "Mar 2025",
-    "credential_id": "67cebd99193b202b45e8ad73"
+    "category": "Dev & Simulations",
+    "credential_id": "vJTkXhuaCxqxvrem8"
   },
   {
     "title": "Hewlett Packard Enterprise - Software Engineering Job Simulation",
     "issuer": "Forage",
     "issued": "Dec 2024",
+    "category": "Dev & Simulations",
     "credential_id": "Z9oxTFYocRxyg7rtk",
+    "image": "images/certificates/forage-hpe-se-2024.jpg",
     "skills": [
       "Spring Framework",
       "Java"
@@ -236,50 +449,99 @@
     "title": "Cloud Computing",
     "issuer": "Google Developer Groups",
     "issued": "Dec 2024",
+    "category": "AI & Cloud",
     "skills": [
       "Google Cloud Platform (GCP)",
       "Cloud Computing"
     ]
   },
   {
-    "title": "AI/ML for Geodata Analysis",
-    "issuer": "Indian Space Research Organisation (ISRO)",
-    "issued": "Aug 2024",
-    "credential_id": "4UTnw3WaNu",
+    "title": "Foundational Level in Programming and Data Science",
+    "issuer": "IIT Madras",
+    "issued": "Sep 2024",
+    "category": "IIT Madras",
+    "credential_id": "24F1001940",
+    "image": "images/certificates/iitm-foundation-2024.jpg",
     "skills": [
-      "Machine Learning"
+      "Python",
+      "Statistics",
+      "Mathematics",
+      "Computational Thinking"
+    ]
+  },
+  {
+    "title": "AI/ML for Geodata Analysis",
+    "issuer": "Indian Space Research Organisation (ISRO / IIRS)",
+    "issued": "Aug 2024",
+    "category": "AI & Cloud",
+    "credential_id": "4UTnw3WaNu",
+    "image": "images/certificates/isro-aiml-geodata-2024.jpg",
+    "skills": [
+      "Machine Learning",
+      "Geodata Analysis"
+    ]
+  },
+  {
+    "title": "National Space Day Quiz — Certificate of Participation",
+    "issuer": "ISRO & MyGov",
+    "issued": "Aug 2024",
+    "category": "Dev & Simulations",
+    "image": "images/certificates/isro-national-space-quiz.jpg",
+    "skills": [
+      "Space Science",
+      "Aerospace Awareness"
+    ]
+  },
+  {
+    "title": "GenAI Job Simulation (BCG)",
+    "issuer": "Forage",
+    "issued": "Aug 2024",
+    "category": "AI & Cloud",
+    "credential_id": "QL5QPegaNqcH6y7Ke",
+    "image": "images/certificates/forage-bcg-genai-2024.jpg",
+    "skills": [
+      "Financial Analysis",
+      "Generative AI"
+    ]
+  },
+  {
+    "title": "Getting Started with Artificial Intelligence",
+    "issuer": "IBM SkillsBuild",
+    "issued": "Aug 2024",
+    "category": "AI & Cloud",
+    "credential_id": "https://www.credly.com/badges/8cb38686-2628-46b6-afd2-a579741ccbeb/public_url",
+    "image": "images/certificates/ibm-ai-2024.png",
+    "skills": [
+      "Artificial Intelligence"
     ]
   },
   {
     "title": "Data Visualisation: Empowering Business with Effective Insights",
     "issuer": "Forage",
     "issued": "Aug 2024",
+    "category": "Dev & Simulations",
     "credential_id": "QL5QPegaNqcH6y7Ke"
-  },
-  {
-    "title": "GenAI Job Simulation",
-    "issuer": "Forage",
-    "issued": "Aug 2024",
-    "credential_id": "QL5QPegaNqcH6y7Ke"
-  },
-  {
-    "title": "Getting Started with Artificial Intelligence",
-    "issuer": "IBM SkillsBuild",
-    "issued": "Aug 2024",
-    "credential_id": "https://www.credly.com/badges/8cb38686-2628-46b6-afd2-a579741ccbeb/public_url"
   },
   {
     "title": "Google Cloud Computing Foundations & Generative AI",
     "issuer": "GDSC",
     "issued": "Feb 2024",
+    "category": "AI & Cloud",
     "skills": [
-      "Machine Learning"
+      "Machine Learning",
+      "GCP"
     ]
   },
   {
-    "title": "Software Engineering Virtual Experience Program",
+    "title": "Software Engineering Virtual Experience Program (Wells Fargo)",
     "issuer": "Forage",
     "issued": "Aug 2023",
-    "credential_id": "QL5QPegaNqcH6y7Ke"
+    "category": "Dev & Simulations",
+    "credential_id": "QL5QPegaNqcH6y7Ke",
+    "image": "images/certificates/forage-wellsfargo-se-2023.jpg",
+    "skills": [
+      "Data Modeling",
+      "Software Engineering"
+    ]
   }
 ]
