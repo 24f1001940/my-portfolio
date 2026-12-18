@@ -32,7 +32,6 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <!-- <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"> -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
 <!-- Font Awesome -->
 <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css?family=Amiri&amp;display=swap" rel="stylesheet"/>
@@ -835,14 +834,10 @@ a, button { cursor: none; }
 </link></link>
 
 </head>
-<body style="background-image: radial-gradient(#6366f1 0.5px, transparent 0.5px), radial-gradient(#6366f1 0.5px, var(--color-background) 0.5px); background-size: 20px 20px; background-position: 0 0, 10px 10px; background-attachment: fixed;"> <div id="particles-container"></div>
-<!-- 3D Background Canvas -->
-<canvas id="canvas-3d" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -2; pointer-events: none;"></canvas>
+<body style="background-image: radial-gradient(#6366f1 0.5px, transparent 0.5px), radial-gradient(#6366f1 0.5px, var(--color-background) 0.5px); background-size: 20px 20px; background-position: 0 0, 10px 10px;">
 <div class="scroll-progress-container">
 <div class="scroll-progress-bar" id="myScrollBar"></div>
 </div>
-<div class="cursor-dot" id="cursor-dot"></div>
-<div class="cursor-outline" id="cursor-outline"></div>
 <button aria-label="Back to top" id="backToTop" style="display:none;position:fixed;bottom:32px;right:32px;z-index:1000;" title="Back to top">
 <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
 </button>
@@ -977,6 +972,20 @@ if (window.annyang) {
 <main id="main" role="main"> ... </main> -->
 <!-- ========================= MAIN ========================= -->
 <main>
+<nav aria-label="Quick section jump" class="quick-nav-bar">
+<div class="quick-nav-inner">
+<a class="quick-nav-pill" href="#about">About</a>
+<a class="quick-nav-pill" href="#education">Education</a>
+<a class="quick-nav-pill" href="#experience">Experience</a>
+<a class="quick-nav-pill" href="#skills">Skills</a>
+<a class="quick-nav-pill" href="#projects">Projects</a>
+<a class="quick-nav-pill" href="#courses">Courses</a>
+<a class="quick-nav-pill" href="#achievements">Achievements</a>
+<a class="quick-nav-pill" href="#certifications">Certifications</a>
+<a class="quick-nav-pill" href="#resources">Resources</a>
+<a class="quick-nav-pill" href="#contact">Contact</a>
+</div>
+</nav>
 <nav class="sidebar">
 <a href="#home" aria-label="Home">⌂</a>
 <a href="#projects" aria-label="Projects">▣</a>
@@ -1322,6 +1331,12 @@ if (window.annyang) {
 <p>4-Yr IITM BS Pace</p>
 </div>
 </div>
+<div class="stat-card card">
+<div class="card__body flex flex-col items-center">
+<h3>13.1K+</h3>
+<p>LinkedIn Followers</p>
+</div>
+</div>
 </div>
 </section>
 <section class="container py-16" data-aos="fade-up" id="now">
@@ -1402,9 +1417,13 @@ if (window.annyang) {
 <div class="timeline-item">
 <div class="timeline-content card">
 <div class="card__body">
-<h3>CBSE (Class XII - PCM)</h3>
-<p>RPVV Lajpat Nagar, New Delhi | 2020-2021</p>
-<p>Percentage: 94%</p>
+<div class="flex justify-between items-center mb-2">
+<h3>Islamic Studies (2-Year Online Program)</h3>
+<span class="badge">Jan 2026 - Jan 2028</span>
+</div>
+<p>Zad Academy | Fiqh, Aqeedah, Hadith, Tafsir, Seerah &amp; Arabic</p>
+<p>Dedicating 15 hours weekly alongside engineering studies.</p>
+<button class="cert-preview-btn mt-4" onclick="window.openCertLightbox && window.openCertLightbox({title:'Zad Academy — Certificate of Enrollment', issuer:'Zad Academy', issued:'Jan 2026', credential_id:'Batch 2026-2028', image:'images/certificates/zad-academy-enrollment-2026.jpg'})" type="button">View Enrollment Certificate</button>
 </div>
 </div>
 </div>
@@ -1412,9 +1431,19 @@ if (window.annyang) {
 <div class="timeline-item">
 <div class="timeline-content card">
 <div class="card__body">
-<h3>CBSE (Class X)</h3>
-<p>GBSSS Jangpura, New Delhi | 2018-2019</p>
-<p>Percentage: 93.4%</p>
+<h3>CBSE (Class XII - PCM)</h3>
+<p>RPVV Lajpat Nagar, New Delhi | 2020-2021</p>
+<p>Percentage: 94% (Mathematics 95, Physics 95, Chemistry 95, Computer Science 94)</p>
+</div>
+</div>
+</div>
+<!-- Timeline item -->
+<div class="timeline-item">
+<div class="timeline-content card">
+<div class="card__body">
+<h3>CBSE (Class X) &amp; Secondary (VI–X)</h3>
+<p>GBSSS Jangpura, New Delhi | Jul 2014 - May 2019</p>
+<p>Class X: 93.4% (IT 99, Hindi 97, Science 96, Maths 95) | Ranked 1st across Classes VI–X</p>
 </div>
 </div>
 </div>
@@ -1434,19 +1463,20 @@ if (window.annyang) {
 <li>Designed, developed, and published technical courses covering Python, Data Science, Machine Learning, and Generative AI.</li>
 <li>Architected structured curricula and built practical coding exercises to simplify complex concepts.</li>
 </ul>
-<p><strong>Stack:</strong> Python, Data Science, Video Production</p>
+<p><strong>Stack:</strong> Python, Data Science, ML, GenAI, Video Production | <strong>Impact:</strong> 1,000+ Active Learners</p>
 </div>
 <div class="card card__body border-left-primary">
 <div class="flex justify-between items-center mb-4">
 <h3 style="margin:0;">Space Technology Intern</h3>
 <span class="badge">June 2024 - July 2024</span>
 </div>
-<h4 style="color: var(--color-text-secondary); margin-bottom: 12px;">Agnirva Space Community</h4>
+<h4 style="color: var(--color-text-secondary); margin-bottom: 12px;">Agnirva.com Space Community (ISRO Tutor), Remote</h4>
 <ul style="padding-left: 20px; color: var(--color-text-secondary); margin-bottom: 16px;">
-<li>Gained comprehensive knowledge in satellite communication and spacecraft systems.</li>
-<li>Demonstrated strong potential to apply space technology knowledge to real-world software systems.</li>
+<li>Completed an intensive 8-week (~80 hours, 440 guided activities) internship covering satellite communication, spacecraft systems, and mission design.</li>
+<li>Demonstrated strong potential to apply space technology concepts to real-world software systems.</li>
 </ul>
-<p><strong>Domain:</strong> Satellite Comm, Spacecraft Systems</p>
+<p><strong>Domain:</strong> Satellite Comm, Spacecraft Systems, Mission Design</p>
+<button class="cert-preview-btn mt-4" onclick="window.openCertLightbox && window.openCertLightbox({title:'The Agnirva Space Internship Program (8 Weeks / 80 Hrs)', issuer:'Agnirva Space Community (ISRO Tutor)', issued:'Jul 2024', credential_id:'Agnirva-2024', image:'images/certificates/agnirva-space-internship-2024.jpg'})" type="button">View Internship Certificate</button>
 </div>
 </div>
 </section>
@@ -1528,7 +1558,16 @@ if (window.annyang) {
 <div class="skill-category card" data-percentage="90">
 <div class="card__body">
 <h3>Programming Languages</h3>
-<p>C++, C, Python, R, JavaScript, Java, SQL, Kotlin</p>
+<p>C++, C, Python, Go, R, JavaScript, Java, SQL, Kotlin</p>
+<div class="progress-bar-wrapper mt-8">
+<div class="progress-bar" style="width:0;"></div>
+</div>
+</div>
+</div>
+<div class="skill-category card" data-percentage="90">
+<div class="card__body">
+<h3>AI, LLMs &amp; Agentic Systems</h3>
+<p>RAG, LangChain, LangGraph, CrewAI, AutoGen, MCP, Prompt Engineering, Reinforcement Learning, NLP</p>
 <div class="progress-bar-wrapper mt-8">
 <div class="progress-bar" style="width:0;"></div>
 </div>
@@ -2063,8 +2102,18 @@ if (window.annyang) {
 <i class="fa-solid fa-trophy"></i>
 </div>
 <div class="achievement-content">
-<h3>JEE Main 2022</h3>
-<p><strong>CRL 13,654</strong> among 10+ lakh candidates nationwide.</p>
+<h3>JEE Main (2021 &amp; 2022)</h3>
+<p><strong>2022:</strong> CRL 13,654 among 10+ lakh candidates | <strong>2021:</strong> CRL 34,910 (96.19%ile, OBC-NCL 8,573).</p>
+</div>
+</div>
+<!-- Community Reach -->
+<div class="achievement-card">
+<div class="achievement-icon">
+<i class="fa-solid fa-users"></i>
+</div>
+<div class="achievement-content">
+<h3>13,145+ LinkedIn &amp; 1,000+ Udemy Learners</h3>
+<p>Sharing engineering journeys, courses, and open technical resources across LinkedIn &amp; Udemy.</p>
 </div>
 </div>
 <!-- Department Rank -->
@@ -2146,7 +2195,7 @@ if (window.annyang) {
 <div class="section-header">
 <h2 class="section-title">Certifications &amp; Scorecards</h2>
 <p class="section-subtitle mt-4">
-  Verified IIT Madras credentials, GATE scorecards, and industry certifications — filter by track or click any certificate image to inspect full screen.
+  55+ verified credentials across IIT Madras, GATE 2025/2026, IBM RAG &amp; Agentic AI, Vanderbilt, UC Irvine, NPTEL, AWS, NVIDIA &amp; Forage — search, filter by track, or preview any document.
 </p>
 </div>
 <div class="certifications-grid">
@@ -2331,11 +2380,22 @@ if (window.annyang) {
 <div class="project-card card">
 <div class="card__body">
 <h3>My Courses</h3>
-<p class="mt-4">Explore my premium video courses on Udemy, covering Python, Data Science, Generative AI, and more.</p>
-<a href="courses/courses.html">
-    <i class="fa-solid fa-graduation-cap"></i>
-    <span>My Courses</span>
-</a>
+<p class="mt-4">Explore my Udemy video courses (1,000+ active learners) covering Python, Data Science, Generative AI, and more.</p>
+<a class="btn btn--primary mt-4" href="courses/courses.html">Explore Courses</a>
+</div>
+</div>
+<div class="project-card card">
+<div class="card__body">
+<h3>Google Cloud Skills Boost</h3>
+<p class="mt-4">Public Google Cloud (Qwiklabs) badges covering Cloud Foundations &amp; Generative AI labs.</p>
+<a class="btn btn--primary mt-4" href="https://www.cloudskillsboost.google/public_profiles/d99255f7-79e1-4b23-b61d-c6ba9a323bbd" rel="noopener noreferrer" target="_blank">View Qwiklabs</a>
+</div>
+</div>
+<div class="project-card card">
+<div class="card__body">
+<h3>LinkedIn Profile</h3>
+<p class="mt-4">Connect with me and 13,145+ followers to see verified credentials, posts, and updates.</p>
+<a class="btn btn--primary mt-4" href="https://www.linkedin.com/in/mohd-saqib-94b6042ba/" rel="noopener noreferrer" target="_blank">Visit LinkedIn</a>
 </div>
 </div>
 
@@ -2871,105 +2931,9 @@ fetch(`https://api.alquran.cloud/v1/ayah/${ayahNum}/en.asad`, { signal: ayahCont
     }
     window.addEventListener('load', loop);
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+<!-- Heavy tilt/cursor/AOS/particles animations removed for effortless scrolling -->
 <script>
-    VanillaTilt.init(document.querySelectorAll(".card"), {
-        max: 10,
-        speed: 400,
-        glare: true,
-        "max-glare": 0.1,
-        scale: 1.02
-    });
-</script>
-<script>
-    const cursorDot = document.getElementById("cursor-dot");
-    const cursorOutline = document.getElementById("cursor-outline");
-
-    window.addEventListener("mousemove", function(e) {
-        const posX = e.clientX;
-        const posY = e.clientY;
-
-        cursorDot.style.left = `${posX}px`;
-        cursorDot.style.top = `${posY}px`;
-
-        // Smooth trailing effect for the outline
-        cursorOutline.animate({
-            left: `${posX}px`,
-            top: `${posY}px`
-        }, { duration: 500, fill: "forwards" });
-    });
-
-    // Expand cursor on links/buttons
-    document.querySelectorAll("a, button").forEach(link => {
-        link.addEventListener("mouseenter", () => {
-            cursorOutline.style.transform = "translate(-50%, -50%) scale(1.5)";
-            cursorOutline.style.backgroundColor = "rgba(99, 102, 241, 0.1)";
-        });
-        link.addEventListener("mouseleave", () => {
-            cursorOutline.style.transform = "translate(-50%, -50%) scale(1)";
-            cursorOutline.style.backgroundColor = "transparent";
-        });
-    });
-</script>
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script>
-    AOS.init({
-        duration: 800, // Animation lasts 0.8 seconds
-        once: true,    // Whether animation should happen only once - while scrolling down
-        offset: 100    // Offset (in px) from the original trigger point
-    });
-</script>
-<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-<script>
-    /* Add basic styling to make it cover the background */
-    document.getElementById('particles-container').style.position = 'fixed';
-    document.getElementById('particles-container').style.top = '0';
-    document.getElementById('particles-container').style.left = '0';
-    document.getElementById('particles-container').style.width = '100vw';
-    document.getElementById('particles-container').style.height = '100vh';
-    document.getElementById('particles-container').style.zIndex = '-1';
-    document.getElementById('particles-container').style.pointerEvents = 'none';
-
-    particlesJS("particles-container", {
-      "particles": {
-        "number": { "value": 40, "density": { "enable": true, "value_area": 800 } },
-        "color": { "value": "#6366f1" },
-        "shape": { "type": "circle" },
-        "opacity": { "value": 0.3, "random": false },
-        "size": { "value": 3, "random": true },
-        "line_linked": {
-          "enable": true,
-          "distance": 150,
-          "color": "#6366f1",
-          "opacity": 0.2,
-          "width": 1
-        },
-        "move": {
-          "enable": true,
-          "speed": 2,
-          "direction": "none",
-          "random": false,
-          "straight": false,
-          "out_mode": "out",
-          "bounce": false
-        }
-      },
-      "interactivity": {
-        "detect_on": "window",
-        "events": {
-          "onhover": { "enable": true, "mode": "grab" },
-          "onclick": { "enable": true, "mode": "push" },
-          "resize": true
-        },
-        "modes": {
-          "grab": { "distance": 140, "line_linked": { "opacity": 0.5 } },
-          "push": { "particles_nb": 4 }
-        }
-      },
-      "retina_detect": true
-    });
-
-    // ==========================================
+// ==========================================
 // NEW FEATURES LOGIC
 // ==========================================
 
@@ -3087,84 +3051,10 @@ if(termInput && termOutput) {
     });
 }
 </script>
-<!-- Three.js Library -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<!-- 3D Objects Logic -->
+<!-- ========================================== -->
+<!-- COLOR PALETTE SWITCHER LOGIC               -->
+<!-- ========================================== -->
 <script>
-    // 1. Setup Scene, Camera, and Renderer
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-    const renderer = new THREE.WebGLRenderer({
-        canvas: document.querySelector('#canvas-3d'),
-        alpha: true, // Keeps the background transparent so your CSS gradient shows
-        antialias: true
-    });
-    
-    renderer.setPixelRatio(window.devicePixelRatio);
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    camera.position.setZ(30);
-
-    // 2. Create Materials (Using your theme colors)
-    // Using wireframe for a cool, technical "Computer Engineer" aesthetic
-    const materialPrimary = new THREE.MeshStandardMaterial({ color: 0x6366f1, wireframe: true });
-    const materialSecondary = new THREE.MeshStandardMaterial({ color: 0xec4899, wireframe: true });
-
-    // 3. Create Shapes
-    // Shape 1: Torus (Donut)
-    const torus = new THREE.Mesh(new THREE.TorusGeometry(10, 3, 16, 100), materialPrimary);
-    torus.position.set(-20, 15, -10);
-    scene.add(torus);
-
-    // Shape 2: Icosahedron (20-sided polygon)
-    const icosahedron = new THREE.Mesh(new THREE.IcosahedronGeometry(7, 0), materialSecondary);
-    icosahedron.position.set(25, -15, -20);
-    scene.add(icosahedron);
-
-    // Shape 3: Octahedron (8-sided polygon)
-    const octahedron = new THREE.Mesh(new THREE.OctahedronGeometry(5, 0), materialPrimary);
-    octahedron.position.set(-15, -20, -15);
-    scene.add(octahedron);
-
-    // 4. Lighting
-    const pointLight = new THREE.PointLight(0xffffff);
-    pointLight.position.set(5, 5, 5);
-    const ambientLight = new THREE.AmbientLight(0xffffff);
-    scene.add(pointLight, ambientLight);
-
-    // 5. Animation Loop
-    function animate3D() {
-        requestAnimationFrame(animate3D);
-
-        // Continuous Rotation
-        torus.rotation.x += 0.005;
-        torus.rotation.y += 0.002;
-        torus.rotation.z += 0.005;
-
-        icosahedron.rotation.x -= 0.005;
-        icosahedron.rotation.z -= 0.005;
-
-        octahedron.rotation.y += 0.005;
-        octahedron.rotation.z += 0.005;
-
-        // Gentle floating up and down using Math.sin
-        const time = Date.now() * 0.001;
-        torus.position.y += Math.sin(time) * 0.02;
-        icosahedron.position.y += Math.sin(time + 1) * 0.02;
-        octahedron.position.y += Math.cos(time) * 0.02;
-
-        renderer.render(scene, camera);
-    }
-    animate3D();
-
-    // 6. Handle Window Resizing
-    window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-// ==========================================
-// COLOR PALETTE SWITCHER LOGIC
-// ==========================================
 document.addEventListener("DOMContentLoaded", () => {
     const paletteToggleBtn = document.getElementById('palette-toggle-btn');
     const paletteMenu = document.getElementById('palette-menu');
@@ -3224,109 +3114,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
-</script>
-<!-- === 3D MAGNETIC CARDS === -->
-<script>
-    document.querySelectorAll('.card-hover').forEach(card => {
-        card.addEventListener('mousemove', e => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left; // x position within the element
-            const y = e.clientY - rect.top;  // y position within the element
-            
-            // Calculate rotation (max 10 degrees)
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            const rotateX = ((y - centerY) / centerY) * -10;
-            const rotateY = ((x - centerX) / centerX) * 10;
-
-            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
-            
-            // Optional: Add a dynamic glare effect based on cursor
-            card.style.boxShadow = `
-                ${-rotateY}px ${rotateX}px 20px rgba(0,0,0,0.2),
-                inset 0 0 20px rgba(255,255,255,0.05)
-            `;
-        });
-
-        card.addEventListener('mouseleave', () => {
-            // Reset to default on mouse exit
-            card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
-            card.style.boxShadow = 'none';
-        });
-    });
-</script>
-
-<!-- === PROCEDURAL UI SOUNDS === -->
-<script>
-    // Initialize Web Audio API (Must be created after user interaction due to browser policies)
-    let audioCtx;
-    let audioInitialized = false;
-
-    function initAudio() {
-        if (!audioInitialized) {
-            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            audioInitialized = true;
-        }
-    }
-
-    // Generate a soft "Tick" sound for hovering over buttons
-    function playHoverTick() {
-        if (!audioCtx) return;
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        
-        const osc = audioCtx.createOscillator();
-        const gainNode = audioCtx.createGain();
-        
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(800, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.05);
-        
-        // Very quiet volume so it's not annoying
-        gainNode.gain.setValueAtTime(0.02, audioCtx.currentTime);
-        gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
-        
-        osc.connect(gainNode);
-        gainNode.connect(audioCtx.destination);
-        
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.05);
-    }
-
-    // Initialize audio on first click anywhere on the page
-    document.body.addEventListener('click', initAudio, { once: true });
-
-    // Attach hover sound to all buttons, links, and cards
-    document.querySelectorAll('button, a, .card-hover, .color-swatch').forEach(el => {
-        el.addEventListener('mouseenter', () => {
-            if (audioInitialized) playHoverTick();
-        });
-    });
-
-    // Add sound to your terminal input!
-    const termInputBox = document.getElementById('terminal-input');
-    if(termInputBox) {
-        termInputBox.addEventListener('keydown', (e) => {
-            if (audioInitialized && e.key !== 'Enter') {
-                playHoverTick(); // Plays a tiny tick every time you type a letter
-            }
-        });
-    }
-</script>
-<script>
-    // Apply spotlight class to all your existing cards
-    document.querySelectorAll('.card, .glass').forEach(card => {
-        card.classList.add('spotlight-card');
-        
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            
-            // Set CSS variables for the exact mouse position inside the card
-            card.style.setProperty('--mouse-x', `${x}px`);
-            card.style.setProperty('--mouse-y', `${y}px`);
-        });
-    });
 </script>
 <script>
     // Secret Code Easter Egg

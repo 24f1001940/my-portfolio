@@ -3143,16 +3143,12 @@ html {
   }
 }
 
-body {
-  animation: pageReveal 0.65s ease-out;
-}
-
 section,
 .card,
 .project-card,
 .instructor-card,
 .cert-card {
-  transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.35s ease;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 @keyframes pageReveal {
@@ -3295,14 +3291,14 @@ section,
 
 /* ---------- Global stability ---------- */
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scroll-padding-top: 84px;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
   min-width: 320px;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img,

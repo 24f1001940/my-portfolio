@@ -1596,88 +1596,11 @@
   }
 
   /* =========================================
-     FLOATING 3D ORB
+     FLOATING 3D ORB (DISABLED FOR CLEAN SCROLL)
      ========================================= */
 
   function initFloating3D() {
-    if (
-      document.getElementById(
-        'floating-3d'
-      )
-    ) {
-      return;
-    }
-
-    const prefersReducedMotion =
-      window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      ).matches;
-
-    const floatingEl =
-      document.createElement('div');
-
-    floatingEl.id =
-      'floating-3d';
-
-    floatingEl.className =
-      'floating-3d';
-
-    floatingEl.innerHTML =
-      '<div class="orb" aria-hidden="true"></div>';
-
-    document.body.appendChild(
-      floatingEl
-    );
-
-    if (prefersReducedMotion) {
-      return;
-    }
-
-    let frameId = null;
-    let lastX = 0;
-    let lastY = 0;
-
-    const updatePosition = () => {
-      frameId = null;
-
-      const x =
-        (
-          lastX /
-          window.innerWidth -
-          0.5
-        ) * 24;
-
-      const y =
-        (
-          lastY /
-          window.innerHeight -
-          0.5
-        ) * 18;
-
-      floatingEl.style.transform =
-        `translate3d(${x}px, ${y}px, 0)`;
-    };
-
-    window.addEventListener(
-      'mousemove',
-      event => {
-        lastX =
-          event.clientX;
-
-        lastY =
-          event.clientY;
-
-        if (!frameId) {
-          frameId =
-            window.requestAnimationFrame(
-              updatePosition
-            );
-        }
-      },
-      {
-        passive: true
-      }
-    );
+    // Intentionally disabled to keep page scrolling smooth and uncluttered.
   }
 
   /* =========================================
@@ -1704,6 +1627,46 @@
       skills: ['LangChain', 'LangGraph', 'Agentic AI', 'Python']
     },
     {
+      title: 'IBM RAG and Agentic AI (Professional Certificate Specialization)',
+      issuer: 'IBM (Coursera)',
+      issued: 'Apr 2026',
+      category: 'AI & Cloud',
+      credential_id: 'N6CZPR0B9KE6',
+      verify_url: 'https://www.coursera.org/account/accomplishments/specialization/N6CZPR0B9KE6',
+      image: 'images/certificates/ibm-rag-agentic-ai-2026.jpg',
+      skills: ['RAG', 'LangChain', 'LangGraph', 'CrewAI', 'AutoGen', 'MCP', 'Vector Databases']
+    },
+    {
+      title: 'AI Agent Developer Specialization',
+      issuer: 'Vanderbilt University (Coursera)',
+      issued: 'Apr 2026',
+      category: 'AI & Cloud',
+      credential_id: 'OUT1KCEPOE5L',
+      verify_url: 'https://www.coursera.org/account/accomplishments/specialization/OUT1KCEPOE5L',
+      image: 'images/certificates/vanderbilt-ai-agent-2026.jpg',
+      skills: ['Agentic AI Development', 'Prompt Engineering', 'Python', 'Autonomous Agents']
+    },
+    {
+      title: 'Programming with Google Go Specialization',
+      issuer: 'UC Irvine (Coursera)',
+      issued: 'Apr 2026',
+      category: 'Dev & Simulations',
+      credential_id: 'K27IPPVVQB0O',
+      verify_url: 'https://www.coursera.org/account/accomplishments/specialization/K27IPPVVQB0O',
+      image: 'images/certificates/uci-google-go-2026.jpg',
+      skills: ['Go (Programming Language)', 'Go Concurrency', 'Systems Programming']
+    },
+    {
+      title: 'Advanced Network Security Specialization',
+      issuer: 'LearnQuest (Coursera)',
+      issued: 'Apr 2026',
+      category: 'AI & Cloud',
+      credential_id: 'DIOK6I59M377',
+      verify_url: 'https://www.coursera.org/account/accomplishments/specialization/DIOK6I59M377',
+      image: 'images/certificates/learnquest-network-security-2026.jpg',
+      skills: ['Network Security', 'Zero Trust', 'Cloud & Hybrid Security', 'Threat Mitigation']
+    },
+    {
       title: 'GATE 2026 — Data Science and Artificial Intelligence (DA)',
       issuer: 'IIT Guwahati (GATE / NCB)',
       issued: 'Mar 2026',
@@ -1720,6 +1683,34 @@
       credential_id: 'CS26S33040107 | AIR 5633 | Score 533',
       image: 'images/certificates/gate-2026-cs.jpg',
       skills: ['Algorithms', 'Operating Systems', 'DBMS', 'Computer Networks']
+    },
+    {
+      title: 'Certificate of Enrollment — Islamic Studies (2-Year Program)',
+      issuer: 'Zad Academy',
+      issued: 'Jan 2026',
+      category: 'Experience & Edu',
+      credential_id: 'Batch 2026-2028',
+      image: 'images/certificates/zad-academy-enrollment-2026.jpg',
+      skills: ['Research Skills', 'Critical Thinking', 'Classical Studies']
+    },
+    {
+      title: 'Introduction to Large Language Models (LLMs) (Elite Silver - 75%)',
+      issuer: 'NPTEL (IIT Madras)',
+      issued: 'Nov 2025',
+      category: 'NPTEL',
+      credential_id: 'NPTEL25CS161S1165400699',
+      verify_url: 'https://internalapp.nptel.ac.in/NOC/NOC25/SEM2/Ecertificates/106/noc25-cs161/Course/NPTEL25CS161S116540069910651231.pdf',
+      image: 'images/certificates/nptel-llm-2025.jpg',
+      skills: ['Large Language Models (LLM)', 'Deep Learning', 'Transformers']
+    },
+    {
+      title: 'Reinforcement Learning (12-Week Proctored Course)',
+      issuer: 'NPTEL (IIT Madras)',
+      issued: 'Nov 2025',
+      category: 'NPTEL',
+      credential_id: 'NPTEL25CS92S365400585',
+      image: 'images/certificates/nptel-rl-2025.jpg',
+      skills: ['Reinforcement Learning', 'MDPs', 'Policy Optimization']
     },
     {
       title: 'Diploma in Data Science (Provisional Certificate)',
@@ -1745,6 +1736,7 @@
       issued: 'Jun 2025',
       category: 'Dev & Simulations',
       credential_id: 'UC-96714476-5206-430e-b69e-dd1c8da8caa9',
+      verify_url: 'https://udemy-certificate.s3.amazonaws.com/image/UC-96714476-5206-430e-b69e-dd1c8da8caa9.jpg',
       image: 'images/certificates/udemy-r-programming-2025.jpg',
       skills: ['R (Programming Language)', 'Data Analysis', 'Data Visualization']
     },
@@ -1754,8 +1746,19 @@
       issued: 'Jun 2025',
       category: 'Dev & Simulations',
       credential_id: 'UC-a9096d27-adeb-4de9-ba39-bc1c99dd695a',
+      verify_url: 'https://ude.my/UC-a9096d27-adeb-4de9-ba39-bc1c99dd695a',
       image: 'images/certificates/udemy-r-bootcamp-2025.jpg',
       skills: ['R (Programming Language)', 'Statistical Computing']
+    },
+    {
+      title: 'Complete Data Science, Machine Learning, DL, NLP Bootcamp',
+      issuer: 'Udemy',
+      issued: 'May 2025',
+      category: 'AI & Cloud',
+      credential_id: 'UC-051a5a67-df3d-47d3-9e2b-a92a00e541f4',
+      verify_url: 'https://ude.my/UC-051a5a67-df3d-47d3-9e2b-a92a00e541f4',
+      image: 'images/certificates/udemy-complete-ds-bootcamp-2025.jpg',
+      skills: ['Data Science', 'Machine Learning', 'Deep Learning', 'NLP']
     },
     {
       title: 'SQL (Intermediate)',
@@ -1763,6 +1766,7 @@
       issued: 'May 2025',
       category: 'Dev & Simulations',
       credential_id: '82F37102B2B3',
+      verify_url: 'https://www.hackerrank.com/certificates/82f37102b2b3',
       image: 'images/certificates/hackerrank-sql-intermediate-2025.jpg',
       skills: ['SQL', 'Joins & Subqueries', 'Aggregations']
     },
@@ -1772,6 +1776,7 @@
       issued: 'May 2025',
       category: 'AI & Cloud',
       credential_id: 'Ab-gYy8sTUOGKS6sGPpn6w',
+      verify_url: 'https://learn.nvidia.com/certificates?id=Ab-gYy8sTUOGKS6sGPpn6w',
       image: 'images/certificates/nvidia-llm-prompt-2025.jpg',
       skills: ['Large Language Models', 'Prompt Engineering', 'Generative AI']
     },
@@ -1781,6 +1786,7 @@
       issued: 'May 2025',
       category: 'AI & Cloud',
       credential_id: '0ZHYY4CD861B',
+      verify_url: 'https://coursera.org/verify/0ZHYY4CD861B',
       image: 'images/certificates/duke-mlops-tools-2025.jpg',
       skills: ['MLflow', 'Hugging Face', 'MLOps']
     },
@@ -1790,6 +1796,7 @@
       issued: 'May 2025',
       category: 'AI & Cloud',
       credential_id: 'JUBMWZWC9X30',
+      verify_url: 'https://www.coursera.org/account/accomplishments/specialization/certificate/JUBMWZWC9X30',
       image: 'images/certificates/duke-mlops-2025.jpg',
       skills: ['MLOps', 'Microsoft Azure']
     },
@@ -1799,6 +1806,7 @@
       issued: 'May 2025',
       category: 'AI & Cloud',
       credential_id: 'e443737a-3c52-11f0-b3a3-e7d3d7b94855',
+      verify_url: 'https://www.udacity.com/certificate/e/e443737a-3c52-11f0-b3a3-e7d3d7b94855',
       image: 'images/certificates/udacity-genai-aws-2025.jpg',
       skills: ['Generative AI', 'AWS', 'Prompt Engineering']
     },
@@ -1808,6 +1816,7 @@
       issued: 'May 2025',
       category: 'AI & Cloud',
       credential_id: 'TFB2BUAGEOGZ',
+      verify_url: 'https://www.coursera.org/account/accomplishments/specialization/TFB2BUAGEOGZ',
       image: 'images/certificates/google-ai-essentials-2025.jpg',
       skills: ['Artificial Intelligence (AI)', 'Prompt Engineering', 'Generative AI', 'Data Ethics']
     },
@@ -1817,6 +1826,7 @@
       issued: 'May 2025',
       category: 'AI & Cloud',
       credential_id: 'P0Y1J8V51J3P',
+      verify_url: 'https://coursera.org/verify/P0Y1J8V51J3P',
       image: 'images/certificates/google-job-ai-2025.jpg',
       skills: ['Applied AI', 'Productivity']
     },
@@ -1826,6 +1836,7 @@
       issued: 'May 2025',
       category: 'AI & Cloud',
       credential_id: '6UGSKTVUYF21',
+      verify_url: 'https://coursera.org/verify/6UGSKTVUYF21',
       image: 'images/certificates/coursera-foundations-ai-2025.jpg',
       skills: ['Machine Learning', 'Artificial Intelligence']
     },
@@ -1835,12 +1846,13 @@
       issued: 'May 2025',
       category: 'Dev & Simulations',
       credential_id: 'L6N954SVI6KW',
+      verify_url: 'https://www.coursera.org/account/accomplishments/professional-cert/certificate/L6N954SVI6KW',
       image: 'images/certificates/google-it-support-2025.jpg',
       skills: ['Networking', 'System Administration', 'Security']
     },
     {
       title: 'Quantum Algorithms and Cryptography',
-      issuer: 'NPTEL',
+      issuer: 'NPTEL (IIT Madras)',
       issued: 'May 2025',
       category: 'NPTEL',
       credential_id: 'NPTEL25CS61S653704198',
@@ -1849,10 +1861,12 @@
     },
     {
       title: 'Blockchain and its Applications',
-      issuer: 'NPTEL',
+      issuer: 'NPTEL (IIT Kharagpur)',
       issued: 'May 2025',
       category: 'NPTEL',
       credential_id: 'NPTEL25CS08S553703455',
+      verify_url: 'https://internalapp.nptel.ac.in/NOC/NOC25/SEM1/Ecertificates/106/noc25-cs08/Course/NPTEL25CS08S55370345504212853.pdf',
+      image: 'images/certificates/nptel-blockchain-2025.jpg',
       skills: ['Blockchain', 'Distributed Systems']
     },
     {
@@ -1861,6 +1875,7 @@
       issued: 'May 2025',
       category: 'AI & Cloud',
       credential_id: 'PLAN-034A5530450D',
+      verify_url: 'https://skills.yourlearning.ibm.com/certificate/share/d27518ce15ewogICJsZWFybmVyQ05VTSIgOiAiMjUyMjc1NVJFRyIsCiAgIm9iamVjdFR5cGUiIDogIkFDVElWSVRZIiwKICAib2JqZWN0SWQiIDogIlBMQU4tMDM0QTU1MzA0NTBEIgp9be940750ca-10',
       image: 'images/certificates/ibm-quantum-2025.jpg',
       skills: ['Quantum Computing', 'Quantum Algorithms']
     },
@@ -1870,6 +1885,7 @@
       issued: 'May 2025',
       category: 'AI & Cloud',
       credential_id: 'TMC5KZ0ILM1T',
+      verify_url: 'https://coursera.org/verify/TMC5KZ0ILM1T',
       image: 'images/certificates/packt-qiskit-2025.jpg',
       skills: ['Qiskit', 'Quantum Computing', 'Cryptography']
     },
@@ -1879,6 +1895,7 @@
       issued: 'May 2025',
       category: 'AI & Cloud',
       credential_id: 'X75D12MNCYJ1',
+      verify_url: 'https://www.coursera.org/account/accomplishments/specialization/certificate/X75D12MNCYJ1',
       image: 'images/certificates/packt-quantum-2025.jpg',
       skills: ['Quantum Algorithms']
     },
@@ -1888,6 +1905,7 @@
       issued: 'May 2025',
       category: 'AI & Cloud',
       credential_id: 'UC-e7e6c3e9-60c9-46f0-960b-420f54349acf',
+      verify_url: 'https://ude.my/UC-e7e6c3e9-60c9-46f0-960b-420f54349acf',
       image: 'images/certificates/udemy-quantum-kitchen-2025.jpg',
       skills: ['Quantum Computing']
     },
@@ -1897,6 +1915,8 @@
       issued: 'May 2025',
       category: 'AI & Cloud',
       credential_id: 'UC-50225f5e-4aba-4f10-8c57-8ef05a49645e',
+      verify_url: 'https://udemy-certificate.s3.amazonaws.com/pdf/UC-50225f5e-4aba-4f10-8c57-8ef05a49645e.pdf',
+      image: 'images/certificates/udemy-azure-quantum-2025.jpg',
       skills: ['Quantum Computing', 'Microsoft Azure']
     },
     {
@@ -1905,6 +1925,8 @@
       issued: 'May 2025',
       category: 'AI & Cloud',
       credential_id: 'UC-11de9d0e-6396-4463-ad2e-949a4a06d5a9',
+      verify_url: 'https://www.udemy.com/certificate/UC-11de9d0e-6396-4463-ad2e-949a4a06d5a9/',
+      image: 'images/certificates/udemy-prompt-engineering-2025.jpg',
       skills: ['Prompt Engineering']
     },
     {
@@ -1921,22 +1943,28 @@
       issuer: 'Forage',
       issued: 'May 2025',
       category: 'Dev & Simulations',
-      credential_id: 'jPdQR9hkxZi2xnByu'
+      credential_id: 'jPdQR9hkxZi2xnByu',
+      verify_url: 'https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/uxGH3sjkNN8brpyKQ/BF9cCduWYEyMJiLea_uxGH3sjkNN8brpyKQ_QL5QPegaNqcH6y7Ke_1748503344476_completion_certificate.pdf',
+      image: 'images/certificates/forage-dlapiper-cyber-2025.jpg',
+      skills: ['Cybersecurity', 'Data Privacy']
     },
     {
       title: 'Fundamentals of Digital Marketing',
       issuer: 'Google Digital Garage',
       issued: 'May 2025',
       category: 'Dev & Simulations',
-      credential_id: '385511428'
+      credential_id: '385511428',
+      verify_url: 'https://skillshop.exceedlms.com/student/award/V2GmUuD6RtpnGasYK8epRja8',
+      skills: ['Digital Marketing', 'Analytics']
     },
     {
       title: 'AWS Academy Graduate - AWS Academy Cloud Foundations',
       issuer: 'Amazon Web Services (AWS)',
       issued: 'Apr 2025',
       category: 'AI & Cloud',
-      credential_id: 'https://www.credly.com/badges/dc780f93-7435-46e3-abd1-0d8e554deb9c/print',
-      image: 'images/certificates/aws-cloud-foundations.png',
+      credential_id: 'AWS-CF-2025',
+      verify_url: 'https://www.credly.com/badges/dc780f93-7435-46e3-abd1-0d8e554deb9c/public_url',
+      image: 'images/certificates/aws-cloud-foundations-cert.jpg',
       skills: ['AWS Pricing', 'AWS Architecture', 'AWS Cloud']
     },
     {
@@ -1945,14 +1973,18 @@
       issued: 'Apr 2025',
       category: 'NPTEL',
       credential_id: 'NPTEL25HS47S634100740',
+      verify_url: 'https://internalapp.nptel.ac.in/NOC/NOC25/SEM1/Ecertificates/109/noc25-hs47/Course/NPTEL25HS47S63410074001217955.pdf',
       image: 'images/certificates/nptel-psychology-2025.jpg',
       skills: ['Cognitive Psychology', 'Behavioral Sciences']
     },
     {
       title: 'Emotional Intelligence',
-      issuer: 'NPTEL',
+      issuer: 'NPTEL (IIT Kharagpur)',
       issued: 'Apr 2025',
       category: 'NPTEL',
+      credential_id: 'NPTEL25HS16S534100010',
+      verify_url: 'https://internalapp.nptel.ac.in/NOC/NOC25/SEM1/Ecertificates/109/noc25-hs16/Course/NPTEL25HS16S53410001001217955.pdf',
+      image: 'images/certificates/nptel-emotional-intelligence-2025.jpg',
       skills: ['Emotional Intelligence', 'Leadership', 'Decision-Making']
     },
     {
@@ -1970,6 +2002,7 @@
       issued: 'Mar 2025',
       category: 'Dev & Simulations',
       credential_id: '67cebd99193b202b45e8ad73',
+      verify_url: 'https://api.badgr.io/public/assertions/dL6z79vTQmW6r-AV72Hipg',
       image: 'images/certificates/postman-api-expert-2025.jpg',
       skills: ['REST APIs', 'API Testing', 'Postman']
     },
@@ -1979,21 +2012,29 @@
       issued: 'Mar 2025',
       category: 'Dev & Simulations',
       credential_id: 'PbsngJhxSy54qcKnw',
-      skills: ['Python', 'Data Science']
+      verify_url: 'https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/SKZxezskWgmFjRvj9/Tcz8gTtprzAS4xSoK_SKZxezskWgmFjRvj9_QL5QPegaNqcH6y7Ke_1741410189581_completion_certificate.pdf',
+      image: 'images/certificates/forage-bcg-ds-2025.jpg',
+      skills: ['Python', 'Data Science', 'Predictive Modeling']
     },
     {
       title: 'Electronic Arts - Software Engineering Job Simulation',
       issuer: 'Forage',
       issued: 'Mar 2025',
       category: 'Dev & Simulations',
-      credential_id: 'FygqshTwePyXZ2LXs'
+      credential_id: 'FygqshTwePyXZ2LXs',
+      verify_url: 'https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/j43dGscQHtJJ57N54/a77WE3de8qrxWferQ_j43dGscQHtJJ57N54_QL5QPegaNqcH6y7Ke_1741415236349_completion_certificate.pdf',
+      image: 'images/certificates/forage-ea-se-2025.jpg',
+      skills: ['C++', 'Object-Oriented Design']
     },
     {
       title: 'City of Moreton Bay - Entrepreneurship and Innovation Job Simulation',
       issuer: 'Forage',
       issued: 'Mar 2025',
       category: 'Dev & Simulations',
-      credential_id: 'vJTkXhuaCxqxvrem8'
+      credential_id: 'vJTkXhuaCxqxvrem8',
+      verify_url: 'https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/2t4QruSmKkrN8jr7G/EKaCv98yuzCpMzj2X_2t4QruSmKkrN8jr7G_QL5QPegaNqcH6y7Ke_1741701288810_completion_certificate.pdf',
+      image: 'images/certificates/forage-moretonbay-2025.jpg',
+      skills: ['Product Strategy', 'Innovation']
     },
     {
       title: 'Hewlett Packard Enterprise - Software Engineering Job Simulation',
@@ -2001,14 +2042,16 @@
       issued: 'Dec 2024',
       category: 'Dev & Simulations',
       credential_id: 'Z9oxTFYocRxyg7rtk',
+      verify_url: 'https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/fgHAi6dLhpRsGKyyN/da2T3WZCbMAJD7bNB_fgHAi6dLhpRsGKyyN_QL5QPegaNqcH6y7Ke_1735295049309_completion_certificate.pdf',
       image: 'images/certificates/forage-hpe-se-2024.jpg',
       skills: ['Spring Framework', 'Java']
     },
     {
-      title: 'Cloud Computing',
+      title: 'Cloud Computing — GDG on Campus Jamia Millia Islamia',
       issuer: 'Google Developer Groups',
       issued: 'Dec 2024',
       category: 'AI & Cloud',
+      verify_url: 'https://www.cloudskillsboost.google/public_profiles/d99255f7-79e1-4b23-b61d-c6ba9a323bbd',
       skills: ['Google Cloud Platform (GCP)', 'Cloud Computing']
     },
     {
@@ -2026,6 +2069,7 @@
       issued: 'Aug 2024',
       category: 'AI & Cloud',
       credential_id: '4UTnw3WaNu',
+      verify_url: 'https://isrolms.iirs.gov.in/mod/customcert/verify_certificate.php?contextid=1049408',
       image: 'images/certificates/isro-aiml-geodata-2024.jpg',
       skills: ['Machine Learning', 'Geodata Analysis']
     },
@@ -2043,6 +2087,7 @@
       issued: 'Aug 2024',
       category: 'AI & Cloud',
       credential_id: 'QL5QPegaNqcH6y7Ke',
+      verify_url: 'https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/BCG%20/gabev3vXhuACr48eb_BCG_QL5QPegaNqcH6y7Ke_1723656970517_completion_certificate.pdf',
       image: 'images/certificates/forage-bcg-genai-2024.jpg',
       skills: ['Financial Analysis', 'Generative AI']
     },
@@ -2051,22 +2096,36 @@
       issuer: 'IBM SkillsBuild',
       issued: 'Aug 2024',
       category: 'AI & Cloud',
-      credential_id: 'https://www.credly.com/badges/8cb38686-2628-46b6-afd2-a579741ccbeb/public_url',
+      credential_id: 'Credly-IBM-AI',
+      verify_url: 'https://www.credly.com/go/gWh4MfzM',
       image: 'images/certificates/ibm-ai-2024.png',
       skills: ['Artificial Intelligence']
     },
     {
-      title: 'Data Visualisation: Empowering Business with Effective Insights',
+      title: 'Data Visualisation: Empowering Business with Effective Insights (Tata Group)',
       issuer: 'Forage',
       issued: 'Aug 2024',
       category: 'Dev & Simulations',
-      credential_id: 'QL5QPegaNqcH6y7Ke'
+      credential_id: 'QL5QPegaNqcH6y7Ke',
+      verify_url: 'https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Tata/MyXvBcppsW2FkNYCX_Tata%20Group_QL5QPegaNqcH6y7Ke_1723359834817_completion_certificate.pdf',
+      image: 'images/certificates/forage-tata-dataviz-2024.jpg',
+      skills: ['Data Visualization', 'Business Intelligence']
+    },
+    {
+      title: 'The Agnirva Space Internship Program (8 Weeks / 80 Hrs)',
+      issuer: 'Agnirva Space Community (ISRO Tutor)',
+      issued: 'Jul 2024',
+      category: 'Experience & Edu',
+      credential_id: 'Agnirva-2024',
+      image: 'images/certificates/agnirva-space-internship-2024.jpg',
+      skills: ['Satellite Communications', 'Spacecraft Systems', 'Mission Design']
     },
     {
       title: 'Google Cloud Computing Foundations & Generative AI',
       issuer: 'GDSC',
       issued: 'Feb 2024',
       category: 'AI & Cloud',
+      verify_url: 'https://www.cloudskillsboost.google/public_profiles/cfc6b1fe-c7aa-4dc0-96ac-baac764b5644',
       skills: ['Machine Learning', 'GCP']
     },
     {
@@ -2075,6 +2134,7 @@
       issued: 'Aug 2023',
       category: 'Dev & Simulations',
       credential_id: 'QL5QPegaNqcH6y7Ke',
+      verify_url: 'https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Wells%20Fargo/9Wvq4L2WCFQDyyPp3_Wells%20Fargo_QL5QPegaNqcH6y7Ke_1691249011488_completion_certificate.pdf',
       image: 'images/certificates/forage-wellsfargo-se-2023.jpg',
       skills: ['Data Modeling', 'Software Engineering']
     }
@@ -2090,8 +2150,11 @@
     'GATE',
     'AI & Cloud',
     'NPTEL',
-    'Dev & Simulations'
+    'Dev & Simulations',
+    'Experience & Edu'
   ];
+
+  const DEFAULT_ALL_VISIBLE = 12;
 
   function ensureCertLightbox() {
     let modal = document.getElementById('cert-lightbox-modal');
@@ -2179,6 +2242,8 @@
     if (closeBtn) closeBtn.focus();
   }
 
+  window.openCertLightbox = openCertLightbox;
+
   function createCertCard(cert) {
     const card = document.createElement('article');
     card.className = 'cert-card';
@@ -2254,9 +2319,13 @@
       actions.appendChild(previewBtn);
     }
 
-    if (cert.credential_id && /^https?:\/\//i.test(String(cert.credential_id))) {
+    const verifyHref =
+      cert.verify_url ||
+      (cert.credential_id && /^https?:\/\//i.test(String(cert.credential_id)) ? String(cert.credential_id) : '');
+
+    if (verifyHref) {
       const link = document.createElement('a');
-      link.href = String(cert.credential_id);
+      link.href = verifyHref;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.className = 'cert-link';
@@ -2280,22 +2349,79 @@
     container.dataset.rendered = 'true';
 
     let activeCategory = 'All';
+    let searchQuery = '';
+    let showAllMode = false;
+
+    const controls = document.createElement('div');
+    controls.className = 'cert-controls';
+
+    const searchInput = document.createElement('input');
+    searchInput.type = 'search';
+    searchInput.className = 'cert-search-input';
+    searchInput.placeholder = 'Search certifications by title, issuer, skill, or ID...';
+    searchInput.setAttribute('aria-label', 'Search certifications');
 
     const filterBar = document.createElement('div');
     filterBar.className = 'cert-filters';
     filterBar.setAttribute('role', 'tablist');
     filterBar.setAttribute('aria-label', 'Filter certifications by category');
 
+    controls.append(searchInput, filterBar);
+
+    const loadMoreWrap = document.createElement('div');
+    loadMoreWrap.className = 'cert-load-more-wrap';
+
+    const loadMoreBtn = document.createElement('button');
+    loadMoreBtn.type = 'button';
+    loadMoreBtn.className = 'cert-load-more-btn';
+    loadMoreWrap.appendChild(loadMoreBtn);
+
     const renderGrid = () => {
       container.replaceChildren();
-      const filtered =
-        activeCategory === 'All'
-          ? certifications
-          : certifications.filter(cert => cert.category === activeCategory);
+      const q = searchQuery.trim().toLowerCase();
 
-      const fragment = document.createDocumentFragment();
-      filtered.forEach(cert => fragment.appendChild(createCertCard(cert)));
-      container.appendChild(fragment);
+      const filtered = certifications.filter(cert => {
+        if (activeCategory !== 'All' && cert.category !== activeCategory) {
+          return false;
+        }
+        if (!q) return true;
+        const haystack = [
+          cert.title,
+          cert.issuer,
+          cert.issued,
+          cert.credential_id,
+          ...(Array.isArray(cert.skills) ? cert.skills : [])
+        ]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase();
+        return haystack.includes(q);
+      });
+
+      const isDefaultCompact = activeCategory === 'All' && !q && !showAllMode;
+      const itemsToRender = isDefaultCompact
+        ? filtered.slice(0, DEFAULT_ALL_VISIBLE)
+        : filtered;
+
+      if (!itemsToRender.length) {
+        const empty = document.createElement('p');
+        empty.className = 'cert-empty-state';
+        empty.textContent = 'No certifications match your search. Try clearing the search filter.';
+        container.appendChild(empty);
+      } else {
+        const fragment = document.createDocumentFragment();
+        itemsToRender.forEach(cert => fragment.appendChild(createCertCard(cert)));
+        container.appendChild(fragment);
+      }
+
+      if (activeCategory === 'All' && !q && filtered.length > DEFAULT_ALL_VISIBLE) {
+        loadMoreWrap.hidden = false;
+        loadMoreBtn.textContent = showAllMode
+          ? `Show Fewer (${DEFAULT_ALL_VISIBLE})`
+          : `Show All ${filtered.length} Certifications (+${filtered.length - DEFAULT_ALL_VISIBLE} More)`;
+      } else {
+        loadMoreWrap.hidden = true;
+      }
     };
 
     CERT_CATEGORIES.forEach(category => {
@@ -2326,8 +2452,23 @@
       filterBar.appendChild(btn);
     });
 
+    searchInput.addEventListener('input', event => {
+      searchQuery = event.target.value || '';
+      renderGrid();
+    });
+
+    loadMoreBtn.addEventListener('click', () => {
+      showAllMode = !showAllMode;
+      renderGrid();
+    });
+
     if (container.parentNode) {
-      container.parentNode.insertBefore(filterBar, container);
+      container.parentNode.insertBefore(controls, container);
+      if (container.nextSibling) {
+        container.parentNode.insertBefore(loadMoreWrap, container.nextSibling);
+      } else {
+        container.parentNode.appendChild(loadMoreWrap);
+      }
     }
 
     renderGrid();
@@ -2779,59 +2920,3 @@ async function loadYouTubeData() {
     scrollToTop;
 
 })();
-
-
-
-document.addEventListener('DOMContentLoaded', () => {
-
-  // 1. 3D Card Tilt Effect on Mouse Move
-  const tiltCards = document.querySelectorAll('.card, .project-card, .achievement-card, .instructor-card');
-  
-  tiltCards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-      
-      const rotateX = ((y - centerY) / centerY) * -10;
-      const rotateY = ((x - centerX) / centerX) * 10;
-
-      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
-    });
-
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-    });
-  });
-
-  // 2. Magnetic Pull Effect for Navigation & Primary Buttons
-  const magneticBtns = document.querySelectorAll('.btn, .nav-link, .color-swatch');
-  
-  magneticBtns.forEach(btn => {
-    btn.addEventListener('mousemove', (e) => {
-      const rect = btn.getBoundingClientRect();
-      const x = e.clientX - (rect.left + rect.width / 2);
-      const y = e.clientY - (rect.top + rect.height / 2);
-      
-      btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px) scale(1.04)`;
-    });
-
-    btn.addEventListener('mouseleave', () => {
-      btn.style.transform = 'translate(0px, 0px) scale(1)';
-    });
-  });
-
-  // 3. Dynamic Click Ripple Visual Feedback
-  document.addEventListener('click', (e) => {
-    const ripple = document.createElement('div');
-    ripple.className = 'click-ripple';
-    ripple.style.left = `${e.clientX}px`;
-    ripple.style.top = `${e.clientY}px`;
-    document.body.appendChild(ripple);
-    
-    setTimeout(() => ripple.remove(), 600);
-  });
-
-});

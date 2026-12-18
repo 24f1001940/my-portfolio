@@ -35,197 +35,29 @@
      2. DUAL-RING MAGNETIC CURSOR & CLICK SPARKS
      ========================================================================== */
   function initCursorAndSparks() {
-    if ( prefersReducedMotion ) return;
-
-    // Click Sparks (works on both desktop and mobile)
-    const sparkColors = ['#6366f1', '#06b6d4', '#a855f7', '#10b981', '#38bdf8'];
-    window.addEventListener('click', (e) => {
-      for (let i = 0; i < 8; i++) {
-        const spark = document.createElement('span');
-        spark.className = 'fx-spark';
-        const angle = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.4;
-        const dist = 24 + Math.random() * 28;
-        spark.style.left = `${e.clientX}px`;
-        spark.style.top = `${e.clientY}px`;
-        spark.style.background = sparkColors[i % sparkColors.length];
-        spark.style.boxShadow = `0 0 8px ${sparkColors[i % sparkColors.length]}`;
-        spark.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
-        spark.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
-        document.body.appendChild(spark);
-        setTimeout(() => spark.remove(), 650);
-      }
-    }, { passive: true });
-
-    if (isTouchDevice) return;
-
-    const dot = document.createElement('div');
-    dot.className = 'fx-cursor-dot';
-    const ring = document.createElement('div');
-    ring.className = 'fx-cursor-ring';
-    document.body.appendChild(dot);
-    document.body.appendChild(ring);
-
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-    let ringX = mouseX;
-    let ringY = mouseY;
-
-    window.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      dot.style.left = `${mouseX}px`;
-      dot.style.top = `${mouseY}px`;
-    }, { passive: true });
-
-    window.addEventListener('mousedown', () => ring.classList.add('fx-cursor-click'));
-    window.addEventListener('mouseup', () => ring.classList.remove('fx-cursor-click'));
-
-    function renderCursor() {
-      ringX += (mouseX - ringX) * 0.18;
-      ringY += (mouseY - ringY) * 0.18;
-      ring.style.left = `${ringX}px`;
-      ring.style.top = `${ringY}px`;
-      requestAnimationFrame(renderCursor);
-    }
-    renderCursor();
-
-    const interactiveSel = 'a, button, .btn, input, textarea, select, [role="button"], .project-card, .card, .course-card, .cert-card, .skill-card, .fx-3d-btn';
-    document.addEventListener('mouseover', (e) => {
-      if (e.target.closest(interactiveSel)) ring.classList.add('fx-cursor-hover');
-    });
-    document.addEventListener('mouseout', (e) => {
-      if (e.target.closest(interactiveSel)) ring.classList.remove('fx-cursor-hover');
-    });
+    // Disabled custom tracking cursor and click sparks for smooth, distraction-free scrolling.
   }
 
   /* ==========================================================================
      3. 3D PERSPECTIVE TILT & GLARE FOR PORTFOLIO CARDS
      ========================================================================== */
   function init3DTiltCards() {
-    if (isTouchDevice || prefersReducedMotion) return;
-
-    const cardSelectors = [
-      '.project-card',
-      '.card',
-      '.skill-card',
-      '.skill-category',
-      '.cert-card',
-      '.certification-card',
-      '.course-card',
-      '.experience-card',
-      '.timeline-content',
-      '.stat-card',
-      '.bento-item',
-      '.glass-card',
-      '.service-card',
-      '[data-tilt]'
-    ].join(', ');
-
-    const bindCard = (card) => {
-      if (card.dataset.fxTiltReady) return;
-      card.dataset.fxTiltReady = 'true';
-      card.classList.add('fx-tilt-card');
-
-      let glare = card.querySelector('.fx-glare');
-      if (!glare) {
-        glare = document.createElement('div');
-        glare.className = 'fx-glare';
-        card.appendChild(glare);
-      }
-
-      const maxTilt = parseFloat(card.dataset.maxTilt) || 9;
-
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-
-        const rotateX = ((y - centerY) / centerY) * -maxTilt;
-        const rotateY = ((x - centerX) / centerX) * maxTilt;
-
-        card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`;
-
-        const px = (x / rect.width) * 100;
-        const py = (y / rect.height) * 100;
-        glare.style.background = `radial-gradient(circle at ${px}% ${py}%, rgba(255, 255, 255, 0.22) 0%, rgba(6, 182, 212, 0.08) 40%, transparent 70%)`;
-      });
-
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-      });
-    };
-
-    const scanAll = () => {
-      document.querySelectorAll(cardSelectors).forEach(bindCard);
-      // Also float hero avatar/image containers automatically
-      document.querySelectorAll('.hero-image, .hero-avatar, .profile-img-wrapper, .hero-visual').forEach((el) => {
-        el.classList.add('fx-float-3d');
-      });
-    };
-
-    scanAll();
-    const observer = new MutationObserver(scanAll);
-    observer.observe(document.body, { childList: true, subtree: true });
+    // Disabled per-frame mousemove tilt/glare transforms to eliminate scroll and layout jank.
   }
 
   /* ==========================================================================
      4. MAGNETIC BUTTON PHYSICS
      ========================================================================== */
   function initMagneticButtons() {
-    if (isTouchDevice || prefersReducedMotion) return;
-
-    const btnSelectors = '.btn, .cta-btn, .hero-btn, .social-link, .social-icon, .nav-cta, [data-magnetic]';
-    const bindMagnetic = (btn) => {
-      if (btn.dataset.fxMagReady) return;
-      btn.dataset.fxMagReady = 'true';
-      btn.classList.add('fx-magnetic');
-
-      btn.addEventListener('mousemove', (e) => {
-        const rect = btn.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
-        btn.style.transform = `translate(${(x * 0.26).toFixed(1)}px, ${(y * 0.26).toFixed(1)}px)`;
-      });
-
-      btn.addEventListener('mouseleave', () => {
-        btn.style.transform = 'translate(0px, 0px)';
-      });
-    };
-
-    document.querySelectorAll(btnSelectors).forEach(bindMagnetic);
+    // Disabled cursor-following button offsets for crisp click targets.
   }
 
   /* ==========================================================================
-     5. 3D SCROLL REVEAL OBSERVER
+     5. SCROLL REVEAL OBSERVER (LIGHTWEIGHT INSTANT VISIBILITY)
      ========================================================================== */
   function initScrollReveal3D() {
-    if (prefersReducedMotion) return;
-
-    const targets = document.querySelectorAll(
-      'section > .container, .section-header, .section-title, .project-card, .skill-category, .cert-card, .course-card, .timeline-item, .stat-card'
-    );
-
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('fx-visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
-
-    targets.forEach((el, idx) => {
-      // If element is already above or inside the initial viewport, show immediately
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.9) {
-        el.classList.add('fx-visible');
-      } else {
-        el.classList.add('fx-reveal');
-        el.style.transitionDelay = `${(idx % 4) * 65}ms`;
-        io.observe(el);
-      }
+    document.querySelectorAll('.fx-reveal').forEach((el) => {
+      el.classList.add('fx-visible');
     });
   }
 
@@ -373,20 +205,29 @@
     gridMesh.position.y = -10;
     gridModeGroup.add(gridMesh);
 
-    // --- MODE SWITCHER HUD ---
-    let currentMode = localStorage.getItem('saqib_3d_mode') || 'core';
+    // --- MODE SWITCHER HUD (default 'off' for effortless scrolling; toggle on anytime) ---
+    let currentMode = localStorage.getItem('saqib_3d_mode_v2') || 'off';
+    let animFrameId = null;
 
     function applyMode(mode) {
       currentMode = mode;
-      localStorage.setItem('saqib_3d_mode', mode);
+      localStorage.setItem('saqib_3d_mode_v2', mode);
       coreModeGroup.visible = mode === 'core';
       vortexModeGroup.visible = mode === 'vortex';
       gridModeGroup.visible = mode === 'grid';
       canvas.style.opacity = mode === 'off' ? '0' : '0.88';
+      canvas.style.display = mode === 'off' ? 'none' : 'block';
 
       document.querySelectorAll('.fx-3d-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.mode === mode);
       });
+
+      if (mode !== 'off' && !animFrameId) {
+        animate();
+      } else if (mode === 'off' && animFrameId) {
+        window.cancelAnimationFrame(animFrameId);
+        animFrameId = null;
+      }
     }
 
     const hud = document.createElement('div');
@@ -430,13 +271,16 @@
       polyGroup.position.x = window.innerWidth > 992 ? 12 : 0;
     });
 
-    // --- ANIMATION LOOP ---
+    // --- ANIMATION LOOP (runs only when a 3D mode is active) ---
     const clock = new THREE.Clock();
     const gridPosAttr = gridGeo.attributes.position;
 
     function animate() {
-      requestAnimationFrame(animate);
-      if (currentMode === 'off') return;
+      if (currentMode === 'off') {
+        animFrameId = null;
+        return;
+      }
+      animFrameId = window.requestAnimationFrame(animate);
 
       const t = clock.getElapsedTime();
 
@@ -469,7 +313,9 @@
       renderer.render(scene, camera);
     }
 
-    animate();
+    if (currentMode !== 'off') {
+      animate();
+    }
   }
 
   /* ==========================================================================

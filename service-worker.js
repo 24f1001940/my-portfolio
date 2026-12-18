@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mohd-saqib-portfolio-v2026-12-certs';
+const CACHE_NAME = 'mohd-saqib-portfolio-v2026-12-18-li';
 const ASSETS = [
   '/',
   '/index.html',

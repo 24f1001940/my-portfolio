@@ -1400,6 +1400,7 @@ class PortfolioChatbot {
             "skills": {
                 "languages": [
                     "Python",
+                    "Go",
                     "C++",
                     "C",
                     "Java",
@@ -1446,7 +1447,10 @@ class PortfolioChatbot {
                     "Generative AI",
                     "Large Language Models (LLMs)",
                     "RAG",
-                    "AI Agents",
+                    "AI Agents & Agentic AI",
+                    "LangChain & LangGraph",
+                    "CrewAI & AutoGen",
+                    "Reinforcement Learning",
                     "Prompt Engineering",
                     "LLM Integration",
                     "Tool Calling",
@@ -1713,8 +1717,9 @@ class PortfolioChatbot {
                 "Pursuing M.Tech in Computer Engineering with focus on AI & ML at Jamia Millia Islamia",
                 "Completing 142-credit IIT Madras BS in Data Science & Applications in 3 years (2024-2026); BSc Course Completion Certificate awarded Sep 2026; Ram Shriram CSR Scholar",
                 "Qualified GATE 2026 DA (AIR 4412, Score 442), GATE 2026 CS (AIR 5633, Score 533), and GATE 2025 CS (AIR 19312, Score 364)",
-                "Qualified JEE Advanced 2022",
-                "Published technical courses on Udemy"
+                "Completed IBM RAG & Agentic AI, Vanderbilt AI Agent Developer, UC Irvine Google Go, LearnQuest Network Security & NPTEL LLMs/RL Certifications",
+                "Qualified JEE Advanced 2022 (CRL 24,106) and JEE Main 2022 (CRL 13,654) / 2021 (96.19%ile)",
+                "Published Udemy courses with 1,000+ active learners and 13,145+ LinkedIn followers"
             ]
         };
 
