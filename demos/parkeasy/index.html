@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkEasy - Smart Parking Solution</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Loading Spinner -->
+        <div v-if="loading" class="loading-overlay">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+
+        <!-- Login Page -->
+        <div v-if="currentView === 'login'" class="login-container">
+            <div class="container-fluid vh-100">
+                <div class="row h-100">
+                    <div class="col-md-6 d-flex align-items-center justify-content-center bg-primary text-white">
+                        <div class="text-center">
+                            <i class="fas fa-car fa-5x mb-4"></i>
+                            <h1 class="display-4 fw-bold">ParkEasy</h1>
+                            <p class="lead">Smart Parking Solution for Modern Cities</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 d-flex align-items-center justify-content-center">
+                        <div class="login-form w-100" style="max-width: 400px;">
+                            <div class="text-center mb-4">
+                                <h2 class="fw-bold">Welcome Back</h2>
+                                <p class="text-muted">Sign in to your account</p>
+                            </div>
+                            
+                            <form @submit.prevent="login">
+                                <div class="mb-3">
+                                    <label class="form-label">Username</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                        <input type="text" class="form-control" v-model="loginForm.username" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Password</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                        <input type="password" class="form-control" v-model="loginForm.password" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3 form-check">
+                                    <input type="checkbox" class="form-check-input" id="rememberMe" v-model="loginForm.rememberMe">
+                                    <label class="form-check-label" for="rememberMe">Remember me</label>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100 mb-3">
+                                    <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                                </button>
+                            </form>
+                            
+                            <div class="text-center">
+                                <p class="mb-2">Don't have an account?</p>
+                                <button class="btn btn-outline-primary" @click="currentView = 'register'">
+                                    <i class="fas fa-user-plus me-2"></i>Register Now
+                                </button>
+                            </div>
+                            
+                            <div class="alert alert-info mt-3" role="alert">
+                                <small>
+                                    <strong>Demo Credentials:</strong><br>
+                                    Admin: admin / admin123<br>
+                                    User: john_doe / password123
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Page -->
+        <div v-if="currentView === 'register'" class="register-container">
+            <div class="container-fluid vh-100">
+                <div class="row h-100">
+                    <div class="col-md-6 d-flex align-items-center justify-content-center bg-primary text-white">
+                        <div class="text-center">
+                            <i class="fas fa-user-plus fa-5x mb-4"></i>
+                            <h1 class="display-4 fw-bold">Join ParkEasy</h1>
+                            <p class="lead">Start your smart parking journey today</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 d-flex align-items-center justify-content-center">
+                        <div class="register-form w-100" style="max-width: 500px;">
+                            <div class="text-center mb-4">
+                                <h2 class="fw-bold">Create Account</h2>
+                                <p class="text-muted">Fill in your details to get started</p>
+                            </div>
+                            
+                            <form @submit.prevent="register">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Full Name</label>
+                                        <input type="text" class="form-control" v-model="registerForm.fullName" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Username</label>
+                                        <input type="text" class="form-control" v-model="registerForm.username" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" v-model="registerForm.email" required>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Password</label>
+                                        <input type="password" class="form-control" v-model="registerForm.password" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Confirm Password</label>
+                                        <input type="password" class="form-control" v-model="registerForm.confirmPassword" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" v-model="registerForm.phone" required>
+                                </div>
+                                <h5>Vehicle Information</h5>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">License Plate</label>
+                                        <input type="text" class="form-control" v-model="registerForm.licensePlate" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Vehicle Type</label>
+                                        <select class="form-select" v-model="registerForm.vehicleType" required>
+                                            <option value="">Select Type</option>
+                                            <option value="Sedan">Sedan</option>
+                                            <option value="SUV">SUV</option>
+                                            <option value="Truck">Truck</option>
+                                            <option value="Compact">Compact</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Vehicle Color</label>
+                                        <input type="text" class="form-control" v-model="registerForm.vehicleColor" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Make & Model</label>
+                                        <input type="text" class="form-control" v-model="registerForm.makeModel" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100 mb-3">
+                                    <i class="fas fa-user-plus me-2"></i>Create Account
+                                </button>
+                            </form>
+                            
+                            <div class="text-center">
+                                <p class="mb-0">Already have an account?</p>
+                                <button class="btn btn-outline-primary" @click="currentView = 'login'">
+                                    <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div v-if="currentUser && currentUser.role === 'admin'" class="admin-dashboard">
+            <!-- Top Navigation -->
+            <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="#">
+                        <i class="fas fa-car me-2"></i>ParkEasy Admin
+                    </a>
+                    <div class="navbar-nav ms-auto">
+                        <div class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-user-circle me-2"></i>{{ currentUser.fullName }}
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#" @click="logout"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="d-flex">
+                <!-- Sidebar -->
+                <nav class="sidebar bg-light" :class="{ 'collapsed': sidebarCollapsed }">
+                    <div class="sidebar-header p-3">
+                        <button class="btn btn-sm btn-outline-primary" @click="sidebarCollapsed = !sidebarCollapsed">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+                    <ul class="nav nav-pills flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" :class="{ active: adminView === 'dashboard' }" @click="adminView = 'dashboard'">
+                                <i class="fas fa-tachometer-alt me-2"></i>
+                                <span v-if="!sidebarCollapsed">Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" :class="{ active: adminView === 'lots' }" @click="adminView = 'lots'">
+                                <i class="fas fa-parking me-2"></i>
+                                <span v-if="!sidebarCollapsed">Manage Lots</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" :class="{ active: adminView === 'users' }" @click="adminView = 'users'">
+                                <i class="fas fa-users me-2"></i>
+                                <span v-if="!sidebarCollapsed">View Users</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" :class="{ active: adminView === 'reports' }" @click="adminView = 'reports'">
+                                <i class="fas fa-chart-bar me-2"></i>
+                                <span v-if="!sidebarCollapsed">Reports</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" @click="exportData">
+                                <i class="fas fa-download me-2"></i>
+                                <span v-if="!sidebarCollapsed">Export Data</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Main Content -->
+                <main class="main-content flex-grow-1">
+                    <!-- Admin Dashboard View -->
+                    <div v-if="adminView === 'dashboard'" class="p-4">
+                        <h2 class="mb-4">Dashboard Overview</h2>
+                        
+                        <!-- Stats Cards -->
+                        <div class="row mb-4">
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card border-start border-primary border-4">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="small fw-bold text-primary text-uppercase mb-1">Total Lots</div>
+                                                <div class="h5 mb-0">{{ analytics.totalLots }}</div>
+                                            </div>
+                                            <div class="flex-shrink-0">
+                                                <i class="fas fa-building fa-2x text-primary"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card border-start border-success border-4">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="small fw-bold text-success text-uppercase mb-1">Available Spots</div>
+                                                <div class="h5 mb-0">{{ analytics.availableSpots }}</div>
+                                            </div>
+                                            <div class="flex-shrink-0">
+                                                <i class="fas fa-parking fa-2x text-success"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card border-start border-danger border-4">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="small fw-bold text-danger text-uppercase mb-1">Occupied Spots</div>
+                                                <div class="h5 mb-0">{{ analytics.occupiedSpots }}</div>
+                                            </div>
+                                            <div class="flex-shrink-0">
+                                                <i class="fas fa-car fa-2x text-danger"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card border-start border-warning border-4">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="small fw-bold text-warning text-uppercase mb-1">Revenue Today</div>
+                                                <div class="h5 mb-0">${{ analytics.revenueToday }}</div>
+                                            </div>
+                                            <div class="flex-shrink-0">
+                                                <i class="fas fa-dollar-sign fa-2x text-warning"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Charts -->
+                        <div class="row">
+                            <div class="col-xl-8 mb-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <i class="fas fa-chart-line me-1"></i>Revenue Trend (Last 7 Days)
+                                    </div>
+                                    <div class="card-body">
+                                        <div style="position: relative; height: 300px;">
+                                            <canvas id="revenueChart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-4 mb-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <i class="fas fa-chart-pie me-1"></i>Occupancy Distribution
+                                    </div>
+                                    <div class="card-body">
+                                        <div style="position: relative; height: 300px;">
+                                            <canvas id="occupancyChart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Manage Lots View -->
+                    <div v-if="adminView === 'lots'" class="p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2>Manage Parking Lots</h2>
+                            <button class="btn btn-primary" @click="showAddLotModal = true">
+                                <i class="fas fa-plus me-2"></i>Add New Lot
+                            </button>
+                        </div>
+
+                        <div class="row">
+                            <div v-for="lot in parkingLots" :key="lot.id" class="col-lg-6 mb-4">
+                                <div class="card">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <h5 class="mb-0">{{ lot.name }}</h5>
+                                        <div>
+                                            <button class="btn btn-sm btn-outline-primary me-2" @click="editLot(lot)">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger" @click="deleteLot(lot.id)">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="card-body">
+                                        <p class="text-muted">{{ lot.address }}</p>
+                                        <div class="row text-center">
+                                            <div class="col-4">
+                                                <div class="fw-bold text-primary">{{ lot.totalSpots }}</div>
+                                                <small class="text-muted">Total Spots</small>
+                                            </div>
+                                            <div class="col-4">
+                                                <div class="fw-bold text-success">{{ lot.availableSpots }}</div>
+                                                <small class="text-muted">Available</small>
+                                            </div>
+                                            <div class="col-4">
+                                                <div class="fw-bold text-danger">{{ lot.totalSpots - lot.availableSpots }}</div>
+                                                <small class="text-muted">Occupied</small>
+                                            </div>
+                                        </div>
+                                        <div class="mt-3">
+                                            <span class="badge bg-info">${{ lot.pricePerHour }}/hour</span>
+                                            <span v-for="amenity in lot.amenities" :key="amenity" class="badge bg-secondary ms-1">{{ amenity }}</span>
+                                        </div>
+                                        <div class="progress mt-3">
+                                            <div class="progress-bar bg-danger" :style="{ width: ((lot.totalSpots - lot.availableSpots) / lot.totalSpots * 100) + '%' }"></div>
+                                        </div>
+                                        <small class="text-muted">{{ Math.round((lot.totalSpots - lot.availableSpots) / lot.totalSpots * 100) }}% occupied</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- View Users -->
+                    <div v-if="adminView === 'users'" class="p-4">
+                        <h2 class="mb-4">Registered Users</h2>
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Username</th>
+                                                <th>Email</th>
+                                                <th>Vehicle</th>
+                                                <th>Status</th>
+                                                <th>Total Sessions</th>
+                                                <th>Total Spent</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr v-for="user in users" :key="user.id">
+                                                <td>{{ user.fullName }}</td>
+                                                <td>{{ user.username }}</td>
+                                                <td>{{ user.email }}</td>
+                                                <td>{{ user.vehicleInfo.licensePlate }}</td>
+                                                <td>
+                                                    <span v-if="user.currentlyParked" class="badge bg-warning">Currently Parked</span>
+                                                    <span v-else class="badge bg-success">Available</span>
+                                                </td>
+                                                <td>{{ user.totalParkingSessions }}</td>
+                                                <td>${{ user.totalSpent }}</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary" @click="viewUserHistory(user)">
+                                                        <i class="fas fa-history"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reports View -->
+                    <div v-if="adminView === 'reports'" class="p-4">
+                        <h2 class="mb-4">Reports & Analytics</h2>
+                        <div class="row">
+                            <div class="col-lg-8 mb-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <i class="fas fa-chart-bar me-1"></i>Monthly Revenue Trend
+                                    </div>
+                                    <div class="card-body">
+                                        <div style="position: relative; height: 400px;">
+                                            <canvas id="monthlyRevenueChart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 mb-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <i class="fas fa-chart-pie me-1"></i>Most Popular Lots
+                                    </div>
+                                    <div class="card-body">
+                                        <div style="position: relative; height: 400px;">
+                                            <canvas id="popularLotsChart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <!-- User Dashboard -->
+        <div v-if="currentUser && currentUser.role === 'user'" class="user-dashboard">
+            <!-- Top Navigation -->
+            <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="#">
+                        <i class="fas fa-car me-2"></i>ParkEasy
+                    </a>
+                    <div class="navbar-nav ms-auto">
+                        <div class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-user-circle me-2"></i>{{ currentUser.fullName }}
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#" @click="logout"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- User Navigation Tabs -->
+            <div class="container-fluid">
+                <ul class="nav nav-tabs mt-3">
+                    <li class="nav-item">
+                        <a class="nav-link" :class="{ active: userView === 'dashboard' }" @click="userView = 'dashboard'">
+                            <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" :class="{ active: userView === 'lots' }" @click="userView = 'lots'">
+                            <i class="fas fa-parking me-2"></i>Available Lots
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" :class="{ active: userView === 'reservations' }" @click="userView = 'reservations'">
+                            <i class="fas fa-bookmark me-2"></i>My Reservations
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" :class="{ active: userView === 'history' }" @click="userView = 'history'">
+                            <i class="fas fa-history me-2"></i>History
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- User Dashboard Content -->
+            <div class="container-fluid p-4">
+                <!-- User Dashboard View -->
+                <div v-if="userView === 'dashboard'">
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h2>Welcome back, {{ currentUser.fullName }}!</h2>
+                            <p class="text-muted">Manage your parking and view your activity</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-4 mb-4">
+                            <div class="card border-primary">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-car fa-3x text-primary mb-3"></i>
+                                    <h5>Quick Park</h5>
+                                    <p class="text-muted">Find and book a parking spot instantly</p>
+                                    <button class="btn btn-primary" @click="userView = 'lots'">
+                                        <i class="fas fa-search me-2"></i>Find Parking
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 mb-4">
+                            <div class="card border-success">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-bookmark fa-3x text-success mb-3"></i>
+                                    <h5>My Reservations</h5>
+                                    <p class="text-muted">View and manage your bookings</p>
+                                    <button class="btn btn-success" @click="userView = 'reservations'">
+                                        <i class="fas fa-list me-2"></i>View Reservations
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 mb-4">
+                            <div class="card border-info">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-chart-bar fa-3x text-info mb-3"></i>
+                                    <h5>Parking History</h5>
+                                    <p class="text-muted">Review your parking activity</p>
+                                    <button class="btn btn-info" @click="userView = 'history'">
+                                        <i class="fas fa-history me-2"></i>View History
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Current Status -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Current Status</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div v-if="currentUser.currentlyParked" class="alert alert-warning">
+                                        <i class="fas fa-car me-2"></i>You are currently parked. Don't forget to check out when you leave!
+                                    </div>
+                                    <div v-else class="alert alert-success">
+                                        <i class="fas fa-check-circle me-2"></i>No active parking sessions. Ready to book your next spot!
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Available Lots View -->
+                <div v-if="userView === 'lots'">
+                    <h2 class="mb-4">Available Parking Lots</h2>
+                    <div class="row">
+                        <div v-for="lot in parkingLots" :key="lot.id" class="col-lg-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <div>
+                                            <h5 class="card-title">{{ lot.name }}</h5>
+                                            <p class="text-muted mb-2"><i class="fas fa-map-marker-alt me-1"></i>{{ lot.address }}</p>
+                                        </div>
+                                        <span class="badge bg-primary fs-6">${{ lot.pricePerHour }}/hr</span>
+                                    </div>
+                                    
+                                    <p class="card-text">{{ lot.description }}</p>
+                                    
+                                    <div class="row text-center mb-3">
+                                        <div class="col-4">
+                                            <div class="fw-bold text-primary">{{ lot.totalSpots }}</div>
+                                            <small class="text-muted">Total</small>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="fw-bold text-success">{{ lot.availableSpots }}</div>
+                                            <small class="text-muted">Available</small>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="fw-bold">{{ Math.round(lot.availableSpots / lot.totalSpots * 100) }}%</div>
+                                            <small class="text-muted">Free</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <div class="progress">
+                                            <div class="progress-bar bg-success" :style="{ width: (lot.availableSpots / lot.totalSpots * 100) + '%' }"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <span v-for="amenity in lot.amenities" :key="amenity" class="badge bg-secondary me-1">{{ amenity }}</span>
+                                    </div>
+
+                                    <button class="btn btn-primary w-100" @click="bookParking(lot)" :disabled="lot.availableSpots === 0">
+                                        <i class="fas fa-parking me-2"></i>
+                                        {{ lot.availableSpots > 0 ? 'Book Now' : 'Full' }}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- My Reservations View -->
+                <div v-if="userView === 'reservations'">
+                    <h2 class="mb-4">My Reservations</h2>
+                    <div class="row">
+                        <div v-for="reservation in userReservations" :key="reservation.id" class="col-lg-6 mb-4">
+                            <div class="card">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h6 class="mb-0">{{ reservation.lotName }}</h6>
+                                    <span class="badge" :class="reservation.status === 'active' ? 'bg-success' : 'bg-warning'">
+                                        {{ reservation.status }}
+                                    </span>
+                                </div>
+                                <div class="card-body">
+                                    <p><strong>Spot:</strong> {{ reservation.spotNumber }}</p>
+                                    <p><strong>Start Time:</strong> {{ formatDateTime(reservation.startTime) }}</p>
+                                    <p><strong>Duration:</strong> {{ reservation.plannedDuration }} hours</p>
+                                    <p><strong>Rate:</strong> ${{ reservation.pricePerHour }}/hour</p>
+                                    <p><strong>Total Cost:</strong> ${{ reservation.totalCost || (reservation.pricePerHour * reservation.plannedDuration) }}</p>
+                                    
+                                    <div class="d-flex gap-2">
+                                        <button v-if="reservation.status === 'reserved'" class="btn btn-success btn-sm" @click="checkIn(reservation)">
+                                            <i class="fas fa-sign-in-alt me-1"></i>Check In
+                                        </button>
+                                        <button v-if="reservation.status === 'active'" class="btn btn-danger btn-sm" @click="checkOut(reservation)">
+                                            <i class="fas fa-sign-out-alt me-1"></i>Check Out
+                                        </button>
+                                        <button class="btn btn-outline-primary btn-sm" @click="extendReservation(reservation)">
+                                            <i class="fas fa-clock me-1"></i>Extend
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div v-if="userReservations.length === 0" class="text-center py-5">
+                        <i class="fas fa-calendar-times fa-3x text-muted mb-3"></i>
+                        <h4>No Active Reservations</h4>
+                        <p class="text-muted">Book a parking spot to see your reservations here</p>
+                        <button class="btn btn-primary" @click="userView = 'lots'">
+                            <i class="fas fa-plus me-2"></i>Book Parking
+                        </button>
+                    </div>
+                </div>
+
+                <!-- History View -->
+                <div v-if="userView === 'history'">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2>Parking History</h2>
+                        <button class="btn btn-outline-primary" @click="exportHistory">
+                            <i class="fas fa-download me-2"></i>Export CSV
+                        </button>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Lot</th>
+                                            <th>Spot</th>
+                                            <th>Duration</th>
+                                            <th>Cost</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr v-for="history in userHistory" :key="history.id">
+                                            <td>{{ formatDate(history.startTime) }}</td>
+                                            <td>{{ history.lotName }}</td>
+                                            <td>{{ history.spotNumber }}</td>
+                                            <td>{{ history.duration }} hrs</td>
+                                            <td>${{ history.totalCost }}</td>
+                                            <td>
+                                                <span class="badge bg-success">{{ history.paymentStatus }}</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div v-if="userHistory.length === 0" class="text-center py-5">
+                        <i class="fas fa-history fa-3x text-muted mb-3"></i>
+                        <h4>No Parking History</h4>
+                        <p class="text-muted">Your parking history will appear here after your first booking</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Lot Modal -->
+        <div class="modal fade" :class="{ show: showAddLotModal, 'd-block': showAddLotModal }" tabindex="-1" style="background-color: rgba(0,0,0,0.5);" v-if="showAddLotModal">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">{{ editingLot ? 'Edit' : 'Add New' }} Parking Lot</h5>
+                        <button type="button" class="btn-close" @click="closeAddLotModal"></button>
+                    </div>
+                    <form @submit.prevent="saveLot">
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Lot Name</label>
+                                    <input type="text" class="form-control" v-model="lotForm.name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Total Spots</label>
+                                    <input type="number" class="form-control" v-model="lotForm.totalSpots" required min="1">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Address</label>
+                                <input type="text" class="form-control" v-model="lotForm.address" required>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Price per Hour ($)</label>
+                                    <input type="number" step="0.50" class="form-control" v-model="lotForm.pricePerHour" required min="0">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Description</label>
+                                <textarea class="form-control" v-model="lotForm.description" rows="3"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Amenities (comma-separated)</label>
+                                <input type="text" class="form-control" v-model="lotForm.amenitiesText" placeholder="e.g., Covered, Security, EV Charging">
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" @click="closeAddLotModal">Cancel</button>
+                            <button type="submit" class="btn btn-primary">{{ editingLot ? 'Update' : 'Save' }} Lot</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Modal -->
+        <div class="modal fade" :class="{ show: showBookingModal, 'd-block': showBookingModal }" tabindex="-1" style="background-color: rgba(0,0,0,0.5);" v-if="showBookingModal">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Book Parking Spot</h5>
+                        <button type="button" class="btn-close" @click="closeBookingModal"></button>
+                    </div>
+                    <form @submit.prevent="confirmBooking">
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label class="form-label">Parking Lot</label>
+                                <input type="text" class="form-control" :value="selectedLot?.name" readonly>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Duration (hours)</label>
+                                <select class="form-select" v-model="bookingForm.duration" required>
+                                    <option value="1">1 hour</option>
+                                    <option value="2">2 hours</option>
+                                    <option value="3">3 hours</option>
+                                    <option value="4">4 hours</option>
+                                    <option value="6">6 hours</option>
+                                    <option value="8">8 hours</option>
+                                    <option value="12">12 hours</option>
+                                    <option value="24">24 hours</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Total Cost</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    <input type="text" class="form-control" :value="(selectedLot?.pricePerHour * bookingForm.duration).toFixed(2)" readonly>
+                                </div>
+                            </div>
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i>
+                                A parking spot will be automatically assigned upon confirmation.
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" @click="closeBookingModal">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div class="toast-container position-fixed bottom-0 end-0 p-3">
+            <div v-for="toast in toasts" :key="toast.id" class="toast show" role="alert">
+                <div class="toast-header">
+                    <i :class="toast.icon" class="me-2"></i>
+                    <strong class="me-auto">{{ toast.title }}</strong>
+                    <button type="button" class="btn-close" @click="removeToast(toast.id)"></button>
+                </div>
+                <div class="toast-body">{{ toast.message }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vue.js 3 CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>

@@ -15,6 +15,8 @@ const youtubeVideos = require('./api/youtube/videos');
 const chat = require('./api/chat');
 const judge0 = require('./api/judge0');
 const contact = require('./api/contact');
+const health = require('./api/health');
+const portfolioStats = require('./api/portfolio-stats');
 
 const DRIVE_BASE_URL =
     'https://www.googleapis.com/drive/v3';
@@ -118,19 +120,8 @@ app.use(
 // HEALTH CHECK
 // ============================================================
 
-app.get(
-    '/api/health',
-    (req, res) => {
-        res.status(200).json({
-            ok: true,
-            status: 'ready',
-            environment:
-                isProduction
-                    ? 'production'
-                    : 'development'
-        });
-    }
-);
+app.get('/api/health', health);
+app.get('/api/portfolio-stats', portfolioStats);
 
 
 // ============================================================

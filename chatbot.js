@@ -1717,9 +1717,9 @@ class PortfolioChatbot {
                 "Pursuing M.Tech in Computer Engineering with focus on AI & ML at Jamia Millia Islamia",
                 "Completing 142-credit IIT Madras BS in Data Science & Applications in 3 years (2024-2026); BSc Course Completion Certificate awarded Sep 2026; Ram Shriram CSR Scholar",
                 "Qualified GATE 2026 DA (AIR 4412, Score 442), GATE 2026 CS (AIR 5633, Score 533), and GATE 2025 CS (AIR 19312, Score 364)",
-                "Completed IBM RAG & Agentic AI, Vanderbilt AI Agent Developer, UC Irvine Google Go, LearnQuest Network Security & NPTEL LLMs/RL Certifications",
+                "Completed 8 NPTEL courses (LLMs, RL, Quantum Algorithms, Blockchain, Verilog, AI for Economics, Psychology, Emotional Intelligence) + IBM RAG & Agentic AI, Vanderbilt AI Agent Developer, UC Irvine Go & LearnQuest Network Security",
                 "Qualified JEE Advanced 2022 (CRL 24,106) and JEE Main 2022 (CRL 13,654) / 2021 (96.19%ile)",
-                "Published Udemy courses with 1,000+ active learners and 13,145+ LinkedIn followers"
+                "Published 5 Udemy courses (incl. Complete MySQL for Beginners 2026) with 4,869+ learners (4.1 rating, 124 reviews) and 13,145+ LinkedIn followers"
             ]
         };
 

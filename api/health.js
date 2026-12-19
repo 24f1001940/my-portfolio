@@ -1,17 +1,19 @@
 module.exports = function handler(req, res) {
   if (req.method !== 'GET') {
-    res.statusCode = 405;
-    return res.json({ error: 'Method not allowed' });
+    res.setHeader('Allow', 'GET');
+    return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  res.statusCode = 200;
-  return res.json({
+  return res.status(200).json({
     ok: true,
     status: 'ready',
+    timestamp: new Date().toISOString(),
     services: {
       youtube: Boolean(process.env.YOUTUBE_API_KEY),
+      drive: Boolean(process.env.GOOGLE_DRIVE_API_KEY),
       chat: Boolean(process.env.GEMINI_API_KEY),
-      contact: Boolean(process.env.MONGODB_URI)
+      contact: Boolean(process.env.MONGODB_URI),
+      judge0: Boolean(process.env.RAPIDAPI_KEY)
     }
   });
 };

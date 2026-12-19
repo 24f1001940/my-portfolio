@@ -1,13 +1,15 @@
-const CACHE_NAME = 'mohd-saqib-portfolio-v2026-12-19b';
+const CACHE_NAME = 'mohd-saqib-portfolio-v2026-12-19c';
 const ASSETS = [
   '/',
   '/index.html',
   '/style.css?v=20261219b',
-  '/effects.css?v=20261219b',
-  '/ui-polish.css?v=20261219b',
-  '/app.js?v=20261219b',
-  '/effects.js?v=20261219b',
-  '/chatbot.js?v=20261219b',
+  '/effects.css?v=20261219c',
+  '/ui-polish.css?v=20261219c',
+  '/portfolio-v3.css?v=20261219c',
+  '/app.js?v=20261219c',
+  '/effects.js?v=20261219c',
+  '/portfolio-v3.js?v=20261219c',
+  '/chatbot.js?v=20261219c',
   '/manifest.json'
 ];
 

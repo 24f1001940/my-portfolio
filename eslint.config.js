@@ -8,7 +8,8 @@ module.exports = [
       'index-phase1.html',
       'style-phase2.css',
       'game/**',
-      'courses/**'
+      'courses/**',
+      'demos/**'
     ]
   },
   js.configs.recommended,
