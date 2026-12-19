@@ -3,13 +3,36 @@
 const fs = require('fs');
 const path = require('path');
 
-function safeReadJson(filename, fallback) {
-  try {
-    const filePath = path.join(__dirname, '..', filename);
-    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
-  } catch {
-    return fallback;
+let bundledCerts = null;
+let bundledCourses = null;
+try {
+  bundledCerts = require('../saqib_certifications.json');
+} catch {
+  bundledCerts = null;
+}
+try {
+  bundledCourses = require('../courses.json');
+} catch {
+  bundledCourses = null;
+}
+
+function safeLoadArray(bundled, filename) {
+  if (Array.isArray(bundled) && bundled.length) {
+    return bundled;
   }
+  const candidates = [
+    path.join(__dirname, '..', filename),
+    path.join(process.cwd(), filename)
+  ];
+  for (const filePath of candidates) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+      if (Array.isArray(parsed) && parsed.length) return parsed;
+    } catch {
+      // try next path
+    }
+  }
+  return [];
 }
 
 module.exports = function handler(req, res) {
@@ -18,8 +41,8 @@ module.exports = function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const certs = safeReadJson('saqib_certifications.json', []);
-  const courses = safeReadJson('courses.json', []);
+  const certs = safeLoadArray(bundledCerts, 'saqib_certifications.json');
+  const courses = safeLoadArray(bundledCourses, 'courses.json');
 
   const certsByCategory = {};
   for (const cert of certs) {
@@ -57,7 +80,7 @@ module.exports = function handler(req, res) {
       ).length,
       coursesCompleted: courses.length,
       nptelCourses: certsByCategory.NPTEL || 0,
-      liveProjectDemos: 7
+      liveProjectDemos: 11
     },
     certsByCategory,
     coursesByInstitution,

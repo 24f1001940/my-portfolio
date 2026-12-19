@@ -455,7 +455,9 @@
         const courseEl = document.getElementById('v3-kpi-courses');
         if (certEl && c.certifications) certEl.textContent = String(c.certifications);
         if (courseEl && c.coursesCompleted) courseEl.textContent = String(c.coursesCompleted);
-        if (data.certsByCategory) renderBreakdown(data.certsByCategory);
+        if (data.certsByCategory && Object.keys(data.certsByCategory).length > 0) {
+          renderBreakdown(data.certsByCategory);
+        }
         const svc = data.services || {};
         const badges = document.getElementById('v3-health-badges');
         const summary = document.getElementById('v3-health-summary');
