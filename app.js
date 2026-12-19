@@ -2105,7 +2105,7 @@
       issuer: 'Indian Space Research Organisation (ISRO / IIRS)',
       issued: 'Aug 2024',
       category: 'AI & Cloud',
-      credential_id: '4UTnw3WaNu',
+      credential_id: 'Enrol 2024234329949 | UID 4UTnw3WaNu',
       verify_url: 'https://isrolms.iirs.gov.in/mod/customcert/verify_certificate.php?contextid=1049408',
       image: 'images/certificates/isro-aiml-geodata-2024.jpg',
       skills: ['Machine Learning', 'Geodata Analysis']
@@ -2156,16 +2156,6 @@
       credential_id: 'Agnirva-2024',
       image: 'images/certificates/agnirva-space-internship-2024.jpg',
       skills: ['Satellite Communications', 'Spacecraft Systems', 'Mission Design']
-    },
-    {
-      title: 'AI/ML for Geodata Analysis',
-      issuer: 'ISRO / Indian Institute of Remote Sensing (IIRS), Dehradun',
-      issued: 'Aug 2024',
-      category: 'AI & Cloud',
-      credential_id: 'Enrol 2024234329949 | UID 4UTnw3WaNu',
-      verify_url: 'https://isrolms.iirs.gov.in/mod/customcert/verify_certificate.php?contextid=1049408',
-      image: 'images/certificates/isro-iirs-aiml-geodata-2024.jpg',
-      skills: ['AI/ML', 'Geodata Analysis', 'Remote Sensing', 'ISRO IIRS']
     },
     {
       title: 'Google Cloud Computing Foundations & Generative AI',

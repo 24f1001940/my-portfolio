@@ -292,14 +292,14 @@
       const lead = el(
         'p',
         'v3-hero-lead',
-        'Building production full-stack platforms, multimodal AI/RAG agents, and computer-vision pipelines — backed by 60 verified credentials, 14 live demos, and 4,869+ Udemy learners.'
+        'Building production full-stack platforms, multimodal AI/RAG agents, and computer-vision pipelines — backed by 59 verified credentials, 14 live demos, and 4,869+ Udemy learners.'
       );
       h2.insertAdjacentElement('afterend', lead);
     }
 
     const metrics = [
       ['142 Cr', 'IITM BS in 3 Years'],
-      ['60', 'Verified Credentials'],
+      ['59', 'Verified Credentials'],
       ['4,869+', 'Udemy Learners'],
       ['13.1K+', 'LinkedIn Followers']
     ];
@@ -336,7 +336,7 @@
     const kpiGrid = el('div', 'v3-kpi-grid');
     kpiGrid.id = 'v3-kpi-grid';
     const defaultKpis = [
-      ['Verified Credentials', '60', '58 w/ Preview Images', 'v3-kpi-certs'],
+      ['Verified Credentials', '59', '57 w/ Preview Images', 'v3-kpi-certs'],
       ['Courses Completed', '100', 'JMI, IITM, NPTEL (8)', 'v3-kpi-courses'],
       ['Live Project Demos', '14', 'Vercel & Portfolio Apps', 'v3-kpi-demos'],
       ['GATE 2026 CS Score', '533', 'AIR 5,633 / 2,11,020', 'v3-kpi-gate'],
@@ -437,7 +437,7 @@
     };
 
     renderBreakdown({
-      'AI & Cloud': 25,
+      'AI & Cloud': 24,
       'Dev & Simulations': 16,
       'NPTEL': 8,
       'IIT Madras': 4,
