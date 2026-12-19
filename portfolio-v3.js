@@ -292,14 +292,14 @@
       const lead = el(
         'p',
         'v3-hero-lead',
-        'Building production full-stack platforms, multimodal AI/RAG agents, and computer-vision pipelines — backed by 57 verified credentials, 11 live demos, and 4,869+ Udemy learners.'
+        'Building production full-stack platforms, multimodal AI/RAG agents, and computer-vision pipelines — backed by 59 verified credentials, 11 live demos, and 4,869+ Udemy learners.'
       );
       h2.insertAdjacentElement('afterend', lead);
     }
 
     const metrics = [
       ['142 Cr', 'IITM BS in 3 Years'],
-      ['57', 'Verified Credentials'],
+      ['59', 'Verified Credentials'],
       ['4,869+', 'Udemy Learners'],
       ['13.1K+', 'LinkedIn Followers']
     ];
@@ -336,7 +336,7 @@
     const kpiGrid = el('div', 'v3-kpi-grid');
     kpiGrid.id = 'v3-kpi-grid';
     const defaultKpis = [
-      ['Verified Credentials', '57', '54 w/ Preview Images', 'v3-kpi-certs'],
+      ['Verified Credentials', '59', '56 w/ Preview Images', 'v3-kpi-certs'],
       ['Courses Completed', '100', 'JMI, IITM, NPTEL (8)', 'v3-kpi-courses'],
       ['Live Project Demos', '11', 'Vercel & Portfolio Apps', 'v3-kpi-demos'],
       ['GATE 2026 CS Score', '533', 'AIR 5,633 / 2,11,020', 'v3-kpi-gate'],
@@ -442,6 +442,7 @@
       'NPTEL': 8,
       'IIT Madras': 4,
       'GATE': 3,
+      'JMI B.Tech': 2,
       'Experience & Edu': 2
     });
 

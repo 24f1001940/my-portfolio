@@ -9,6 +9,24 @@
     "skills": ["Data Science", "Machine Learning", "Full-Stack Development", "Statistical Computing"]
   },
   {
+    "title": "B.Tech in Computer Engineering — Provisional Certificate (First Division, CPI 8.39)",
+    "issuer": "Jamia Millia Islamia, New Delhi",
+    "issued": "Jun 2026",
+    "category": "JMI B.Tech",
+    "credential_id": "22BCS059 | Enrol 22-03650 | CPI 8.39/10",
+    "image": "images/certificates/jmi-btech-provisional-2026.jpg",
+    "skills": ["Computer Engineering", "First Division", "193 Credits", "0 Backlogs"]
+  },
+  {
+    "title": "B.Tech Computer Engineering — Consolidated Marksheet (Sem I–VIII SPIs)",
+    "issuer": "Jamia Millia Islamia, New Delhi",
+    "issued": "Jun 2026",
+    "category": "JMI B.Tech",
+    "credential_id": "22BCS059 | Sem VIII SPI 8.58 | CPI 8.39/10",
+    "image": "images/certificates/jmi-btech-marksheet-2026.jpg",
+    "skills": ["Sem I: 8.32", "Sem II: 8.73", "Sem III: 8.48", "Sem IV: 8.54", "Sem V: 8.30", "Sem VI: 8.00", "Sem VII: 8.36", "Sem VIII: 8.58", "Major Project: A+", "NLP Lab: O"]
+  },
+  {
     "title": "Foundation: Introduction to LangChain - Python",
     "issuer": "LangChain Academy",
     "issued": "Aug 2026",
