@@ -95,6 +95,22 @@
     "skills": ["Large Language Models (LLM)", "Deep Learning", "Transformers"]
   },
   {
+    "title": "Hardware Modeling Using Verilog (Credit Transfer - 2 Cr)",
+    "issuer": "NPTEL (IIT Madras BS Credit Transfer)",
+    "issued": "Sep 2025",
+    "category": "NPTEL",
+    "credential_id": "IITM-BS-NPTEL-BP",
+    "skills": ["Verilog", "Digital Hardware Design", "RTL Modeling"]
+  },
+  {
+    "title": "Artificial Intelligence for Economics (Credit Transfer - 2 Cr)",
+    "issuer": "NPTEL (IIT Madras BS Credit Transfer)",
+    "issued": "Sep 2025",
+    "category": "NPTEL",
+    "credential_id": "IITM-BS-NPTEL-BD",
+    "skills": ["Artificial Intelligence", "Applied Economics", "Data Modeling"]
+  },
+  {
     "title": "Reinforcement Learning (12-Week Proctored Course)",
     "issuer": "NPTEL (IIT Madras)",
     "issued": "Nov 2025",

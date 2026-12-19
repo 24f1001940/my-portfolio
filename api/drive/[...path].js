@@ -1,28 +1,53 @@
 const BASE_URL = 'https://www.googleapis.com/drive/v3';
 
 module.exports = async function handler(req, res) {
+  if (req.method !== 'GET') {
+    res.setHeader('Allow', 'GET');
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+
   const apiKey = process.env.GOOGLE_DRIVE_API_KEY;
   if (!apiKey) {
-    // Return a friendly JSON response so the frontend can show a helpful message
-    return res.json({ files: [], _missing_key: true, message: 'GOOGLE_DRIVE_API_KEY is not configured' });
+    return res.status(503).json({
+      files: [],
+      _missing_key: true,
+      message: 'GOOGLE_DRIVE_API_KEY is not configured'
+    });
   }
 
   try {
-    const pathParts = Array.isArray(req.query.path) ? req.query.path : [req.query.path].filter(Boolean);
-    const resourcePath = pathParts.join('/');
+    const pathParts = Array.isArray(req.query.path)
+      ? req.query.path
+      : [req.query.path].filter(Boolean);
+    let resourcePath = pathParts.join('/').trim();
+
+    if (!resourcePath && req.url) {
+      const cleanPath = String(req.url).split('?')[0];
+      resourcePath = cleanPath.replace(/^\/api\/drive\/?/, '').replace(/^\/+/, '').trim();
+    }
+
     if (!resourcePath) {
       return res.status(400).json({ error: 'Drive resource path is required' });
     }
 
+    if (resourcePath.includes('..') || resourcePath.includes('\\')) {
+      return res.status(400).json({ error: 'Invalid Drive resource path' });
+    }
+
     const targetUrl = new URL(`${BASE_URL}/${resourcePath}`);
-    for (const [key, value] of Object.entries(req.query)) {
+    for (const [key, value] of Object.entries(req.query || {})) {
       if (key === 'path') continue;
       if (Array.isArray(value)) {
-        value.forEach((item) => targetUrl.searchParams.append(key, item));
+        value.forEach((item) => {
+          if (item !== undefined) targetUrl.searchParams.append(key, String(item));
+        });
       } else if (value !== undefined) {
-        targetUrl.searchParams.set(key, value);
+        targetUrl.searchParams.set(key, String(value));
       }
     }
+
+    targetUrl.searchParams.set('supportsAllDrives', 'true');
+    targetUrl.searchParams.set('includeItemsFromAllDrives', 'true');
     targetUrl.searchParams.set('key', apiKey);
 
     const headers = {};
@@ -30,10 +55,18 @@ module.exports = async function handler(req, res) {
       headers.Authorization = `Bearer ${process.env.GOOGLE_DRIVE_BEARER_TOKEN}`;
     }
 
-    const response = await fetch(targetUrl.toString(), {
-      method: req.method,
-      headers
-    });
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    let response;
+    try {
+      response = await fetch(targetUrl.toString(), {
+        method: 'GET',
+        headers,
+        signal: controller.signal
+      });
+    } finally {
+      clearTimeout(timeout);
+    }
 
     const contentType = response.headers.get('content-type') || '';
     if (contentType.includes('application/json')) {
@@ -47,6 +80,8 @@ module.exports = async function handler(req, res) {
     return res.send(Buffer.from(buffer));
   } catch (error) {
     console.error('Drive proxy error:', error);
-    return res.status(500).json({ error: 'Failed to proxy Google Drive request' });
+    return res.status(error.name === 'AbortError' ? 504 : 502).json({
+      error: 'Failed to proxy Google Drive request'
+    });
   }
 };

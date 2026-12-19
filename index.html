@@ -535,9 +535,9 @@
     z-index: 99999999;
     pointer-events: none;
 }
-/* Hide default cursor globally */
-body, html { cursor: none; }
-a, button { cursor: none; }
+/* Keep standard visible cursor everywhere */
+body, html { cursor: auto; }
+a, button, [role="button"] { cursor: pointer; }
 
 /* Infinite Skills Marquee */
 .marquee-container {
@@ -856,7 +856,6 @@ a, button { cursor: none; }
 <button class="color-swatch" data-color="139, 92, 246" style="background-color: rgb(139, 92, 246);" title="Violet"></button>
 </div>
 </div>
-<button id="myBtn" onclick="topFunction()" title="Go to top"><i class="fa-solid fa-arrow-up"></i></button>
 <div id="global-preloader">
 <div class="code-loader">
 <span>&lt;</span>
@@ -921,7 +920,7 @@ a, button { cursor: none; }
 <button aria-label="Toggle dark/light theme" class="btn btn--outline btn--sm" id="theme-toggle">
 <i class="fa-solid fa-moon"></i>
 </button>
-<button onclick="document.body.classList.toggle('large-font')">A+</button>
+<button aria-label="Toggle larger font" class="btn btn--outline btn--sm" onclick="document.body.classList.toggle('large-font')" title="Toggle text size">A+</button>
 <!-- search button  -->
 <!-- <button id="search-toggle" class="btn btn--outline btn--sm" aria-label="Toggle search bar">
   <i class="fa-solid fa-magnifying-glass"></i>
@@ -985,19 +984,6 @@ if (window.annyang) {
 <a class="quick-nav-pill" href="#resources">Resources</a>
 <a class="quick-nav-pill" href="#contact">Contact</a>
 </div>
-</nav>
-<nav class="sidebar">
-<a href="#home" aria-label="Home">⌂</a>
-<a href="#projects" aria-label="Projects">▣</a>
-<a href="#blog" aria-label="Blog">✎</a>
-<a href="#contact" aria-label="Contact">☎</a>
-</nav>
-<!-- right side navbar -->
-<nav class="sidebar2">
-<a href="#home" aria-label="Home">⌂</a>
-<a href="#projects" aria-label="Projects">▣</a>
-<a href="#blog" aria-label="Blog">✎</a>
-<a href="#contact" aria-label="Contact">☎</a>
 </nav>
 <!-- Floating Chatbot Icon -->
 <div class="chatbot-float" id="chatbotFloat">
@@ -1710,7 +1696,10 @@ if (window.annyang) {
 <p>Designed a civic-tech checklist &amp; document readiness platform helping citizens avoid rejected Aadhaar Seva Kendra visits using Design Thinking research.</p>
 <p class="mt-4">Evaluated with 24/25 (GP1) and 25/25 (GP2) in IIT Madras BSMS4002.</p>
 <p class="mt-8"><strong>Tech Stack:</strong> Design Thinking, Civic Tech, Web App, Vercel</p>
-<a class="btn btn--primary btn--sm mt-8" href="https://sevapath-five.vercel.app" rel="noopener noreferrer" target="_blank">Live Demo</a>
+<div class="project-actions">
+<a class="btn btn--primary btn--sm" href="https://sevapath-five.vercel.app" rel="noopener noreferrer" target="_blank"><i class="fa-solid fa-earth-americas"></i> Live Demo</a>
+<a class="btn btn--outline btn--sm" href="https://github.com/24f1001940/sevapath" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-github"></i> Source Code</a>
+</div>
 </div>
 </div>
 <div class="project-card card">
@@ -1719,6 +1708,7 @@ if (window.annyang) {
 <span class="badge" style="display:inline-block; margin-top:8px; margin-bottom:12px;">Team 22 | Grade A</span>
 <p class="mt-8">Primary consumer survey &amp; brand-health evaluation across 106 respondents analyzing awareness, purchase drivers, and Net Promoter Score.</p>
 <p class="mt-4">Measured Freedom Top-of-Mind recall at 52.5% and overall NPS of -38.46 with segment-wise strategic recommendations.</p>
+<p class="mt-8"><strong>Type:</strong> Academic Survey &amp; Statistical Analysis (Welch t-test, ANOVA, Pearson)</p>
 </div>
 </div>
 <div class="project-card card">
@@ -1726,6 +1716,7 @@ if (window.annyang) {
 <h3>Preparing for Tomorrow's Careers (SPG)</h3>
 <span class="badge" style="display:inline-block; margin-top:8px; margin-bottom:12px;">Team 20 Leader | Grade A</span>
 <p class="mt-8">Led the IIT Madras Diploma Strategies for Professional Growth (SPG) capstone examining emerging AI-era engineering roles, skill gaps, and structured upskilling roadmaps.</p>
+<p class="mt-8"><strong>Type:</strong> Qualitative Research &amp; Thematic Analysis (6 industry interviews)</p>
 </div>
 </div>
 <div class="project-card card">
@@ -1733,8 +1724,12 @@ if (window.annyang) {
 <h3>Vision-Based Queue Analytics System</h3>
 <span class="badge" style="display:inline-block; margin-top:8px; margin-bottom:12px;">Jan 2026 - May 2026</span>
 <p>Built an automated computer-vision pipeline using YOLOv8 and multi-object tracking to estimate real-time queue density and wait times from CCTV feeds.</p>
-<p class="mt-4">Achieved 93.3% mAP@0.5, benchmarked on ShanghaiTech, and deployed an interactive Streamlit/Flask analytics dashboard.</p>
+<p class="mt-4">Achieved 93.3% mAP@0.5, benchmarked on ShanghaiTech, and deployed an interactive analytics dashboard.</p>
 <p class="mt-8"><strong>Tech Stack:</strong> Python, YOLOv8, OpenCV, Streamlit, Deep Learning</p>
+<div class="project-actions">
+<a class="btn btn--primary btn--sm" href="https://majorproject-ashy.vercel.app" rel="noopener noreferrer" target="_blank"><i class="fa-solid fa-earth-americas"></i> Live Demo</a>
+<a class="btn btn--outline btn--sm" href="https://github.com/24f1001940/major_project_jmi" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-github"></i> Source Code</a>
+</div>
 </div>
 </div>
 <div class="project-card card">
@@ -1744,6 +1739,9 @@ if (window.annyang) {
 <p>Architected a scalable monorepo operations platform managing 18+ database tables and 12+ type-safe API routers using oRPC and Drizzle ORM.</p>
 <p class="mt-4">Implemented RBAC (Admin, Manager, Staff) via Better Auth and verified reliability with 114 automated Vitest tests.</p>
 <p class="mt-8"><strong>Tech Stack:</strong> React 19, Tailwind v4, Bun, oRPC, Drizzle ORM</p>
+<div class="project-actions">
+<a class="btn btn--primary btn--sm" href="https://se-project-main-fresh.vercel.app" rel="noopener noreferrer" target="_blank"><i class="fa-solid fa-earth-americas"></i> Live Demo</a>
+</div>
 </div>
 </div>
 <div class="project-card card">
@@ -1751,13 +1749,9 @@ if (window.annyang) {
 <h3>Quiz Master V2 - Multi-User Exam Portal</h3>
 <p class="mt-8">Developed a full-stack multi-user web app for quiz management using Flask, VueJS, SQLite, Redis, Celery, and Bootstrap.</p>
 <p class="mt-8"><strong>Tech Stack:</strong> Flask, VueJS, SQLite, Redis, Celery, Bootstrap</p>
-<div class="flex gap-16 mt-16">
-<span class="btn btn--primary btn--sm is-disabled" aria-disabled="true" title="Demo link coming soon">
-<i class="fa-solid fa-earth-americas"></i> Live Demo
-</span>
-<a class="btn btn--outline btn--sm" href="https://github.com/MOHDSAQIB695786" rel="noopener noreferrer" target="_blank">
-<i class="fa-brands fa-github"></i> Source Code
-        </a>
+<div class="project-actions">
+<a class="btn btn--primary btn--sm" href="blog/quiz-portal.html"><i class="fa-solid fa-book-open"></i> Case Study</a>
+<a class="btn btn--outline btn--sm" href="https://github.com/MOHDSAQIB695786" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
 </div>
 </div>
 </div>
@@ -1770,30 +1764,45 @@ if (window.annyang) {
 </div>
 <div class="project-card card">
 <div class="card__body">
-<h3>Business Optimization for Electronics Retailer</h3>
-<p class="mt-8">Digitized and analyzed 30+ days of sales &amp; inventory data for the IIT Madras BDM capstone, identifying fast/slow-moving SKUs and margin leaks.</p>
-<p class="mt-8"><strong>Tech Stack:</strong> Python, Pandas, Excel, Google Sheets, Matplotlib, Seaborn</p>
+<h3>Business Optimization &amp; Mujahid Electronics POS</h3>
+<p class="mt-8">Digitized and analyzed 30+ days of sales &amp; inventory data for the IIT Madras BDM capstone, identifying fast/slow-moving SKUs and margin leaks — evolved into a live POS web app.</p>
+<p class="mt-8"><strong>Tech Stack:</strong> Next.js, Python, Pandas, Excel, Google Sheets, Matplotlib</p>
+<div class="project-actions">
+<a class="btn btn--primary btn--sm" href="https://mujahid-electronics-next.vercel.app" rel="noopener noreferrer" target="_blank"><i class="fa-solid fa-earth-americas"></i> Live Demo</a>
+<a class="btn btn--outline btn--sm" href="https://github.com/24f1001940/mujahid-electronic-goods-app" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-github"></i> Source Code</a>
+</div>
 </div>
 </div>
 <div class="project-card card">
 <div class="card__body">
 <h3>LLM-based Automation Agent</h3>
-<p class="mt-8">Built a robust automation agent using GPT-4o-mini that accepts plain-English tasks and executes them via API.</p>
+<p class="mt-8">Built a robust automation agent using GPT-4o-mini that accepts plain-English tasks and executes them via API &amp; Dockerized shell tools (10+ Ops tasks).</p>
 <p class="mt-8"><strong>Tech Stack:</strong> Python, GPT-4o-mini, Docker, Shell Tools, API Integration</p>
+<div class="project-actions">
+<a class="btn btn--outline btn--sm" href="https://github.com/24f1001940/project1-llm-based-automation-agent" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-github"></i> Source Code</a>
+</div>
 </div>
 </div>
 <div class="project-card card">
 <div class="card__body">
 <h3>TDS Solver - LLM API for Assignment Questions</h3>
-<p class="mt-8">Developed a production-ready REST API that answers assignment questions using LLM-based inference.</p>
+<p class="mt-8">Developed a production-ready REST API that answers assignment questions using LLM-based inference with 100% accuracy across 5 graded sets.</p>
 <p class="mt-8"><strong>Tech Stack:</strong> Python, GPT-4o-mini, REST API, Vercel, JSON</p>
+<div class="project-actions">
+<a class="btn btn--primary btn--sm" href="https://tds-project-2-2025-8c5a.vercel.app" rel="noopener noreferrer" target="_blank"><i class="fa-solid fa-earth-americas"></i> Live API Demo</a>
+<a class="btn btn--outline btn--sm" href="https://github.com/24f1001940/tds-project-2-2025" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-github"></i> Source Code</a>
+</div>
 </div>
 </div>
 <div class="project-card card">
 <div class="card__body">
 <h3>Canteen Management System</h3>
-<p class="mt-8">Designed a scalable system to manage real-time orders and inventory across 4 parallel canteens.</p>
+<p class="mt-8">Designed a scalable system to manage real-time orders and inventory across 4 parallel canteens at Jamia Millia Islamia.</p>
 <p class="mt-8"><strong>Tech Stack:</strong> Node.js, Express.js, MySQL, HTML, CSS, JavaScript, Bootstrap</p>
+<div class="project-actions">
+<a class="btn btn--primary btn--sm" href="https://projectdbms2024.vercel.app" rel="noopener noreferrer" target="_blank"><i class="fa-solid fa-earth-americas"></i> Live Demo</a>
+<a class="btn btn--outline btn--sm" href="https://github.com/24f1001940/projectdbms2024" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-github"></i> Source Code</a>
+</div>
 </div>
 </div>
 <div class="project-card card">
@@ -1801,18 +1810,19 @@ if (window.annyang) {
 <h3>Smart Home Services Platform</h3>
 <p class="mt-8">Developed a multi-role web application to connect customers with home service professionals.</p>
 <p class="mt-8"><strong>Tech Stack:</strong> Flask, SQLite, Flask-Login, Jinja2, Bootstrap, JavaScript, Chart.js</p>
+<div class="project-actions">
+<a class="btn btn--outline btn--sm" href="https://github.com/24f1001940" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-github"></i> GitHub Profile</a>
+</div>
 </div>
 </div>
 <div class="project-card card">
 <div class="card__body">
 <h3>Visual Question Answering (VQA) System - Image &amp; Video</h3>
 <p class="mt-8">
-      Built a unified deep learning system that answers natural-language questions from both images and videos using a frame-based approach.
-      Implemented multimodal fusion with BLIP (ViT + BERT) to combine visual and textual features and generate accurate answers.
+      Built a unified deep learning system that answers natural-language questions from both images and videos using BLIP (ViT + BERT) multimodal fusion (~62% accuracy on VQAv2).
     </p>
 <p class="mt-8">
       Designed image and video pipelines where keyframes are extracted from videos, processed independently, and aggregated using confidence-weighted selection.
-      Deployed an interactive web interface for real-time experimentation.
     </p>
 <p class="mt-8">
 <strong>Tech Stack:</strong> Python, PyTorch, HuggingFace (BLIP), OpenCV, Flask, HTML, CSS, JavaScript
@@ -1820,18 +1830,17 @@ if (window.annyang) {
 <p class="mt-8">
 <strong>Academic:</strong> Minor Project (B.Tech, Computer Engineering) - Jamia Millia Islamia, 2025-26
     </p>
+<div class="project-actions">
+<a class="btn btn--primary btn--sm" href="https://img-vqa-model.vercel.app" rel="noopener noreferrer" target="_blank"><i class="fa-solid fa-earth-americas"></i> Live Demo</a>
+<a class="btn btn--outline btn--sm" href="https://github.com/24f1001940/vqa_minor_project_2025-26" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-github"></i> Source Code</a>
+</div>
 </div>
 </div>
 <div class="project-card card">
 <div class="card__body">
 <h3>Smart Hospital Management System (HMS)</h3>
 <p class="mt-8">
-      Designed and developed a full-stack, role-based Hospital Management System to streamline doctor, patient, and appointment workflows.
-      The system replaces manual processes with a secure, web-based platform for efficient coordination and record-keeping.
-    </p>
-<p class="mt-8">
-      Implemented separate dashboards for Admin, Doctor, and Patient with features such as appointment booking, treatment history,
-      medicine inventory, prescriptions, PDF invoices, reviews, and analytics using charts.
+      Designed and developed a full-stack, role-based Hospital Management System with separate dashboards for Admin, Doctor, and Patient — booking, treatment history, medicine inventory, prescriptions, PDF invoices, reviews, and charts.
     </p>
 <p class="mt-8">
 <strong>Tech Stack:</strong> Flask, SQLite, Jinja2, Bootstrap 5, Chart.js, Flask-Login
@@ -1839,6 +1848,9 @@ if (window.annyang) {
 <p class="mt-8">
 <strong>Academic:</strong> Modern Application Development-I (MAD-I), IIT Madras BS - September 2025
     </p>
+<div class="project-actions">
+<a class="btn btn--outline btn--sm" href="https://github.com/24f1001940" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-github"></i> GitHub Profile</a>
+</div>
 </div>
 </div>
 </div>
@@ -2560,7 +2572,95 @@ if (window.annyang) {
 
 
 <script>
-  // 1. Load and display courses from JSON
+  // 1. Load and display courses from JSON + interactive View Details modal
+  function ensureCourseDetailsModal() {
+    let modal = document.getElementById('course-details-modal');
+    if (modal) return modal;
+
+    modal = document.createElement('div');
+    modal.id = 'course-details-modal';
+    modal.className = 'cert-modal';
+    modal.hidden = true;
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'course-modal-title');
+
+    const dialog = document.createElement('div');
+    dialog.className = 'cert-modal-dialog';
+
+    const header = document.createElement('div');
+    header.className = 'cert-modal-header';
+
+    const title = document.createElement('h3');
+    title.id = 'course-modal-title';
+    title.className = 'cert-modal-title';
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'cert-modal-close';
+    closeBtn.setAttribute('aria-label', 'Close course details');
+    closeBtn.textContent = '×';
+
+    header.append(title, closeBtn);
+
+    const grid = document.createElement('div');
+    grid.className = 'course-detail-grid';
+    grid.id = 'course-modal-grid';
+
+    const note = document.createElement('p');
+    note.className = 'cert-modal-meta mt-4';
+    note.id = 'course-modal-note';
+
+    dialog.append(header, grid, note);
+    modal.appendChild(dialog);
+    document.body.appendChild(modal);
+
+    const close = () => {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+    };
+    closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.hidden) close();
+    });
+    return modal;
+  }
+
+  function openCourseDetailsModal(course) {
+    const modal = ensureCourseDetailsModal();
+    modal.querySelector('#course-modal-title').textContent = course.title || 'Course Details';
+    const grid = modal.querySelector('#course-modal-grid');
+    grid.replaceChildren();
+    const fields = [
+      ['Course Code', course.code || 'N/A'],
+      ['Institution', course.institution || 'N/A'],
+      ['Format / Type', course.type || 'Coursework'],
+      ['Status', course.status || 'Completed / Enrolled']
+    ];
+    fields.forEach(([label, value]) => {
+      const tile = document.createElement('div');
+      tile.className = 'course-detail-tile';
+      const lEl = document.createElement('span');
+      lEl.className = 'course-detail-label';
+      lEl.textContent = label;
+      const vEl = document.createElement('span');
+      vEl.className = 'course-detail-value';
+      vEl.textContent = String(value);
+      tile.append(lEl, vEl);
+      grid.appendChild(tile);
+    });
+    const noteEl = modal.querySelector('#course-modal-note');
+    noteEl.textContent = course.description ||
+      `Academic coursework (${course.code || 'core'}) completed under ${course.institution || 'the degree program'} as part of Mohd Saqib's Engineering & Data Science curriculum.`;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    const closeBtn = modal.querySelector('.cert-modal-close');
+    if (closeBtn) closeBtn.focus();
+  }
+
   fetch('courses.json')
     .then(response => {
       if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
@@ -2570,22 +2670,41 @@ if (window.annyang) {
       const grid = document.getElementById('courses-grid');
       if (!grid) return;
 
-      grid.innerHTML = ''; // Clear placeholder content
+      grid.replaceChildren();
 
       courses.forEach(course => {
         const card = document.createElement('div');
         card.className = 'project-card card';
 
-        card.innerHTML = `
-          <div class="card__body">
-            <h3>${course.title}</h3>
-            <p class="mt-4"><strong>Course Code:</strong> ${course.code}</p>
-            <p class="mt-2"><strong>Institution:</strong> ${course.institution}</p>
-            <p class="mt-2"><strong>Type:</strong> ${course.type}</p>
-            <button class="btn btn--primary mt-4" disabled>View Details</button>
-          </div>
-        `;
+        const body = document.createElement('div');
+        body.className = 'card__body';
 
+        const h3 = document.createElement('h3');
+        h3.textContent = course.title || 'Untitled Course';
+
+        const pCode = document.createElement('p');
+        pCode.className = 'mt-4';
+        pCode.innerHTML = '<strong>Course Code:</strong> ';
+        pCode.appendChild(document.createTextNode(course.code || '—'));
+
+        const pInst = document.createElement('p');
+        pInst.className = 'mt-2';
+        pInst.innerHTML = '<strong>Institution:</strong> ';
+        pInst.appendChild(document.createTextNode(course.institution || '—'));
+
+        const pType = document.createElement('p');
+        pType.className = 'mt-2';
+        pType.innerHTML = '<strong>Type:</strong> ';
+        pType.appendChild(document.createTextNode(course.type || '—'));
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn--primary mt-4';
+        btn.textContent = 'View Details';
+        btn.addEventListener('click', () => openCourseDetailsModal(course));
+
+        body.append(h3, pCode, pInst, pType, btn);
+        card.appendChild(body);
         grid.appendChild(card);
       });
     })
@@ -2757,14 +2876,11 @@ grid.innerHTML = '';
     image.alt = title;
     image.loading = 'lazy';
     image.decoding = 'async';
-    const useThumbnailFallback = () => {
-      if (image.naturalWidth > 0) return;
+    image.referrerPolicy = 'no-referrer';
+    image.onerror = () => {
       image.onerror = null;
-      image.src = 'images/profile.jpg';
-      image.alt = 'Mohd Saqib video thumbnail unavailable';
+      image.src = `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg`;
     };
-    image.onerror = useThumbnailFallback;
-    setTimeout(useThumbnailFallback, 2500);
     const play = document.createElement('div');
     play.className = 'yt-play-btn';
     play.textContent = '▶';
@@ -2785,11 +2901,14 @@ grid.innerHTML = '';
 
 // Fetch live data from backend
 function initYoutube() {
-  const views = document.getElementById('yt-live-views');
-  if (!views) return;
-  views.innerText = 'Loading...';
+  const viewEls = [
+    document.getElementById('yt-live-views'),
+    document.getElementById('yt-live-views-dup')
+  ].filter(Boolean);
+  if (!viewEls.length) return;
+  viewEls.forEach((el) => { el.textContent = 'Loading...'; });
 
-  const fetchWithTimeout = (url, timeoutMs = 7000) => {
+  const fetchWithTimeout = (url, timeoutMs = 10000) => {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), timeoutMs);
     return fetch(url, { signal: controller.signal }).finally(() => clearTimeout(timeout));
@@ -2798,14 +2917,13 @@ function initYoutube() {
   fetchWithTimeout(`/api/youtube/stats?channel=${encodeURIComponent(YOUTUBE_CHANNEL_ID)}`)
     .then(response => response.ok ? response.json() : null)
     .then(data => {
-      if (data && data.viewCount) {
-        views.innerText = data.viewCount + (data._fallback ? ' (demo)' : '');
-      } else {
-        views.innerText = 'Unavailable';
-      }
+      const label = data && data.viewCount
+        ? data.viewCount + (data._fallback ? ' (demo)' : '')
+        : 'Unavailable';
+      viewEls.forEach((el) => { el.textContent = label; });
     })
     .catch(() => {
-      views.innerText = 'Unavailable';
+      viewEls.forEach((el) => { el.textContent = 'Unavailable'; });
     });
 
   fetchWithTimeout(`/api/youtube/videos?channel=${encodeURIComponent(YOUTUBE_CHANNEL_ID)}&limit=${MAX_VIDEOS}`)

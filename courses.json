@@ -594,6 +594,18 @@
     "code": "BSEE4001",
     "institution": "IIT Madras",
     "type": "Online"
+  },
+  {
+    "title": "Hardware Modeling Using Verilog",
+    "code": "NPTEL-BP",
+    "institution": "NPTEL / IIT Madras (Credit Transfer)",
+    "type": "Online"
+  },
+  {
+    "title": "Artificial Intelligence for Economics",
+    "code": "NPTEL-BD",
+    "institution": "NPTEL / IIT Madras (Credit Transfer)",
+    "type": "Online"
   }
 
 

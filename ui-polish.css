@@ -7,13 +7,41 @@
 
 :root {
   --ui-content-width: 1180px;
-  --ui-header-height: 72px;
+  --ui-header-height: 64px;
   --ui-shadow: 0 18px 45px rgba(15, 23, 42, 0.1);
 }
 
 html {
   overflow-x: clip;
   scroll-behavior: auto;
+  cursor: auto;
+}
+
+body {
+  cursor: auto;
+}
+
+a,
+button,
+[role="button"],
+summary,
+.btn,
+.nav-link,
+.quick-nav-pill,
+.cert-thumb-wrap,
+.cert-filter-btn,
+.cert-preview-btn,
+.cert-load-more-btn,
+.color-swatch,
+select {
+  cursor: pointer !important;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="search"],
+textarea {
+  cursor: text !important;
 }
 
 [data-aos] {
@@ -44,26 +72,49 @@ textarea:focus-visible {
 }
 
 .header {
-  min-height: var(--ui-header-height);
-  background: color-mix(in srgb, var(--color-background) 88%, transparent);
-  box-shadow: 0 1px 0 var(--color-border);
+  height: var(--ui-header-height) !important;
+  min-height: var(--ui-header-height) !important;
+  background: color-mix(in srgb, var(--color-background) 94%, transparent) !important;
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: none !important;
+  display: flex;
+  align-items: center;
 }
 
 .header > nav {
   width: min(100% - 2rem, var(--ui-content-width));
-  min-height: var(--ui-header-height);
+  height: var(--ui-header-height) !important;
+  min-height: var(--ui-header-height) !important;
   margin-inline: auto;
-  padding-block: 0;
+  padding: 0 !important;
+  gap: 0.75rem;
 }
 
 .imagelogo {
   flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
 }
 
-.logo {
+.logo,
+.animated-name {
   flex: 0 0 auto;
   white-space: nowrap;
-  font-size: 1.05rem;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+  filter: none !important;
+  line-height: 1.2 !important;
+}
+
+.header .logo {
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: var(--color-text) !important;
+}
+
+.header .logo:hover {
+  color: var(--color-primary) !important;
 }
 
 .nav-links {
@@ -84,10 +135,106 @@ textarea:focus-visible {
 
 .hero {
   width: 100%;
-  min-height: calc(100svh - 115px) !important;
-  padding-top: 3rem !important;
+  min-height: calc(100svh - 110px) !important;
+  padding-top: 3.5rem !important;
   padding-inline: 1rem;
   padding-bottom: 3rem;
+  background: linear-gradient(180deg, var(--color-background) 0%, var(--color-surface) 100%) !important;
+}
+
+[data-color-scheme="dark"] body {
+  background-color: #0b1120 !important;
+  background-image: none !important;
+}
+
+[data-color-scheme="dark"] .hero {
+  background: radial-gradient(ellipse at 50% 0%, rgba(99, 102, 241, 0.14), transparent 58%),
+              linear-gradient(180deg, #0b1120 0%, #0f172a 100%) !important;
+}
+
+[data-color-scheme="dark"] .card,
+[data-color-scheme="dark"] .cert-card,
+[data-color-scheme="dark"] .timeline-content,
+[data-color-scheme="dark"] .achievement-card {
+  background: #131c31 !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+}
+
+.sidebar,
+.sidebar2,
+#myBtn {
+  display: none !important;
+}
+
+/* YouTube thumbnail crisp aspect ratio */
+.yt-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.yt-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Course Details Modal shares visual styling with certificate modal */
+#course-details-modal.cert-modal {
+  position: fixed !important;
+  inset: 0;
+  z-index: 10055;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(2, 6, 23, 0.82);
+  backdrop-filter: blur(6px);
+}
+
+#course-details-modal.cert-modal[hidden] {
+  display: none;
+}
+
+.course-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+  margin: 0.9rem 0;
+}
+
+.course-detail-tile {
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid var(--color-card-border, rgba(148, 163, 184, 0.24));
+  border-radius: 10px;
+  padding: 0.65rem 0.8rem;
+}
+
+.course-detail-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-secondary, #64748b);
+  margin-bottom: 0.2rem;
+}
+
+.course-detail-value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text, #0f172a);
+}
+
+/* Project card action row */
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
 }
 
 .hero h1 {
@@ -487,13 +634,13 @@ main > section:not(.hero) {
 /* Quick-Jump Section Bar below fixed header */
 .quick-nav-bar {
   position: sticky;
-  top: var(--ui-header-height, 72px);
-  margin-top: var(--ui-header-height, 72px);
+  top: var(--ui-header-height, 64px);
+  margin-top: var(--ui-header-height, 64px);
   z-index: 950;
-  background: color-mix(in srgb, var(--color-surface, #ffffff) 94%, transparent);
+  background: color-mix(in srgb, var(--color-surface, #ffffff) 96%, transparent);
   backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--color-card-border, rgba(148, 163, 184, 0.25));
-  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-card-border, rgba(148, 163, 184, 0.22));
+  padding: 0.45rem 0;
 }
 
 .quick-nav-inner {
@@ -592,4 +739,154 @@ main > section:not(.hero) {
   text-align: center;
   padding: 2rem 1rem;
   color: var(--color-text-secondary, #475569);
+}
+
+/* =========================================
+   MOBILE RESPONSIVE FIXES (CERTIFICATES & GRIDS)
+   ========================================= */
+.certifications-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)) !important;
+}
+
+.cert-card {
+  min-width: 0;
+  width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.projects-grid,
+.skills-grid,
+.achievements-grid,
+.stats,
+.yt-videos-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)) !important;
+}
+
+@media (max-width: 1024px) {
+  .header .nav-links {
+    display: none;
+  }
+
+  .header .nav-links.active {
+    display: flex !important;
+    flex-direction: column;
+    position: fixed;
+    top: var(--ui-header-height);
+    left: 0;
+    right: 0;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: 0.75rem 1rem;
+    z-index: 1050;
+    max-height: calc(100dvh - var(--ui-header-height));
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  main > section:not(.hero) {
+    width: calc(100% - 1.25rem) !important;
+  }
+
+  .certifications-grid,
+  .projects-grid,
+  .skills-grid,
+  .achievements-grid,
+  .yt-videos-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  .cert-card {
+    padding: 0.95rem !important;
+  }
+
+  .cert-title {
+    font-size: 1rem !important;
+    line-height: 1.35;
+  }
+
+  .cert-card-top {
+    flex-wrap: wrap;
+  }
+
+  .cert-filters {
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    width: 100%;
+    padding-bottom: 0.35rem;
+    scrollbar-width: none;
+  }
+
+  .cert-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cert-filter-btn {
+    flex: 0 0 auto;
+    font-size: 0.8rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .cert-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cert-preview-btn,
+  .cert-link {
+    width: 100%;
+    text-align: center;
+  }
+
+  .cert-modal-dialog {
+    width: 100% !important;
+    max-height: 92dvh !important;
+    padding: 0.9rem !important;
+    border-radius: 12px !important;
+  }
+
+  .cert-modal-img {
+    max-height: 56dvh !important;
+  }
+
+  .quick-nav-inner {
+    padding: 0 0.65rem;
+  }
+
+  .quick-nav-pill {
+    font-size: 0.74rem;
+    padding: 0.28rem 0.68rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 9vw, 2.75rem) !important;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: min(100%, 300px);
+  }
+
+  .hero-actions .btn {
+    justify-content: center;
+  }
+
+  #color-palette-container {
+    bottom: 5.5rem !important;
+    right: 0.85rem !important;
+  }
+
+  .chatbot-float {
+    bottom: 0.85rem !important;
+    right: 0.85rem !important;
+  }
+
+  .btn-terminal-toggle {
+    bottom: 0.85rem !important;
+    left: 0.85rem !important;
+  }
 }
