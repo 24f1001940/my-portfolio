@@ -1,0 +1,39 @@
+name: Portfolio CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Validate certifications & images
+        run: |
+          node -e "
+          const fs = require('fs');
+          const certs = JSON.parse(fs.readFileSync('saqib_certifications.json', 'utf8'));
+          const missing = certs.filter(c => c.image && !fs.existsSync(c.image)).map(c => c.image);
+          if (missing.length) {
+            console.error('Missing certificate images:', missing);
+            process.exit(1);
+          }
+          const withImg = certs.filter(c => c.image).length;
+          console.log('Validated', certs.length, 'certifications (' + withImg + ' with images).');
+          "

@@ -1,15 +1,14 @@
-const CACHE_NAME = 'mohd-saqib-portfolio-v2026-12-19c';
+const CACHE_NAME = 'mohd-saqib-portfolio-v2026-12-19f';
 const ASSETS = [
   '/',
   '/index.html',
-  '/style.css?v=20261219b',
-  '/effects.css?v=20261219c',
-  '/ui-polish.css?v=20261219c',
-  '/portfolio-v3.css?v=20261219c',
-  '/app.js?v=20261219c',
-  '/effects.js?v=20261219c',
-  '/portfolio-v3.js?v=20261219c',
-  '/chatbot.js?v=20261219c',
+  '/style.css?v=20261219f',
+  '/effects.css?v=20261219f',
+  '/ui-polish.css?v=20261219f',
+  '/portfolio-v3.css?v=20261219f',
+  '/app.js?v=20261219f',
+  '/portfolio-v3.js?v=20261219f',
+  '/chatbot.js?v=20261219f',
   '/manifest.json'
 ];
 
@@ -28,7 +27,7 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Network-First Strategy so UI & 3D updates appear immediately
+// Network-First Strategy so UI & content updates appear immediately
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   event.respondWith(

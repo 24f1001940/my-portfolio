@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Question Answering System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <h1 class="header__title">Visual Question Answering System</h1>
+                <p class="header__subtitle">AI-powered image and video understanding through natural language questions</p>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="container">
+                <div class="nav__tabs">
+                    <button class="nav__tab nav__tab--active" data-tab="image-vqa">Image VQA</button>
+                    <button class="nav__tab" data-tab="video-vqa">Video VQA</button>
+                    <button class="nav__tab" data-tab="about">About</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Image VQA Section -->
+            <section id="image-vqa" class="tab-content tab-content--active">
+                <div class="container">
+                    <div class="vqa-section">
+                        <div class="vqa-section__intro">
+                            <h2>Image Visual Question Answering</h2>
+                            <p>Upload an image and ask questions about its content. Our AI will analyze the visual elements and provide accurate answers.</p>
+                        </div>
+
+                        <div class="vqa-workspace">
+                            <div class="upload-area">
+                                <div class="upload-zone" id="image-upload-zone">
+                                    <div class="upload-zone__content">
+                                        <div class="upload-icon">📷</div>
+                                        <h3>Drop your image here</h3>
+                                        <p>or click to browse</p>
+                                        <input type="file" id="image-input" accept="image/*" hidden>
+                                    </div>
+                                    <div class="upload-zone__preview" id="image-preview" style="display: none;">
+                                        <img id="preview-image" alt="Uploaded image">
+                                        <button class="btn btn--sm remove-btn" id="remove-image">Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="question-area">
+                                <div class="form-group">
+                                    <label class="form-label">Ask a question about the image:</label>
+                                    <textarea id="image-question" class="form-control" placeholder="What objects are visible in this image?" rows="3"></textarea>
+                                </div>
+                                
+                                <div class="example-questions">
+                                    <p class="example-questions__label">Example questions:</p>
+                                    <div class="example-questions__list">
+                                        <button class="btn btn--sm btn--outline example-question">What objects are visible in this image?</button>
+                                        <button class="btn btn--sm btn--outline example-question">What is the color of the main subject?</button>
+                                        <button class="btn btn--sm btn--outline example-question">How many people are in the image?</button>
+                                        <button class="btn btn--sm btn--outline example-question">What is the setting or location?</button>
+                                        <button class="btn btn--sm btn--outline example-question">What activity is taking place?</button>
+                                    </div>
+                                </div>
+
+                                <button id="analyze-image" class="btn btn--primary btn--full-width" disabled>
+                                    Analyze Image
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="results-area" id="image-results" style="display: none;">
+                            <div class="processing-steps" id="image-processing">
+                                <h3>Processing Steps</h3>
+                                <div class="step-list">
+                                    <div class="processing-step" data-step="1">
+                                        <div class="step-indicator"></div>
+                                        <span>Feature Extraction (CNN/ViT)</span>
+                                        <div class="step-progress"></div>
+                                    </div>
+                                    <div class="processing-step" data-step="2">
+                                        <div class="step-indicator"></div>
+                                        <span>Text Processing (BERT)</span>
+                                        <div class="step-progress"></div>
+                                    </div>
+                                    <div class="processing-step" data-step="3">
+                                        <div class="step-indicator"></div>
+                                        <span>Multimodal Fusion</span>
+                                        <div class="step-progress"></div>
+                                    </div>
+                                    <div class="processing-step" data-step="4">
+                                        <div class="step-indicator"></div>
+                                        <span>Answer Generation</span>
+                                        <div class="step-progress"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="answer-section" id="image-answer" style="display: none;">
+                                <h3>Answer</h3>
+                                <div class="answer-card">
+                                    <div class="answer-text" id="answer-result"></div>
+                                    <div class="confidence-score">
+                                        <span>Confidence: </span>
+                                        <span class="confidence-value" id="confidence-value">95%</span>
+                                        <div class="confidence-bar">
+                                            <div class="confidence-fill" id="confidence-fill"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Video VQA Section -->
+            <section id="video-vqa" class="tab-content">
+                <div class="container">
+                    <div class="vqa-section">
+                        <div class="vqa-section__intro">
+                            <h2>Video Visual Question Answering</h2>
+                            <p>Upload a video and ask questions about temporal events, actions, and sequences. Our system analyzes frame-by-frame content.</p>
+                        </div>
+
+                        <div class="vqa-workspace">
+                            <div class="upload-area">
+                                <div class="upload-zone" id="video-upload-zone">
+                                    <div class="upload-zone__content">
+                                        <div class="upload-icon">🎥</div>
+                                        <h3>Drop your video here</h3>
+                                        <p>or click to browse</p>
+                                        <input type="file" id="video-input" accept="video/*" hidden>
+                                    </div>
+                                    <div class="upload-zone__preview" id="video-preview" style="display: none;">
+                                        <video id="preview-video" controls></video>
+                                        <button class="btn btn--sm remove-btn" id="remove-video">Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="question-area">
+                                <div class="form-group">
+                                    <label class="form-label">Ask a question about the video:</label>
+                                    <textarea id="video-question" class="form-control" placeholder="What action is being performed?" rows="3"></textarea>
+                                </div>
+                                
+                                <div class="example-questions">
+                                    <p class="example-questions__label">Example questions:</p>
+                                    <div class="example-questions__list">
+                                        <button class="btn btn--sm btn--outline example-question">What action is being performed?</button>
+                                        <button class="btn btn--sm btn--outline example-question">What happens at the end of the video?</button>
+                                        <button class="btn btn--sm btn--outline example-question">What objects appear throughout the video?</button>
+                                        <button class="btn btn--sm btn--outline example-question">What is the sequence of events?</button>
+                                        <button class="btn btn--sm btn--outline example-question">What is the main subject doing?</button>
+                                    </div>
+                                </div>
+
+                                <button id="analyze-video" class="btn btn--primary btn--full-width" disabled>
+                                    Analyze Video
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="results-area" id="video-results" style="display: none;">
+                            <div class="frame-extraction" id="frame-visualization">
+                                <h3>Frame Extraction & Analysis</h3>
+                                <div class="frame-grid" id="frame-grid">
+                                    <!-- Frames will be dynamically added here -->
+                                </div>
+                            </div>
+
+                            <div class="processing-steps" id="video-processing">
+                                <h3>Temporal Processing Steps</h3>
+                                <div class="step-list">
+                                    <div class="processing-step" data-step="1">
+                                        <div class="step-indicator"></div>
+                                        <span>Frame Extraction</span>
+                                        <div class="step-progress"></div>
+                                    </div>
+                                    <div class="processing-step" data-step="2">
+                                        <div class="step-indicator"></div>
+                                        <span>Temporal Feature Analysis</span>
+                                        <div class="step-progress"></div>
+                                    </div>
+                                    <div class="processing-step" data-step="3">
+                                        <div class="step-indicator"></div>
+                                        <span>Cross-Attention Fusion</span>
+                                        <div class="step-progress"></div>
+                                    </div>
+                                    <div class="processing-step" data-step="4">
+                                        <div class="step-indicator"></div>
+                                        <span>Temporal Answer Generation</span>
+                                        <div class="step-progress"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="answer-section" id="video-answer" style="display: none;">
+                                <h3>Answer</h3>
+                                <div class="answer-card">
+                                    <div class="answer-text" id="video-answer-result"></div>
+                                    <div class="confidence-score">
+                                        <span>Confidence: </span>
+                                        <span class="confidence-value" id="video-confidence-value">92%</span>
+                                        <div class="confidence-bar">
+                                            <div class="confidence-fill" id="video-confidence-fill"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section id="about" class="tab-content">
+                <div class="container">
+                    <div class="about-section">
+                        <div class="about-intro">
+                            <h2>About the Project</h2>
+                            <p>This Visual Question Answering system represents cutting-edge research in multimodal AI, combining computer vision and natural language processing to understand and answer questions about visual content.</p>
+                        </div>
+
+                        <div class="project-details">
+                            <div class="detail-card">
+                                <h3>Project Information</h3>
+                                <div class="info-grid">
+                                    <div class="info-item">
+                                        <strong>Title:</strong>
+                                        <span>Visual Question Answering System for Image and Video Inputs Based on Deep Learning</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <strong>Students:</strong>
+                                        <span>Salik Ibrahim (22BCS055), Mohd Saqib (22BCS059)</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <strong>Supervisor:</strong>
+                                        <span>Dr. Mumtaz Ahmad</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <strong>Institution:</strong>
+                                        <span>Jamia Millia Islamia, New Delhi</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="detail-card">
+                                <h3>System Architecture</h3>
+                                <div class="architecture-diagram">
+                                    <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/95031c1f23e3f4933e333a116d9ea016/e1476cc8-0780-40d5-82fc-964929f131d3/feca7d78.png" alt="VQA System Architecture" class="architecture-image">
+                                    <p class="architecture-description">
+                                        Our VQA system employs a sophisticated multimodal architecture that processes visual and textual inputs through specialized neural networks. The system uses CNN/ViT for image feature extraction, BERT for text processing, and advanced cross-attention mechanisms for multimodal fusion.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="detail-card">
+                                <h3>Technology Stack</h3>
+                                <div class="tech-stack">
+                                    <div class="tech-category">
+                                        <h4>Deep Learning Frameworks</h4>
+                                        <ul>
+                                            <li>PyTorch for model implementation</li>
+                                            <li>Transformers library for BERT and ViT</li>
+                                            <li>OpenCV for video processing</li>
+                                        </ul>
+                                    </div>
+                                    <div class="tech-category">
+                                        <h4>Model Components</h4>
+                                        <ul>
+                                            <li>Vision Transformer (ViT) for image understanding</li>
+                                            <li>BERT for natural language processing</li>
+                                            <li>Cross-attention mechanisms for fusion</li>
+                                            <li>Temporal modeling for video sequences</li>
+                                        </ul>
+                                    </div>
+                                    <div class="tech-category">
+                                        <h4>Web Technologies</h4>
+                                        <ul>
+                                            <li>HTML5 for structure</li>
+                                            <li>CSS3 with modern features</li>
+                                            <li>JavaScript for interactivity</li>
+                                            <li>Responsive design principles</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="detail-card">
+                                <h3>Key Features</h3>
+                                <div class="features-grid">
+                                    <div class="feature-item">
+                                        <div class="feature-icon">🖼️</div>
+                                        <h4>Image VQA</h4>
+                                        <p>Analyze static images and answer questions about objects, scenes, colors, and spatial relationships.</p>
+                                    </div>
+                                    <div class="feature-item">
+                                        <div class="feature-icon">🎬</div>
+                                        <h4>Video VQA</h4>
+                                        <p>Process video sequences to understand temporal events, actions, and dynamic content.</p>
+                                    </div>
+                                    <div class="feature-item">
+                                        <div class="feature-icon">🧠</div>
+                                        <h4>Multimodal Fusion</h4>
+                                        <p>Advanced cross-attention mechanisms that effectively combine visual and textual information.</p>
+                                    </div>
+                                    <div class="feature-item">
+                                        <div class="feature-icon">⚡</div>
+                                        <h4>Real-time Processing</h4>
+                                        <p>Efficient processing pipeline optimized for real-time question answering applications.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2024 Visual Question Answering System - Jamia Millia Islamia</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

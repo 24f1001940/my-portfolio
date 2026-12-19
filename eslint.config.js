@@ -39,7 +39,15 @@ module.exports = [
         FormData: 'readonly',
         navigator: 'readonly',
         location: 'readonly',
-        performance: 'readonly'
+        performance: 'readonly',
+        history: 'readonly',
+        AbortController: 'readonly',
+        FileReader: 'readonly',
+        Blob: 'readonly',
+        CSS: 'readonly',
+        confirm: 'readonly',
+        self: 'readonly',
+        caches: 'readonly'
       }
     },
     rules: {

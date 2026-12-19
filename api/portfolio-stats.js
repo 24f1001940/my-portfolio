@@ -80,7 +80,7 @@ module.exports = function handler(req, res) {
       ).length,
       coursesCompleted: courses.length,
       nptelCourses: certsByCategory.NPTEL || 0,
-      liveProjectDemos: 11
+      liveProjectDemos: 14
     },
     certsByCategory,
     coursesByInstitution,
