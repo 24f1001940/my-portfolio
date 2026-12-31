@@ -7,20 +7,20 @@ const {
   parseJsonBody,
   getRawBody,
   setNoStore
-} = require('../_courses-auth');
+} = require('./_courses-auth');
 const {
   isMongoConfigured,
   ensureLmsReady,
   validateCoupon,
   grantEnrollments
-} = require('../_courses-db');
+} = require('./_courses-db');
 const {
   isRazorpayConfigured,
   createRazorpayOrder,
   fetchRazorpayPayment,
   verifyCheckoutSignature,
   verifyWebhookSignature
-} = require('../_courses-razorpay');
+} = require('./_courses-razorpay');
 
 async function resolvePurchaseItems(db, userId, requestedCourseIds) {
   const uniqueIds = Array.from(

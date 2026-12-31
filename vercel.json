@@ -3,5 +3,10 @@
     "server.js": {
       "includeFiles": "**/*"
     }
-  }
+  },
+  "rewrites": [
+    { "source": "/api/auth/(.*)", "destination": "/api/auth?route=$1" },
+    { "source": "/api/courses/(.*)", "destination": "/api/courses?route=$1" },
+    { "source": "/api/payments/(.*)", "destination": "/api/payments?route=$1" }
+  ]
 }

@@ -14,9 +14,9 @@ const {
   sanitizeUser,
   isAdminEmail,
   setNoStore
-} = require('../_courses-auth');
-const { ensureLmsReady, isMongoConfigured } = require('../_courses-db');
-const { isRazorpayConfigured } = require('../_courses-razorpay');
+} = require('./_courses-auth');
+const { ensureLmsReady, isMongoConfigured } = require('./_courses-db');
+const { isRazorpayConfigured } = require('./_courses-razorpay');
 
 async function getUserBySessionId(db, sub) {
   if (!sub) return null;

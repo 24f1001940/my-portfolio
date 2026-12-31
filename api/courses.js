@@ -9,7 +9,7 @@ const {
   slugify,
   safeId,
   setNoStore
-} = require('../_courses-auth');
+} = require('./_courses-auth');
 const {
   isMongoConfigured,
   ensureLmsReady,
@@ -19,7 +19,7 @@ const {
   grantEnrollments,
   generateCertificateId,
   recalculateCourseRating
-} = require('../_courses-db');
+} = require('./_courses-db');
 
 async function getEnrolledMap(db, userId) {
   if (!db || !userId) return new Map();

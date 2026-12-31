@@ -17,9 +17,9 @@ const judge0 = require('./api/judge0');
 const contact = require('./api/contact');
 const health = require('./api/health');
 const portfolioStats = require('./api/portfolio-stats');
-const authApi = require('./api/auth/[...route]');
-const coursesApi = require('./api/courses/[...route]');
-const paymentsApi = require('./api/payments/[...route]');
+const authApi = require('./api/auth');
+const coursesApi = require('./api/courses');
+const paymentsApi = require('./api/payments');
 
 const DRIVE_BASE_URL =
     'https://www.googleapis.com/drive/v3';
