@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#070e1a">
   <title>Shopping Cart | Mohd Saqib Academy</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  <link rel="stylesheet" href="lms.css">
+  <link rel="stylesheet" href="lms.css?v=2">
   <style>
     .cart-page { padding: 42px 0 64px; }
     .cart-head h1 { font-size: clamp(1.75rem, 3vw, 2.3rem); margin-bottom: 6px; }
@@ -92,7 +92,8 @@
       padding: 9px 12px;
       border-radius: 9px;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--bg-input);
+      color: var(--text);
       text-transform: uppercase;
       font-size: 0.85rem;
     }
@@ -189,7 +190,7 @@
 
   <div id="lms-footer-mount"></div>
 
-  <script src="lms-core.js"></script>
+  <script src="lms-core.js?v=2"></script>
   <script>
     (function () {
       let appliedCoupon = null;

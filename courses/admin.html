@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#070e1a">
   <title>Instructor Studio | Mohd Saqib Academy</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  <link rel="stylesheet" href="lms.css">
+  <link rel="stylesheet" href="lms.css?v=2">
   <style>
     .admin-wrap { padding: 34px 0 64px; }
     .admin-stats {
@@ -34,7 +34,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
-      background: rgba(255, 255, 255, 0.02);
+      background: var(--surface-subtle);
       margin-bottom: 14px;
     }
     .lec-editor {
@@ -279,7 +279,7 @@
 
   <div id="lms-footer-mount"></div>
 
-  <script src="lms-core.js"></script>
+  <script src="lms-core.js?v=2"></script>
   <script>
     (function () {
       let adminData = { courses: [], orders: [], coupons: [] };

@@ -14,6 +14,55 @@
 (function initLmsGlobal(global) {
   const CART_KEY = 'ms_lms_cart_v1';
   const WISHLIST_KEY = 'ms_lms_wishlist_v1';
+  const THEME_KEY = 'ms_lms_theme_v1';
+
+  function getSavedTheme() {
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch {
+      // ignore
+    }
+    if (global.matchMedia && global.matchMedia('(prefers-color-scheme: light)').matches) {
+      return 'light';
+    }
+    return 'dark';
+  }
+
+  function applyTheme(theme) {
+    const next = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', next === 'light' ? '#f4f6fb' : '#070e1a');
+    }
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {
+      // ignore
+    }
+    const btn = document.getElementById('nav-theme-btn');
+    if (btn) {
+      btn.innerHTML = `<i class="fa-solid ${next === 'light' ? 'fa-moon' : 'fa-sun'}"></i>`;
+      btn.title = next === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+      btn.setAttribute('aria-label', btn.title);
+    }
+    return next;
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme') || 'dark';
+    const next = applyTheme(current === 'light' ? 'dark' : 'light');
+    // Re-render Google button if auth modal is open so its contrast matches
+    const modal = document.getElementById('lms-auth-modal');
+    if (modal && !modal.hidden) {
+      renderGoogleButton();
+    }
+    toast(next === 'light' ? 'Switched to Light theme' : 'Switched to Dark theme', 'info');
+  }
+
+  // Apply theme immediately to avoid FOUC
+  applyTheme(getSavedTheme());
 
   const listeners = new Set();
   const state = {
@@ -267,6 +316,10 @@
           </nav>
 
           <div class="lms-nav-actions">
+            <button type="button" class="lms-icon-btn theme-toggle-btn" id="nav-theme-btn" title="Switch theme" aria-label="Switch theme">
+              <i class="fa-solid fa-sun"></i>
+            </button>
+
             <a href="my-learning.html?tab=wishlist" class="lms-icon-btn" title="Wishlist" aria-label="Wishlist">
               <i class="fa-regular fa-heart"></i>
               <span class="lms-badge-count" id="nav-wish-count" hidden>0</span>
@@ -308,6 +361,11 @@
     const cartBtn = document.getElementById('nav-cart-btn');
     if (cartBtn) {
       cartBtn.addEventListener('click', openCartDrawer);
+    }
+    const themeBtn = document.getElementById('nav-theme-btn');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', toggleTheme);
+      applyTheme(document.documentElement.getAttribute('data-theme') || getSavedTheme());
     }
     const signInBtn = document.getElementById('nav-signin-btn');
     if (signInBtn) {
@@ -478,7 +536,10 @@
             </div>
             <div class="form-group">
               <label for="login-password">Password</label>
-              <input id="login-password" type="password" class="form-control" placeholder="Enter your password" required autocomplete="current-password">
+              <div class="password-wrap">
+                <input id="login-password" type="password" class="form-control" placeholder="Enter your password" required autocomplete="current-password">
+                <button type="button" class="password-eye" data-toggle-pass="login-password" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+              </div>
             </div>
             <button type="submit" class="btn btn-primary btn-block btn-lg" id="login-submit-btn">
               Sign In
@@ -496,12 +557,20 @@
             </div>
             <div class="form-group">
               <label for="reg-password">Password (min 8 characters)</label>
-              <input id="reg-password" type="password" class="form-control" placeholder="Create a strong password" minlength="8" required autocomplete="new-password">
+              <div class="password-wrap">
+                <input id="reg-password" type="password" class="form-control" placeholder="Create a strong password" minlength="8" required autocomplete="new-password">
+                <button type="button" class="password-eye" data-toggle-pass="reg-password" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+              </div>
             </div>
             <button type="submit" class="btn btn-primary btn-block btn-lg" id="reg-submit-btn">
               Create Free Account
             </button>
           </form>
+
+          <div class="auth-security-note">
+            <i class="fa-solid fa-shield-halved"></i>
+            Protected by Google OAuth 2.0 &amp; encrypted sessions
+          </div>
         </div>
       </div>
     `;
@@ -513,6 +582,16 @@
     });
     modal.querySelectorAll('[data-auth-tab]').forEach((tab) => {
       tab.addEventListener('click', () => switchAuthTab(tab.dataset.authTab));
+    });
+    modal.querySelectorAll('[data-toggle-pass]').forEach((eyeBtn) => {
+      eyeBtn.addEventListener('click', () => {
+        const inp = document.getElementById(eyeBtn.dataset.togglePass);
+        if (!inp) return;
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        eyeBtn.innerHTML = `<i class="fa-regular ${show ? 'fa-eye-slash' : 'fa-eye'}"></i>`;
+        eyeBtn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      });
     });
 
     document.getElementById('auth-login-form').addEventListener('submit', async (e) => {
@@ -656,8 +735,9 @@
           }
         }
       });
+      const isLight = (document.documentElement.getAttribute('data-theme') || 'dark') === 'light';
       global.google.accounts.id.renderButton(wrap, {
-        theme: 'outline',
+        theme: isLight ? 'outline' : 'filled_blue',
         size: 'large',
         shape: 'pill',
         width: 340,
@@ -673,7 +753,7 @@
     const modal = document.getElementById('lms-auth-modal');
     const setupNote = document.getElementById('auth-setup-note');
     if (setupNote) {
-      const missingDb = state.config && !state.config.mongoConfigured;
+      const missingDb = Boolean(state.config && state.config.mongoConfigured === false);
       setupNote.hidden = !missingDb;
     }
     switchAuthTab(tab);
@@ -1134,6 +1214,8 @@
     clearCart,
     toggleWishlist,
     checkoutCourses,
-    logout
+    logout,
+    toggleTheme,
+    applyTheme
   };
 })(window);

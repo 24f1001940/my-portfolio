@@ -1,8 +1,8 @@
 /* COURSE HERO */
 .cd-hero {
   background:
-    radial-gradient(ellipse 65% 65% at 15% 20%, rgba(124, 108, 255, 0.2), transparent 60%),
-    linear-gradient(180deg, #0b1426 0%, #070e1a 100%);
+    radial-gradient(ellipse 65% 65% at 15% 20%, var(--bg-ambient-1), transparent 60%),
+    var(--bg-hero);
   border-bottom: 1px solid var(--border);
   padding: 40px 0 46px;
 }
@@ -97,7 +97,7 @@
   font-size: 0.76rem;
   font-weight: 600;
   color: var(--text-secondary);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--surface);
   border: 1px solid var(--border);
 }
 
@@ -196,7 +196,8 @@
   padding: 8px 12px;
   border-radius: 9px;
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--bg-input);
+  color: var(--text);
   font-size: 0.84rem;
   text-transform: uppercase;
 }
@@ -361,14 +362,14 @@
   justify-content: space-between;
   gap: 14px;
   text-align: left;
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--surface-subtle);
   color: var(--text);
   font-weight: 700;
   font-size: 0.95rem;
 }
 
 .curr-head:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--surface-hover);
 }
 
 .curr-head-left {
@@ -414,7 +415,7 @@
 }
 
 .curr-lecture + .curr-lecture {
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .curr-lecture-left {
@@ -494,7 +495,7 @@
 
 .star-picker button {
   font-size: 1.35rem;
-  color: rgba(255, 255, 255, 0.2);
+  color: var(--border-hover);
 }
 
 .star-picker button.active {

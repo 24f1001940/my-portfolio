@@ -7,12 +7,12 @@
   <meta name="theme-color" content="#070e1a">
   <title>My Learning | Mohd Saqib Academy</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  <link rel="stylesheet" href="lms.css">
+  <link rel="stylesheet" href="lms.css?v=2">
   <style>
     .ml-hero {
       padding: 40px 0 0;
       border-bottom: 1px solid var(--border);
-      background: linear-gradient(180deg, #0b1426 0%, #070e1a 100%);
+      background: var(--bg-hero);
     }
     .ml-tabs { display: flex; gap: 6px; margin-top: 24px; flex-wrap: wrap; }
     .ml-tab {
@@ -39,12 +39,12 @@
     }
     .ml-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
     .ml-card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; gap: 10px; }
-    .prog-track { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+    .prog-track { height: 7px; border-radius: 999px; background: var(--track-bg); overflow: hidden; }
     .prog-track > div { height: 100%; background: linear-gradient(90deg, #7c6cff, #2dd49b); }
     .orders-table-wrap { overflow-x: auto; margin-top: 24px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-card); }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); background: rgba(255, 255, 255, 0.03); }
+    th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); background: var(--surface-subtle); }
     @media (max-width: 960px) { .ml-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 640px) { .ml-grid { grid-template-columns: 1fr; } }
   </style>
@@ -82,7 +82,7 @@
 
   <div id="lms-footer-mount"></div>
 
-  <script src="lms-core.js"></script>
+  <script src="lms-core.js?v=2"></script>
   <script>
     (function () {
       const initialTab = new URLSearchParams(window.location.search).get('tab') || 'courses';

@@ -7,12 +7,12 @@
   <meta name="theme-color" content="#070e1a">
   <title>Course Player | Mohd Saqib Academy</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  <link rel="stylesheet" href="lms.css">
+  <link rel="stylesheet" href="lms.css?v=2">
   <style>
     .player-topbar {
       height: 60px;
       border-bottom: 1px solid var(--border);
-      background: #081120;
+      background: var(--bg-topbar);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -42,7 +42,7 @@
       width: 96px;
       height: 7px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
+      background: var(--track-bg);
       overflow: hidden;
     }
     .progress-bar-mini > div {
@@ -90,7 +90,7 @@
     .player-tab.active { color: var(--text); border-bottom-color: var(--primary); }
     .player-sidebar {
       border-left: 1px solid var(--border);
-      background: #0b1426;
+      background: var(--bg-sidebar);
       max-height: calc(100vh - 60px);
       overflow-y: auto;
       position: sticky;
@@ -109,7 +109,7 @@
       width: 100%;
       padding: 13px 18px;
       text-align: left;
-      background: rgba(255, 255, 255, 0.03);
+      background: var(--surface-subtle);
       border-bottom: 1px solid var(--border);
       font-weight: 700;
       font-size: 0.86rem;
@@ -120,7 +120,7 @@
     .sb-lesson {
       width: 100%;
       padding: 12px 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid var(--border-subtle);
       display: flex;
       align-items: flex-start;
       gap: 10px;
@@ -129,13 +129,13 @@
       color: var(--text-secondary);
       transition: background 0.15s;
     }
-    .sb-lesson:hover { background: rgba(255, 255, 255, 0.04); }
+    .sb-lesson:hover { background: var(--surface-hover); }
     .sb-lesson.active { background: var(--primary-soft); color: var(--text); border-left: 3px solid var(--primary); }
     .sb-check {
       width: 18px;
       height: 18px;
       border-radius: 5px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      border: 1px solid var(--border-hover);
       display: grid;
       place-items: center;
       font-size: 0.65rem;
@@ -143,7 +143,7 @@
       margin-top: 2px;
       color: transparent;
     }
-    .sb-lesson.done .sb-check { background: var(--success); border-color: var(--success); color: #041b12; }
+    .sb-lesson.done .sb-check { background: var(--success); border-color: var(--success); color: var(--success-text); }
     .sb-lesson-info { flex: 1; min-width: 0; }
     .sb-lesson-dur { font-size: 0.74rem; color: var(--text-muted); margin-top: 3px; }
     .note-item {
@@ -157,7 +157,7 @@
       padding: 36px;
       border-radius: 18px;
       border: 3px double var(--gold);
-      background: radial-gradient(circle at top, rgba(247, 201, 72, 0.14), #0b1426 65%);
+      background: radial-gradient(circle at top, rgba(247, 201, 72, 0.14), var(--bg-card) 65%);
       text-align: center;
     }
     .gate-wrap { max-width: 560px; margin: 90px auto; padding: 0 20px; }
@@ -179,6 +179,9 @@
         <div class="progress-bar-mini"><div id="progress-fill" style="width:0%;"></div></div>
         <span id="progress-text">0% complete</span>
       </div>
+      <button type="button" class="lms-icon-btn theme-toggle-btn" id="nav-theme-btn" title="Switch theme" aria-label="Switch theme" style="width:36px;height:36px;">
+        <i class="fa-solid fa-sun"></i>
+      </button>
       <button type="button" class="btn btn-outline btn-sm" id="cert-btn" hidden>
         <i class="fa-solid fa-certificate" style="color:var(--gold)"></i> Certificate
       </button>
@@ -270,7 +273,7 @@
     </div>
   </div>
 
-  <script src="lms-core.js"></script>
+  <script src="lms-core.js?v=2"></script>
   <script>
     (function () {
       const slug = new URLSearchParams(window.location.search).get('id') || '';
@@ -550,6 +553,8 @@
         });
       });
 
+      document.getElementById('nav-theme-btn').addEventListener('click', () => LMS.toggleTheme());
+      LMS.applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
       boot();
     })();
   </script>
