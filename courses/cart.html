@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shopping cart and secure Razorpay checkout for Mohd Saqib Academy courses.">
+  <meta name="theme-color" content="#070e1a">
+  <title>Shopping Cart | Mohd Saqib Academy</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="lms.css">
+  <style>
+    .cart-page { padding: 42px 0 64px; }
+    .cart-head h1 { font-size: clamp(1.75rem, 3vw, 2.3rem); margin-bottom: 6px; }
+    .cart-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 32px;
+      align-items: start;
+      margin-top: 26px;
+    }
+    .cart-items-list { display: grid; gap: 14px; }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr) auto;
+      gap: 18px;
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      align-items: center;
+    }
+    .cart-item img {
+      width: 150px;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .cart-item-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: block;
+    }
+    .cart-item-title:hover { color: var(--primary-hover); }
+    .cart-item-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .cart-item-right {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .cart-summary {
+      position: sticky;
+      top: calc(var(--nav-height) + 20px);
+      padding: 24px;
+      border-radius: 18px;
+      border: 1px solid rgba(124, 108, 255, 0.28);
+      background: var(--bg-card);
+      box-shadow: var(--shadow);
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+    .summary-row.discount { color: var(--success); font-weight: 600; }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 14px;
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .summary-total strong { font-size: 1.9rem; }
+    .coupon-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .coupon-row input {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      text-transform: uppercase;
+      font-size: 0.85rem;
+    }
+    .trust-mini {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: grid;
+      gap: 6px;
+    }
+    .trust-mini i { color: var(--success); width: 16px; }
+    @media (max-width: 920px) {
+      .cart-grid { grid-template-columns: 1fr; }
+      .cart-summary { position: static; }
+    }
+    @media (max-width: 600px) {
+      .cart-item { grid-template-columns: 1fr; }
+      .cart-item img { width: 100%; }
+      .cart-item-right { align-items: flex-start; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="lms-header-mount"></div>
+
+  <main class="cart-page">
+    <div class="container">
+      <div class="cart-head">
+        <span class="section-label">CHECKOUT</span>
+        <h1>Shopping Cart</h1>
+        <p id="cart-subtitle" style="margin:0;color:var(--text-secondary);">0 courses in cart</p>
+      </div>
+
+      <div id="razorpay-setup-note" class="setup-banner" style="margin-top:18px;" hidden>
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span>Razorpay live keys are not configured yet. Add <code>RAZORPAY_KEY_ID</code>, <code>RAZORPAY_KEY_SECRET</code>, and <code>MONGODB_URI</code> to enable real checkout.</span>
+      </div>
+
+      <div id="cart-empty" class="empty-state" style="margin-top:26px;" hidden>
+        <i class="fa-solid fa-cart-shopping" style="font-size:2.6rem;color:var(--text-muted);margin-bottom:14px;"></i>
+        <h2>Your cart is empty</h2>
+        <p>Keep exploring to find a course that accelerates your AI or programming career.</p>
+        <a href="courses.html" class="btn btn-primary btn-lg" style="margin-top:14px;">
+          <i class="fa-solid fa-compass"></i> Browse Courses
+        </a>
+      </div>
+
+      <div id="cart-grid" class="cart-grid" hidden>
+        <div class="cart-items-list" id="cart-items"></div>
+
+        <aside class="cart-summary">
+          <div style="font-size:0.82rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:14px;">Order Summary</div>
+
+          <div class="summary-row">
+            <span>Original Price</span>
+            <span id="sum-mrp">₹0</span>
+          </div>
+          <div class="summary-row">
+            <span>Course Subtotal</span>
+            <span id="sum-subtotal">₹0</span>
+          </div>
+          <div class="summary-row discount" id="sum-coupon-row" hidden>
+            <span>Coupon (<span id="sum-coupon-code"></span>)</span>
+            <span id="sum-coupon-amt">-₹0</span>
+          </div>
+
+          <div class="summary-total">
+            <span style="font-weight:600;">Total</span>
+            <strong id="sum-total">₹0</strong>
+          </div>
+
+          <form id="cart-coupon-form" class="coupon-row">
+            <input id="cart-coupon-input" type="text" placeholder="Coupon code (WELCOME20)" maxlength="24">
+            <button type="submit" class="btn btn-outline btn-sm">Apply</button>
+          </form>
+          <div id="cart-coupon-msg" style="font-size:0.79rem;margin-bottom:12px;" hidden></div>
+
+          <button type="button" class="btn btn-primary btn-lg btn-block" id="cart-checkout-btn">
+            <i class="fa-solid fa-lock"></i> Proceed to Checkout
+          </button>
+
+          <div class="trust-mini">
+            <div><i class="fa-solid fa-shield-halved"></i> Secured by Razorpay (UPI, Cards, Netbanking)</div>
+            <div><i class="fa-solid fa-infinity"></i> Instant lifetime access once verified</div>
+            <div><i class="fa-solid fa-certificate"></i> Certificate of completion included</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="lms-footer-mount"></div>
+
+  <script src="lms-core.js"></script>
+  <script>
+    (function () {
+      let appliedCoupon = null;
+
+      function getCartCourses() {
+        const byId = new Map();
+        (LMS.state.coursesCache || []).forEach((c) => {
+          byId.set(c.id, c);
+          byId.set(c.slug, c);
+        });
+        return LMS.state.cart
+          .map((id) => byId.get(id))
+          .filter(Boolean)
+          .filter((c) => !LMS.state.enrolledCourseIds.has(c.id) && !LMS.state.enrolledCourseIds.has(c.slug));
+      }
+
+      function render() {
+        const esc = LMS.escapeHtml;
+        const items = getCartCourses();
+        document.getElementById('cart-subtitle').textContent = `${items.length} ${items.length === 1 ? 'course' : 'courses'} in cart`;
+
+        const setupNote = document.getElementById('razorpay-setup-note');
+        if (setupNote && LMS.state.config) {
+          setupNote.hidden = Boolean(LMS.state.config.paymentsConfigured);
+        }
+
+        if (!items.length) {
+          document.getElementById('cart-empty').hidden = false;
+          document.getElementById('cart-grid').hidden = true;
+          return;
+        }
+
+        document.getElementById('cart-empty').hidden = true;
+        document.getElementById('cart-grid').hidden = false;
+
+        let mrp = 0;
+        let subtotal = 0;
+        items.forEach((c) => {
+          const p = c.isFree ? 0 : Number(c.price) || 0;
+          mrp += Math.max(p, Number(c.originalPrice) || p);
+          subtotal += p;
+        });
+
+        const discount = appliedCoupon ? Math.min(subtotal, Number(appliedCoupon.discount) || 0) : 0;
+        const total = Math.max(0, subtotal - discount);
+
+        document.getElementById('cart-items').innerHTML = items.map((c) => `
+          <article class="cart-item">
+            <a href="course.html?id=${encodeURIComponent(c.slug)}">
+              <img src="${esc(c.thumbnail)}" alt="${esc(c.title)}">
+            </a>
+            <div>
+              <a href="course.html?id=${encodeURIComponent(c.slug)}" class="cart-item-title">${esc(c.title)}</a>
+              <div style="font-size:0.83rem;color:var(--text-secondary);">By Mohd Saqib · ${esc(c.category)}</div>
+              <div class="cart-item-meta">
+                <span>${LMS.renderStars(c.rating)}</span>
+                <span><i class="fa-solid fa-video"></i> ${esc(c.lectures)} lectures</span>
+                <span>${esc(c.duration || '')}</span>
+                <span>${esc(c.level || '')}</span>
+              </div>
+            </div>
+            <div class="cart-item-right">
+              <div class="price-block" style="justify-content:flex-end;">
+                <span class="price-current ${c.isFree ? 'free' : ''}">${esc(LMS.formatINR(c.price, c.isFree))}</span>
+                ${!c.isFree && c.originalPrice > c.price ? `<span class="price-original">${esc(LMS.formatINR(c.originalPrice))}</span>` : ''}
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" data-remove="${esc(c.id)}" style="color:var(--danger);">
+                <i class="fa-solid fa-trash-can"></i> Remove
+              </button>
+            </div>
+          </article>
+        `).join('');
+
+        document.querySelectorAll('[data-remove]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            LMS.removeFromCart(btn.dataset.remove);
+            appliedCoupon = null;
+            document.getElementById('cart-coupon-msg').hidden = true;
+          });
+        });
+
+        document.getElementById('sum-mrp').textContent = LMS.formatINR(mrp);
+        document.getElementById('sum-subtotal').textContent = LMS.formatINR(subtotal);
+        document.getElementById('sum-coupon-row').hidden = discount <= 0;
+        if (discount > 0 && appliedCoupon) {
+          document.getElementById('sum-coupon-code').textContent = appliedCoupon.code;
+          document.getElementById('sum-coupon-amt').textContent = `-${LMS.formatINR(discount)}`;
+        }
+        document.getElementById('sum-total').textContent = LMS.formatINR(total, total === 0);
+
+        const checkoutBtn = document.getElementById('cart-checkout-btn');
+        checkoutBtn.innerHTML = total === 0
+          ? '<i class="fa-solid fa-bolt"></i> Complete Free Enrollment'
+          : `<i class="fa-solid fa-lock"></i> Pay ${esc(LMS.formatINR(total))} with Razorpay`;
+      }
+
+      document.getElementById('cart-coupon-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const code = document.getElementById('cart-coupon-input').value.trim().toUpperCase();
+        const msg = document.getElementById('cart-coupon-msg');
+        if (!code) return;
+        const courseIds = getCartCourses().map((c) => c.id);
+        msg.hidden = false;
+        msg.style.color = 'var(--text-secondary)';
+        msg.textContent = 'Validating coupon...';
+        try {
+          const res = await LMS.api('/api/payments/validate-coupon', {
+            method: 'POST',
+            body: JSON.stringify({ code, courseIds })
+          });
+          appliedCoupon = res;
+          msg.style.color = 'var(--success)';
+          msg.textContent = `✓ Coupon ${res.code} applied! Saved ${LMS.formatINR(res.discount)}.`;
+          render();
+        } catch (err) {
+          appliedCoupon = null;
+          msg.style.color = 'var(--danger)';
+          msg.textContent = err.message;
+          render();
+        }
+      });
+
+      document.getElementById('cart-checkout-btn').addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        const courseIds = getCartCourses().map((c) => c.id);
+        if (!courseIds.length) return;
+        btn.disabled = true;
+        try {
+          const res = await LMS.checkoutCourses(courseIds, appliedCoupon ? appliedCoupon.code : '');
+          if (res && res.ok) {
+            setTimeout(() => {
+              window.location.href = 'my-learning.html';
+            }, 800);
+          }
+        } catch (err) {
+          LMS.toast(err.message, 'error');
+        } finally {
+          btn.disabled = false;
+          render();
+        }
+      });
+
+      LMS.init('cart').then(() => {
+        render();
+        LMS.subscribe(render);
+      });
+    })();
+  </script>
+</body>
+</html>

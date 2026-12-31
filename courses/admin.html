@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Instructor Studio CMS to create, price, upload YouTube trailers & lessons, manage coupons, and track Razorpay sales.">
+  <meta name="theme-color" content="#070e1a">
+  <title>Instructor Studio | Mohd Saqib Academy</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="lms.css">
+  <style>
+    .admin-wrap { padding: 34px 0 64px; }
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin: 22px 0 28px;
+    }
+    .stat-tile {
+      padding: 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .stat-tile span { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .stat-tile strong { display: block; font-size: 1.7rem; margin-top: 6px; }
+    .admin-tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); margin-bottom: 22px; flex-wrap: wrap; }
+    .admin-tab { padding: 11px 16px; font-weight: 600; font-size: 0.9rem; color: var(--text-secondary); border-bottom: 2px solid transparent; }
+    .admin-tab.active { color: var(--text); border-bottom-color: var(--primary); }
+    .admin-card { padding: 24px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-card); margin-bottom: 20px; }
+    .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .sec-editor {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.02);
+      margin-bottom: 14px;
+    }
+    .lec-editor {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 0.55fr auto auto;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-size: 0.74rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.08em; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card); }
+    @media (max-width: 960px) {
+      .admin-stats { grid-template-columns: repeat(2, 1fr); }
+      .form-grid-2, .form-grid-3, .lec-editor { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="lms-header-mount"></div>
+
+  <main class="container admin-wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;">
+      <div>
+        <span class="section-label">INSTRUCTOR STUDIO</span>
+        <h1 style="font-size:clamp(1.7rem,3vw,2.3rem);">Manage Courses, Trailers, Coupons &amp; Sales</h1>
+      </div>
+      <a href="courses.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-eye"></i> View Public Storefront</a>
+    </div>
+
+    <div id="admin-gate" class="empty-state" style="margin-top:32px;" hidden>
+      <i class="fa-solid fa-shield-halved" style="font-size:2.6rem;color:var(--warning);margin-bottom:12px;"></i>
+      <h2 id="admin-gate-title">Instructor Login Required</h2>
+      <p id="admin-gate-msg">Sign in with an email listed in your <code>ADMIN_EMAILS</code> environment variable to add/edit courses, set prices, attach YouTube trailers/videos, and view Razorpay revenue.</p>
+      <button type="button" class="btn btn-primary btn-lg" id="admin-signin-btn" style="margin-top:12px;">Sign In</button>
+    </div>
+
+    <div id="admin-app" hidden>
+      <div class="admin-stats" id="admin-stats"></div>
+
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab active" data-atab="courses">Courses</button>
+        <button type="button" class="admin-tab" data-atab="editor">+ Create / Edit Course</button>
+        <button type="button" class="admin-tab" data-atab="coupons">Coupons</button>
+        <button type="button" class="admin-tab" data-atab="orders">Orders &amp; Grant Access</button>
+      </div>
+
+      <!-- COURSES TABLE -->
+      <section id="atab-courses">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:14px;">
+          <button type="button" class="btn btn-primary btn-sm" id="new-course-btn"><i class="fa-solid fa-plus"></i> Launch New Course</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Course</th><th>Price</th><th>Status</th><th>Students</th><th>Rating</th><th>Actions</th></tr></thead>
+            <tbody id="admin-courses-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- COURSE EDITOR -->
+      <section id="atab-editor" hidden>
+        <div class="admin-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+            <h2 id="editor-heading">Create New Course</h2>
+            <button type="button" class="btn btn-ghost btn-sm" id="reset-editor-btn">Reset Form</button>
+          </div>
+          <form id="course-editor-form">
+            <input type="hidden" id="ed-original-slug">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="ed-title">Course Title *</label>
+                <input id="ed-title" class="form-control" required placeholder="e.g. Complete Agentic AI Systems">
+              </div>
+              <div class="form-group">
+                <label for="ed-slug">URL Slug (auto-generated if blank)</label>
+                <input id="ed-slug" class="form-control" placeholder="complete-agentic-ai-systems">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="ed-subtitle">Short Subtitle (shown on cards &amp; YouTube marketing link previews)</label>
+              <input id="ed-subtitle" class="form-control" placeholder="One punchy sentence about what learners will build">
+            </div>
+            <div class="form-group">
+              <label for="ed-full-desc">Full Description (separate paragraphs with blank line)</label>
+              <textarea id="ed-full-desc" class="form-control" rows="4"></textarea>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label for="ed-category">Category</label>
+                <input id="ed-category" class="form-control" value="Generative AI">
+              </div>
+              <div class="form-group">
+                <label for="ed-level">Level</label>
+                <select id="ed-level" class="form-control">
+                  <option>Beginner</option>
+                  <option>Intermediate</option>
+                  <option>Beginner to Advanced</option>
+                  <option>All Levels</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="ed-status">Status</label>
+                <select id="ed-status" class="form-control">
+                  <option>Published</option>
+                  <option>Coming Soon</option>
+                  <option>Draft</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label for="ed-price">Price (INR ₹ — set 0 for Free)</label>
+                <input id="ed-price" type="number" min="0" class="form-control" value="499">
+              </div>
+              <div class="form-group">
+                <label for="ed-orig-price">Original MRP (INR ₹)</label>
+                <input id="ed-orig-price" type="number" min="0" class="form-control" value="1499">
+              </div>
+              <div class="form-group">
+                <label for="ed-duration">Total Duration (e.g. 12+ Hours)</label>
+                <input id="ed-duration" class="form-control" placeholder="10+ Hours">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="ed-trailer">YouTube Trailer URL (for marketing &amp; previews)</label>
+                <input id="ed-trailer" class="form-control" placeholder="https://www.youtube.com/watch?v=...">
+              </div>
+              <div class="form-group">
+                <label for="ed-thumbnail">Thumbnail Image Path or URL</label>
+                <input id="ed-thumbnail" class="form-control" value="../images/course-genai.jpg">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="ed-tags">Tags (comma separated)</label>
+                <input id="ed-tags" class="form-control" placeholder="Generative AI, RAG, Agents, Python">
+              </div>
+              <div class="form-group" style="display:flex;align-items:flex-end;gap:18px;padding-bottom:10px;">
+                <label style="display:inline-flex;align-items:center;gap:6px;margin:0;"><input type="checkbox" id="ed-free"> Free Course</label>
+                <label style="display:inline-flex;align-items:center;gap:6px;margin:0;"><input type="checkbox" id="ed-featured"> Featured</label>
+                <label style="display:inline-flex;align-items:center;gap:6px;margin:0;"><input type="checkbox" id="ed-bestseller"> Bestseller</label>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="ed-outcomes">What Students Will Learn (one per line)</label>
+                <textarea id="ed-outcomes" class="form-control" rows="4"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="ed-reqs">Requirements (one per line)</label>
+                <textarea id="ed-reqs" class="form-control" rows="4"></textarea>
+              </div>
+            </div>
+
+            <div style="margin:20px 0 12px;display:flex;justify-content:space-between;align-items:center;">
+              <h3 style="font-size:1.05rem;">Curriculum Sections &amp; Video Lessons</h3>
+              <button type="button" class="btn btn-outline btn-sm" id="add-section-btn"><i class="fa-solid fa-plus"></i> Add Section</button>
+            </div>
+            <div id="sections-builder"></div>
+
+            <div style="margin-top:22px;display:flex;gap:12px;">
+              <button type="submit" class="btn btn-primary btn-lg" id="save-course-btn"><i class="fa-solid fa-floppy-disk"></i> Save Course</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- COUPONS -->
+      <section id="atab-coupons" hidden>
+        <div class="admin-card">
+          <h3 style="margin-bottom:14px;">Create / Update Coupon</h3>
+          <form id="coupon-create-form" class="form-grid-3">
+            <div class="form-group">
+              <label for="cp-code">Code</label>
+              <input id="cp-code" class="form-control" required placeholder="YOUTUBE50" style="text-transform:uppercase;">
+            </div>
+            <div class="form-group">
+              <label for="cp-type">Type</label>
+              <select id="cp-type" class="form-control"><option value="percent">Percentage (%)</option><option value="flat">Flat Amount (₹)</option></select>
+            </div>
+            <div class="form-group">
+              <label for="cp-val">Discount Value</label>
+              <input id="cp-val" type="number" min="1" class="form-control" required value="25">
+            </div>
+            <div class="form-group">
+              <label for="cp-min">Min Cart ₹</label>
+              <input id="cp-min" type="number" min="0" class="form-control" value="199">
+            </div>
+            <div class="form-group">
+              <label for="cp-max">Max Uses</label>
+              <input id="cp-max" type="number" min="1" class="form-control" value="200">
+            </div>
+            <div class="form-group" style="display:flex;align-items:flex-end;">
+              <button type="submit" class="btn btn-primary btn-block">Save Coupon</button>
+            </div>
+          </form>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Code</th><th>Discount</th><th>Min Cart</th><th>Uses</th><th>Status</th></tr></thead>
+            <tbody id="admin-coupons-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ORDERS & MANUAL ENROLL -->
+      <section id="atab-orders" hidden>
+        <div class="admin-card">
+          <h3 style="margin-bottom:12px;">Manually Grant Course Access (YouTube giveaways / support)</h3>
+          <form id="manual-enroll-form" class="form-grid-3">
+            <div class="form-group">
+              <label for="me-email">Student Email (must have signed in once)</label>
+              <input id="me-email" type="email" class="form-control" required placeholder="student@gmail.com">
+            </div>
+            <div class="form-group">
+              <label for="me-course">Course</label>
+              <select id="me-course" class="form-control" required></select>
+            </div>
+            <div class="form-group" style="display:flex;align-items:flex-end;">
+              <button type="submit" class="btn btn-success btn-block">Grant Lifetime Access</button>
+            </div>
+          </form>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Date</th><th>Student</th><th>Courses</th><th>Razorpay Order</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody id="admin-orders-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="lms-footer-mount"></div>
+
+  <script src="lms-core.js"></script>
+  <script>
+    (function () {
+      let adminData = { courses: [], orders: [], coupons: [] };
+      let builderSections = [];
+
+      function switchTab(tab) {
+        document.querySelectorAll('.admin-tab').forEach((b) => b.classList.toggle('active', b.dataset.atab === tab));
+        ['courses', 'editor', 'coupons', 'orders'].forEach((name) => {
+          document.getElementById(`atab-${name}`).hidden = name !== tab;
+        });
+      }
+
+      function renderBuilder() {
+        const esc = LMS.escapeHtml;
+        const container = document.getElementById('sections-builder');
+        if (!builderSections.length) {
+          container.innerHTML = '<div class="empty-state" style="padding:24px;">No sections yet. Click "+ Add Section" to build your course curriculum.</div>';
+          return;
+        }
+        container.innerHTML = builderSections.map((sec, sIdx) => `
+          <div class="sec-editor">
+            <div style="display:flex;gap:8px;align-items:center;">
+              <input class="form-control" data-sec-title="${sIdx}" value="${esc(sec.title)}" placeholder="Section title">
+              <button type="button" class="btn btn-outline btn-sm" data-add-lec="${sIdx}"><i class="fa-solid fa-plus"></i> Lecture</button>
+              <button type="button" class="btn btn-danger btn-sm" data-del-sec="${sIdx}"><i class="fa-solid fa-trash-can"></i></button>
+            </div>
+            ${(sec.lectures || []).map((lec, lIdx) => `
+              <div class="lec-editor">
+                <input class="form-control" data-lec-field="title" data-s="${sIdx}" data-l="${lIdx}" value="${esc(lec.title)}" placeholder="Lecture title">
+                <input class="form-control" data-lec-field="videoUrl" data-s="${sIdx}" data-l="${lIdx}" value="${esc(lec.videoUrl || '')}" placeholder="YouTube or MP4 URL (private for paid)">
+                <input class="form-control" data-lec-field="duration" data-s="${sIdx}" data-l="${lIdx}" value="${esc(lec.duration || '')}" placeholder="12:30">
+                <label style="font-size:0.78rem;display:flex;align-items:center;gap:4px;white-space:nowrap;">
+                  <input type="checkbox" data-lec-prev="1" data-s="${sIdx}" data-l="${lIdx}" ${lec.isPreview ? 'checked' : ''}> Free Preview
+                </label>
+                <button type="button" class="btn btn-ghost btn-sm" data-del-lec="${sIdx}:${lIdx}" style="color:var(--danger);"><i class="fa-solid fa-xmark"></i></button>
+              </div>
+            `).join('')}
+          </div>
+        `).join('');
+
+        container.querySelectorAll('[data-sec-title]').forEach((inp) => {
+          inp.addEventListener('input', () => { builderSections[Number(inp.dataset.secTitle)].title = inp.value; });
+        });
+        container.querySelectorAll('[data-lec-field]').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            builderSections[Number(inp.dataset.s)].lectures[Number(inp.dataset.l)][inp.dataset.lecField] = inp.value;
+          });
+        });
+        container.querySelectorAll('[data-lec-prev]').forEach((chk) => {
+          chk.addEventListener('change', () => {
+            builderSections[Number(chk.dataset.s)].lectures[Number(chk.dataset.l)].isPreview = chk.checked;
+          });
+        });
+        container.querySelectorAll('[data-add-lec]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            builderSections[Number(btn.dataset.addLec)].lectures.push({ title: 'New Lecture', duration: '', videoUrl: '', isPreview: false, summary: '', resources: [] });
+            renderBuilder();
+          });
+        });
+        container.querySelectorAll('[data-del-sec]').forEach((btn) => {
+          btn.addEventListener('click', () => { builderSections.splice(Number(btn.dataset.delSec), 1); renderBuilder(); });
+        });
+        container.querySelectorAll('[data-del-lec]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const [s, l] = btn.dataset.delLec.split(':').map(Number);
+            builderSections[s].lectures.splice(l, 1);
+            renderBuilder();
+          });
+        });
+      }
+
+      function populateEditor(course) {
+        document.getElementById('editor-heading').textContent = course ? `Edit: ${course.title}` : 'Create New Course';
+        document.getElementById('ed-original-slug').value = course ? course.slug : '';
+        document.getElementById('ed-title').value = course ? course.title : '';
+        document.getElementById('ed-slug').value = course ? course.slug : '';
+        document.getElementById('ed-subtitle').value = course ? (course.subtitle || course.description || '') : '';
+        document.getElementById('ed-full-desc').value = course ? (course.fullDescription || '') : '';
+        document.getElementById('ed-category').value = course ? (course.category || 'Generative AI') : 'Generative AI';
+        document.getElementById('ed-level').value = course ? (course.level || 'Beginner') : 'Beginner';
+        document.getElementById('ed-status').value = course ? (course.status || 'Published') : 'Published';
+        document.getElementById('ed-price').value = course ? Number(course.price) || 0 : 499;
+        document.getElementById('ed-orig-price').value = course ? Number(course.originalPrice) || 0 : 1499;
+        document.getElementById('ed-duration').value = course ? (course.duration || '') : '';
+        document.getElementById('ed-trailer').value = course ? (course.trailerUrl || '') : '';
+        document.getElementById('ed-thumbnail').value = course ? (course.thumbnail || '../images/course-genai.jpg') : '../images/course-genai.jpg';
+        document.getElementById('ed-tags').value = course ? (course.tags || []).join(', ') : '';
+        document.getElementById('ed-free').checked = Boolean(course && course.isFree);
+        document.getElementById('ed-featured').checked = Boolean(course && course.featured);
+        document.getElementById('ed-bestseller').checked = Boolean(course && course.bestseller);
+        document.getElementById('ed-outcomes').value = course ? (course.learningOutcomes || []).join('\n') : '';
+        document.getElementById('ed-reqs').value = course ? (course.requirements || []).join('\n') : '';
+        builderSections = course && Array.isArray(course.curriculum) ? JSON.parse(JSON.stringify(course.curriculum)) : [];
+        renderBuilder();
+      }
+
+      async function loadAdmin() {
+        const esc = LMS.escapeHtml;
+        if (!LMS.state.user) {
+          document.getElementById('admin-gate').hidden = false;
+          document.getElementById('admin-app').hidden = true;
+          return;
+        }
+        try {
+          adminData = await LMS.api('/api/courses/admin/overview');
+          document.getElementById('admin-gate').hidden = true;
+          document.getElementById('admin-app').hidden = false;
+
+          const s = adminData.stats;
+          document.getElementById('admin-stats').innerHTML = `
+            <div class="stat-tile"><span>Total Revenue</span><strong>${esc(LMS.formatINR(s.totalRevenue))}</strong></div>
+            <div class="stat-tile"><span>Paid Orders</span><strong>${s.paidOrders}</strong></div>
+            <div class="stat-tile"><span>Total Enrollments</span><strong>${s.totalEnrollments}</strong></div>
+            <div class="stat-tile"><span>Published Courses</span><strong>${s.publishedCourses} / ${s.totalCourses}</strong></div>
+          `;
+
+          document.getElementById('admin-courses-tbody').innerHTML = (adminData.courses || []).map((c) => `
+            <tr>
+              <td><strong>${esc(c.title)}</strong><div style="font-size:0.77rem;color:var(--text-muted);">/${esc(c.slug)} · ${esc(c.category)}</div></td>
+              <td>${esc(LMS.formatINR(c.price, c.isFree))}</td>
+              <td><span class="badge ${c.status === 'Published' ? 'badge-enrolled' : 'badge-soon'}">${esc(c.status)}</span></td>
+              <td>${Number(c.enrollmentCount || 0).toLocaleString('en-IN')}</td>
+              <td>${LMS.renderStars(c.rating, c.reviewCount)}</td>
+              <td style="white-space:nowrap;">
+                <button type="button" class="btn btn-outline btn-sm" data-edit="${esc(c.slug)}">Edit</button>
+                <a href="course.html?id=${encodeURIComponent(c.slug)}" target="_blank" class="btn btn-ghost btn-sm"><i class="fa-solid fa-up-right-from-square"></i></a>
+                <button type="button" class="btn btn-danger btn-sm" data-del="${esc(c.slug)}"><i class="fa-solid fa-trash-can"></i></button>
+              </td>
+            </tr>
+          `).join('');
+
+          document.querySelectorAll('[data-edit]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const found = adminData.courses.find((c) => c.slug === btn.dataset.edit);
+              populateEditor(found);
+              switchTab('editor');
+            });
+          });
+          document.querySelectorAll('[data-del]').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              if (!confirm(`Delete course "${btn.dataset.del}"?`)) return;
+              try {
+                await LMS.api(`/api/courses/admin/courses/${encodeURIComponent(btn.dataset.del)}`, { method: 'DELETE' });
+                LMS.toast('Course deleted.', 'success');
+                loadAdmin();
+              } catch (err) {
+                LMS.toast(err.message, 'error');
+              }
+            });
+          });
+
+          document.getElementById('admin-coupons-tbody').innerHTML = (adminData.coupons || []).map((cp) => `
+            <tr>
+              <td><strong>${esc(cp.code)}</strong></td>
+              <td>${cp.discountType === 'percent' ? `${cp.discountValue}% off` : `₹${cp.discountValue} flat`}</td>
+              <td>₹${cp.minAmount || 0}</td>
+              <td>${cp.usedCount || 0} / ${cp.maxUses || '∞'}</td>
+              <td><span class="badge ${cp.active ? 'badge-enrolled' : 'badge-discount'}">${cp.active ? 'Active' : 'Disabled'}</span></td>
+            </tr>
+          `).join('');
+
+          document.getElementById('me-course').innerHTML = (adminData.courses || []).map((c) => `<option value="${esc(c.id)}">${esc(c.title)}</option>`).join('');
+
+          document.getElementById('admin-orders-tbody').innerHTML = (adminData.orders || []).map((o) => `
+            <tr>
+              <td>${new Date(o.createdAt).toLocaleDateString('en-IN')}</td>
+              <td>${esc(o.userEmail || o.userId)}</td>
+              <td>${esc((o.courseIds || []).join(', '))}</td>
+              <td style="font-family:monospace;font-size:0.78rem;">${esc(o.razorpayOrderId)}</td>
+              <td><strong>${esc(LMS.formatINR(o.total))}</strong></td>
+              <td><span class="badge ${o.status === 'paid' ? 'badge-enrolled' : 'badge-soon'}">${esc(o.status)}</span></td>
+            </tr>
+          `).join('');
+        } catch (err) {
+          document.getElementById('admin-app').hidden = true;
+          document.getElementById('admin-gate').hidden = false;
+          document.getElementById('admin-gate-title').textContent = 'Access Denied';
+          document.getElementById('admin-gate-msg').textContent = err.message;
+        }
+      }
+
+      document.querySelectorAll('.admin-tab').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.atab)));
+      document.getElementById('admin-signin-btn').addEventListener('click', () => LMS.openAuthModal('login'));
+      document.getElementById('new-course-btn').addEventListener('click', () => { populateEditor(null); switchTab('editor'); });
+      document.getElementById('reset-editor-btn').addEventListener('click', () => populateEditor(null));
+      document.getElementById('add-section-btn').addEventListener('click', () => {
+        builderSections.push({ title: `Section ${builderSections.length + 1}`, lectures: [] });
+        renderBuilder();
+      });
+
+      document.getElementById('course-editor-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('save-course-btn');
+        btn.disabled = true;
+        try {
+          await LMS.api('/api/courses/admin/courses', {
+            method: 'POST',
+            body: JSON.stringify({
+              originalSlug: document.getElementById('ed-original-slug').value || undefined,
+              slug: document.getElementById('ed-slug').value.trim(),
+              title: document.getElementById('ed-title').value.trim(),
+              subtitle: document.getElementById('ed-subtitle').value.trim(),
+              description: document.getElementById('ed-subtitle').value.trim(),
+              fullDescription: document.getElementById('ed-full-desc').value.trim(),
+              category: document.getElementById('ed-category').value.trim(),
+              level: document.getElementById('ed-level').value,
+              status: document.getElementById('ed-status').value,
+              price: Number(document.getElementById('ed-price').value) || 0,
+              originalPrice: Number(document.getElementById('ed-orig-price').value) || 0,
+              duration: document.getElementById('ed-duration').value.trim(),
+              trailerUrl: document.getElementById('ed-trailer').value.trim(),
+              thumbnail: document.getElementById('ed-thumbnail').value.trim(),
+              tags: document.getElementById('ed-tags').value,
+              isFree: document.getElementById('ed-free').checked,
+              featured: document.getElementById('ed-featured').checked,
+              bestseller: document.getElementById('ed-bestseller').checked,
+              learningOutcomes: document.getElementById('ed-outcomes').value,
+              requirements: document.getElementById('ed-reqs').value,
+              curriculum: builderSections
+            })
+          });
+          LMS.toast('Course saved successfully!', 'success');
+          await loadAdmin();
+          switchTab('courses');
+        } catch (err) {
+          LMS.toast(err.message, 'error');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('coupon-create-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          await LMS.api('/api/courses/admin/coupons', {
+            method: 'POST',
+            body: JSON.stringify({
+              code: document.getElementById('cp-code').value.trim().toUpperCase(),
+              discountType: document.getElementById('cp-type').value,
+              discountValue: Number(document.getElementById('cp-val').value),
+              minAmount: Number(document.getElementById('cp-min').value),
+              maxUses: Number(document.getElementById('cp-max').value)
+            })
+          });
+          LMS.toast('Coupon saved!', 'success');
+          loadAdmin();
+        } catch (err) {
+          LMS.toast(err.message, 'error');
+        }
+      });
+
+      document.getElementById('manual-enroll-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          await LMS.api('/api/courses/admin/enroll', {
+            method: 'POST',
+            body: JSON.stringify({
+              email: document.getElementById('me-email').value.trim(),
+              courseId: document.getElementById('me-course').value
+            })
+          });
+          LMS.toast('Lifetime course access granted!', 'success');
+          document.getElementById('me-email').value = '';
+          loadAdmin();
+        } catch (err) {
+          LMS.toast(err.message, 'error');
+        }
+      });
+
+      LMS.init('admin').then(() => {
+        populateEditor(null);
+        loadAdmin();
+        LMS.subscribe(loadAdmin);
+      });
+    })();
+  </script>
+</body>
+</html>

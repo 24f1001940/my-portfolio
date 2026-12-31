@@ -1,611 +1,215 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <meta
-        name="description"
-        content="Course details, curriculum and learning information by Mohd Saqib."
-    >
-
-    <meta
-        name="theme-color"
-        content="#07111f"
-    >
-
-    <title>Course | Mohd Saqib</title>
-
-    <link
-        rel="stylesheet"
-        href="course.css"
-    >
-
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-    >
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Course details, YouTube trailer, curriculum, pricing and lifetime enrollment on Mohd Saqib Academy.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#070e1a">
+  <title>Course Details | Mohd Saqib Academy</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="lms.css">
+  <link rel="stylesheet" href="course.css">
 </head>
-
 <body>
 
-    <!-- =========================
-         HEADER
-    ========================== -->
+  <div id="lms-header-mount"></div>
 
-    <header class="course-header">
+  <main>
+    <section id="course-loading" class="container" style="padding:80px 0;">
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading course details...</p>
+      </div>
+    </section>
 
-        <div class="header-container">
+    <section id="course-error" class="container" style="padding:80px 0;" hidden>
+      <div class="empty-state">
+        <i class="fa-solid fa-triangle-exclamation" style="font-size:2.4rem;color:var(--warning);margin-bottom:12px;"></i>
+        <h1>Course Not Found</h1>
+        <p>We couldn't locate this course. It may have been moved or unpublished.</p>
+        <a href="courses.html" class="btn btn-primary" style="margin-top:14px;">
+          <i class="fa-solid fa-arrow-left"></i> Browse All Courses
+        </a>
+      </div>
+    </section>
 
-            <a
-                href="../index.html"
-                class="brand"
-                aria-label="Back to Mohd Saqib portfolio"
-            >
-                <span class="brand-mark">
-                    MS
-                </span>
-
-                <span class="brand-text">
-                    Mohd Saqib
-                </span>
-            </a>
-
-
-            <nav class="main-nav" aria-label="Main navigation">
-
-                <a href="../index.html">
-                    Home
-                </a>
-
-                <a href="courses.html">
-                    All Courses
-                </a>
-
+    <div id="course-content" hidden>
+      <!-- UDEMY-STYLE HERO BANNER -->
+      <section class="cd-hero">
+        <div class="container cd-hero-grid">
+          <div class="cd-hero-info">
+            <nav class="cd-breadcrumb" aria-label="Breadcrumb">
+              <a href="courses.html">Courses</a>
+              <i class="fa-solid fa-chevron-right"></i>
+              <span id="course-cat-crumb">Category</span>
+              <i class="fa-solid fa-chevron-right"></i>
+              <span id="course-title-crumb">Course</span>
             </nav>
 
+            <div class="cd-badges" id="course-badges"></div>
 
-            <a
-                href="courses.html"
-                class="back-button"
-            >
-                <i class="fa-solid fa-arrow-left"></i>
-                All Courses
-            </a>
+            <h1 id="course-title"></h1>
+            <p class="cd-subtitle" id="course-subtitle"></p>
 
-        </div>
-
-    </header>
-
-
-    <!-- =========================
-         MAIN
-    ========================== -->
-
-    <main id="course-page">
-
-        <!-- Loading -->
-
-        <section
-            id="course-loading"
-            class="course-loading"
-        >
-
-            <div class="loading-spinner"></div>
-
-            <p>
-                Loading course...
-            </p>
-
-        </section>
-
-
-        <!-- Error -->
-
-        <section
-            id="course-error"
-            class="course-error"
-            hidden
-        >
-
-            <div class="error-icon">
-                <i class="fa-solid fa-triangle-exclamation"></i>
+            <div class="cd-stats-row">
+              <span id="course-rating"></span>
+              <span class="cd-stat-sep">•</span>
+              <span id="course-students"></span>
             </div>
 
-            <h1>
-                Course Not Found
-            </h1>
-
-            <p>
-                We couldn't find the course you're looking for.
-            </p>
-
-            <a
-                href="courses.html"
-                class="primary-button"
-            >
-                <i class="fa-solid fa-arrow-left"></i>
-                Browse Courses
-            </a>
-
-        </section>
-
-
-        <!-- =========================
-             COURSE CONTENT
-        ========================== -->
-
-        <div
-            id="course-content"
-            hidden
-        >
-
-            <!-- HERO -->
-
-            <section class="course-hero">
-
-                <div class="course-container">
-
-                    <div class="course-hero-grid">
-
-                        <!-- LEFT -->
-
-                        <div class="course-hero-info">
-
-                            <div
-                                id="course-breadcrumb"
-                                class="breadcrumb"
-                            >
-                                Courses
-                            </div>
-
-
-                            <div
-                                id="course-category"
-                                class="course-category"
-                            >
-                            </div>
-
-
-                            <h1
-                                id="course-title"
-                                class="course-title"
-                            >
-                            </h1>
-
-
-                            <p
-                                id="course-description"
-                                class="course-description"
-                            >
-                            </p>
-
-
-                            <div
-                                id="course-tags"
-                                class="course-tags"
-                            >
-                            </div>
-
-
-                            <div
-                                id="course-meta"
-                                class="course-meta"
-                            >
-                            </div>
-
-                        </div>
-
-
-                        <!-- RIGHT -->
-
-                        <aside class="course-purchase-card">
-
-                            <div class="course-cover">
-
-                                <img
-                                    id="course-thumbnail"
-                                    src="../images/profile.jpg"
-                                    alt=""
-                                >
-
-                                <div
-                                    id="course-status"
-                                    class="course-status"
-                                >
-                                </div>
-
-                            </div>
-
-
-                            <div class="purchase-content">
-
-                                <div
-                                    id="course-price"
-                                    class="course-price"
-                                >
-                                </div>
-
-
-                                <p class="purchase-note">
-                                    Lifetime access to purchased
-                                    course content.
-                                </p>
-
-
-                                <button
-                                    id="buy-course-button"
-                                    type="button"
-                                    class="buy-button"
-                                >
-                                    <i class="fa-solid fa-lock"></i>
-                                    Buy Now
-                                </button>
-
-
-                                <button
-                                    id="preview-course-button"
-                                    type="button"
-                                    class="preview-button"
-                                >
-                                    <i class="fa-solid fa-play"></i>
-                                    Preview Course
-                                </button>
-
-
-                                <div class="purchase-features">
-
-                                    <div>
-                                        <i class="fa-solid fa-infinity"></i>
-                                        Lifetime access
-                                    </div>
-
-                                    <div>
-                                        <i class="fa-solid fa-mobile-screen"></i>
-                                        Learn on any device
-                                    </div>
-
-                                    <div>
-                                        <i class="fa-solid fa-certificate"></i>
-                                        Certificate of completion
-                                    </div>
-
-                                    <div>
-                                        <i class="fa-solid fa-rotate"></i>
-                                        Future updates
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </aside>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- =========================
-                 COURSE BODY
-            ========================== -->
-
-            <section class="course-body">
-
-                <div class="course-container">
-
-                    <div class="course-body-grid">
-
-                        <!-- MAIN CONTENT -->
-
-                        <div class="course-main">
-
-                            <!-- WHAT YOU WILL LEARN -->
-
-                            <section class="course-section">
-
-                                <div class="section-heading">
-
-                                    <span class="section-label">
-                                        LEARNING OUTCOMES
-                                    </span>
-
-                                    <h2>
-                                        What You'll Learn
-                                    </h2>
-
-                                </div>
-
-
-                                <div
-                                    id="learning-outcomes"
-                                    class="learning-outcomes"
-                                >
-                                </div>
-
-                            </section>
-
-
-                            <!-- REQUIREMENTS -->
-
-                            <section class="course-section">
-
-                                <div class="section-heading">
-
-                                    <span class="section-label">
-                                        BEFORE YOU START
-                                    </span>
-
-                                    <h2>
-                                        Requirements
-                                    </h2>
-
-                                </div>
-
-
-                                <ul
-                                    id="course-requirements"
-                                    class="requirements-list"
-                                >
-                                </ul>
-
-                            </section>
-
-
-                            <!-- DESCRIPTION -->
-
-                            <section class="course-section">
-
-                                <div class="section-heading">
-
-                                    <span class="section-label">
-                                        ABOUT THE COURSE
-                                    </span>
-
-                                    <h2>
-                                        Course Description
-                                    </h2>
-
-                                </div>
-
-
-                                <div
-                                    id="course-full-description"
-                                    class="course-full-description"
-                                >
-                                </div>
-
-                            </section>
-
-
-                            <!-- CURRICULUM -->
-
-                            <section
-                                id="curriculum-section"
-                                class="course-section"
-                            >
-
-                                <div class="section-heading">
-
-                                    <span class="section-label">
-                                        CURRICULUM
-                                    </span>
-
-                                    <h2>
-                                        Course Content
-                                    </h2>
-
-                                    <p
-                                        id="curriculum-summary"
-                                        class="section-subtitle"
-                                    >
-                                    </p>
-
-                                </div>
-
-
-                                <div
-                                    id="curriculum"
-                                    class="curriculum"
-                                >
-                                </div>
-
-                            </section>
-
-                        </div>
-
-
-                        <!-- SIDEBAR -->
-
-                        <aside class="course-sidebar">
-
-                            <div class="sidebar-card">
-
-                                <h3>
-                                    Course Information
-                                </h3>
-
-
-                                <div
-                                    id="course-information"
-                                    class="course-information"
-                                >
-                                </div>
-
-                            </div>
-
-
-                            <div class="sidebar-card instructor-card">
-
-                                <span class="section-label">
-                                    INSTRUCTOR
-                                </span>
-
-                                <div class="instructor-profile">
-
-                                    <div class="instructor-avatar">
-                                        MS
-                                    </div>
-
-                                    <div>
-
-                                        <h3>
-                                            Mohd Saqib
-                                        </h3>
-
-                                        <p>
-                                            Computer Science &
-                                            AI/ML
-                                        </p>
-
-                                    </div>
-
-                                </div>
-
-
-                                <p>
-                                    Learn practical concepts through
-                                    structured explanations and
-                                    hands-on examples.
-                                </p>
-
-
-                                <a
-                                    href="../index.html#about"
-                                    class="instructor-link"
-                                >
-                                    View Profile
-                                    <i class="fa-solid fa-arrow-right"></i>
-                                </a>
-
-                            </div>
-
-                        </aside>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-        </div>
-
-    </main>
-
-
-    <!-- =========================
-         FOOTER
-    ========================== -->
-
-    <footer class="course-footer">
-
-        <div class="footer-container">
-
-            <p>
-                ©
-                <span id="current-year"></span>
-                Mohd Saqib. All rights reserved.
-            </p>
-
-
-            <div class="footer-links">
-
-                <a href="../index.html">
-                    Portfolio
-                </a>
-
-                <a href="courses.html">
-                    Courses
-                </a>
-
+            <div class="cd-meta-row">
+              <span><i class="fa-solid fa-chalkboard-user"></i> Created by <a href="../index.html#about" style="color:var(--primary-hover);font-weight:600;">Mohd Saqib</a></span>
+              <span id="course-updated"></span>
+              <span id="course-language"></span>
+              <span id="course-level"></span>
             </div>
 
-        </div>
+            <div class="cd-tags" id="course-tags"></div>
+          </div>
 
-    </footer>
+          <!-- STICKY PURCHASE CARD -->
+          <aside class="cd-buy-card" id="cd-buy-card">
+            <button type="button" class="cd-trailer-wrap" id="watch-trailer-btn" aria-label="Play course trailer">
+              <img id="course-thumbnail" src="../images/course-genai.jpg" alt="Course thumbnail">
+              <span class="cd-trailer-overlay">
+                <span class="cd-play-circle"><i class="fa-solid fa-play"></i></span>
+                <span>Preview this course</span>
+              </span>
+            </button>
 
+            <div class="cd-buy-body">
+              <div class="price-block cd-price" id="course-price"></div>
 
-    <!-- =========================
-         PREVIEW MODAL
-    ========================== -->
+              <div class="cd-cta-stack" id="course-cta-stack"></div>
 
-    <div
-        id="preview-modal"
-        class="preview-modal"
-        hidden
-        aria-hidden="true"
-    >
+              <!-- COUPON INPUT -->
+              <div id="coupon-section" class="cd-coupon-box">
+                <form id="coupon-form" class="cd-coupon-form">
+                  <input id="coupon-input" type="text" placeholder="Enter coupon (e.g. WELCOME20)" maxlength="24">
+                  <button type="submit" class="btn btn-outline btn-sm" id="coupon-apply-btn">Apply</button>
+                </form>
+                <div id="coupon-feedback" class="cd-coupon-feedback" hidden></div>
+              </div>
 
-        <div
-            class="preview-backdrop"
-            data-close-preview
-        ></div>
+              <p class="cd-guarantee">
+                <i class="fa-solid fa-shield-halved"></i>
+                Secure Razorpay Checkout · UPI, Cards, Netbanking
+              </p>
 
+              <div class="cd-includes">
+                <h4>This course includes:</h4>
+                <ul id="course-includes"></ul>
+              </div>
 
-        <div
-            class="preview-dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="preview-title"
-        >
-
-            <div class="preview-header">
-
-                <div>
-
-                    <span class="section-label">
-                        COURSE PREVIEW
-                    </span>
-
-                    <h2 id="preview-title">
-                        Preview
-                    </h2>
-
-                </div>
-
-
-                <button
-                    id="close-preview"
-                    type="button"
-                    class="close-preview"
-                    aria-label="Close preview"
-                >
-                    <i class="fa-solid fa-xmark"></i>
+              <div class="cd-share-row">
+                <button type="button" class="btn btn-ghost btn-sm" id="wishlist-btn">
+                  <i class="fa-regular fa-heart"></i> Wishlist
                 </button>
-
+                <button type="button" class="btn btn-ghost btn-sm" id="share-copy-btn">
+                  <i class="fa-solid fa-share-nodes"></i> Share
+                </button>
+                <a class="btn btn-ghost btn-sm" id="share-wa-btn" target="_blank" rel="noopener noreferrer" title="Share on WhatsApp" aria-label="Share on WhatsApp">
+                  <i class="fa-brands fa-whatsapp"></i>
+                </a>
+                <a class="btn btn-ghost btn-sm" id="share-li-btn" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn" aria-label="Share on LinkedIn">
+                  <i class="fa-brands fa-linkedin"></i>
+                </a>
+              </div>
             </div>
-
-
-            <div class="preview-body">
-
-                <div class="preview-placeholder">
-
-                    <i class="fa-solid fa-play"></i>
-
-                    <h3>
-                        Course Preview
-                    </h3>
-
-                    <p>
-                        Preview lectures will be available here.
-                    </p>
-
-                </div>
-
-            </div>
-
+          </aside>
         </div>
+      </section>
 
+      <!-- BODY -->
+      <section class="cd-body">
+        <div class="container cd-body-grid">
+          <div class="cd-main">
+            <!-- WHAT YOU'LL LEARN -->
+            <div class="cd-box">
+              <h2>What you'll learn</h2>
+              <div class="outcomes-grid" id="learning-outcomes"></div>
+            </div>
+
+            <!-- CURRICULUM -->
+            <div class="cd-section">
+              <div class="cd-section-head">
+                <div>
+                  <h2>Course content</h2>
+                  <p id="curriculum-summary" class="cd-muted"></p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" id="toggle-all-sections">Expand all sections</button>
+              </div>
+              <div id="curriculum-list" class="curriculum-list"></div>
+            </div>
+
+            <!-- REQUIREMENTS -->
+            <div class="cd-section">
+              <h2>Requirements</h2>
+              <ul id="course-requirements" class="cd-req-list"></ul>
+            </div>
+
+            <!-- DESCRIPTION -->
+            <div class="cd-section">
+              <h2>Description</h2>
+              <div id="course-full-description" class="cd-full-desc"></div>
+            </div>
+
+            <!-- INSTRUCTOR -->
+            <div class="cd-section cd-box">
+              <span class="section-label">INSTRUCTOR</span>
+              <div class="cd-instructor">
+                <img src="../images/profile.jpg" alt="Mohd Saqib">
+                <div>
+                  <h3>Mohd Saqib</h3>
+                  <p class="cd-muted">AI / ML &amp; Computer Science Educator · JMI &amp; IIT Madras</p>
+                  <p style="margin:10px 0 0;color:var(--text-secondary);font-size:0.93rem;">
+                    I build practical courses covering Generative AI, Agentic AI, RAG, Python, Machine Learning, and SQL. Every lesson emphasizes clear intuition and real projects you can deploy.
+                  </p>
+                  <a href="../index.html#about" class="btn btn-outline btn-sm" style="margin-top:12px;">
+                    View Full Portfolio <i class="fa-solid fa-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- REVIEWS -->
+            <div class="cd-section">
+              <div class="cd-section-head">
+                <h2>Student Reviews</h2>
+                <span id="reviews-summary" class="cd-muted"></span>
+              </div>
+
+              <div id="review-form-wrap" class="cd-box" style="margin-bottom:18px;" hidden>
+                <h3 style="margin-bottom:10px;font-size:1rem;">Leave a rating &amp; review</h3>
+                <form id="review-form">
+                  <div class="star-picker" id="star-picker" role="radiogroup" aria-label="Course rating">
+                    <button type="button" data-star="1"><i class="fa-solid fa-star"></i></button>
+                    <button type="button" data-star="2"><i class="fa-solid fa-star"></i></button>
+                    <button type="button" data-star="3"><i class="fa-solid fa-star"></i></button>
+                    <button type="button" data-star="4"><i class="fa-solid fa-star"></i></button>
+                    <button type="button" data-star="5"><i class="fa-solid fa-star"></i></button>
+                  </div>
+                  <div class="form-group" style="margin-top:10px;">
+                    <textarea id="review-comment" class="form-control" placeholder="Share what you liked about this course..." maxlength="1500"></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm" id="review-submit-btn">Submit Review</button>
+                </form>
+              </div>
+
+              <div id="reviews-list" class="reviews-list"></div>
+            </div>
+          </div>
+
+          <div class="cd-spacer" aria-hidden="true"></div>
+        </div>
+      </section>
     </div>
+  </main>
 
+  <div id="lms-footer-mount"></div>
 
-    <script src="course.js"></script>
-
+  <script src="lms-core.js"></script>
+  <script src="course.js"></script>
 </body>
 </html>

@@ -17,6 +17,9 @@ const judge0 = require('./api/judge0');
 const contact = require('./api/contact');
 const health = require('./api/health');
 const portfolioStats = require('./api/portfolio-stats');
+const authApi = require('./api/auth/[...route]');
+const coursesApi = require('./api/courses/[...route]');
+const paymentsApi = require('./api/payments/[...route]');
 
 const DRIVE_BASE_URL =
     'https://www.googleapis.com/drive/v3';
@@ -68,13 +71,17 @@ app.use(
         methods: [
             'GET',
             'POST',
+            'PUT',
+            'PATCH',
+            'DELETE',
             'OPTIONS'
         ],
         allowedHeaders: [
             'Content-Type',
-            'Authorization'
+            'Authorization',
+            'X-Razorpay-Signature'
         ],
-        credentials: false
+        credentials: true
     })
 );
 
@@ -100,10 +107,13 @@ app.use(
 // REQUEST BODY LIMITS
 // ============================================================
 
-// JSON API requests
+// JSON API requests (preserve rawBody for Razorpay webhook HMAC verification)
 app.use(
     express.json({
-        limit: '1mb'
+        limit: '2mb',
+        verify: (req, res, buf) => {
+            req.rawBody = buf.toString('utf8');
+        }
     })
 );
 
@@ -152,6 +162,10 @@ app.post(
     '/api/contact',
     contact
 );
+
+app.use('/api/auth', authApi);
+app.use('/api/courses', coursesApi);
+app.use('/api/payments', paymentsApi);
 
 
 // ============================================================

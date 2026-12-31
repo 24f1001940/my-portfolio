@@ -2,6 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mohd-saqib-portfolio.vercel.app/</loc></url>
   <url><loc>https://mohd-saqib-portfolio.vercel.app/courses/courses.html</loc></url>
+  <url><loc>https://mohd-saqib-portfolio.vercel.app/courses/course.html?id=generative-ai-agentic-ai-rag</loc></url>
+  <url><loc>https://mohd-saqib-portfolio.vercel.app/courses/course.html?id=mysql-sql-crash-course</loc></url>
+  <url><loc>https://mohd-saqib-portfolio.vercel.app/courses/course.html?id=python-absolute-beginners</loc></url>
+  <url><loc>https://mohd-saqib-portfolio.vercel.app/courses/course.html?id=machine-learning-beginners</loc></url>
   <url><loc>https://mohd-saqib-portfolio.vercel.app/blog/quiz-portal.html</loc></url>
   <url><loc>https://mohd-saqib-portfolio.vercel.app/blog/llm-automation.html</loc></url>
   <url><loc>https://mohd-saqib-portfolio.vercel.app/blog/data-science-resources.html</loc></url>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="My enrolled courses, wishlist, progress, and purchase receipts on Mohd Saqib Academy.">
+  <meta name="theme-color" content="#070e1a">
+  <title>My Learning | Mohd Saqib Academy</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="lms.css">
+  <style>
+    .ml-hero {
+      padding: 40px 0 0;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #0b1426 0%, #070e1a 100%);
+    }
+    .ml-tabs { display: flex; gap: 6px; margin-top: 24px; flex-wrap: wrap; }
+    .ml-tab {
+      padding: 12px 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-bottom: 3px solid transparent;
+    }
+    .ml-tab.active { color: var(--text); border-bottom-color: var(--primary); }
+    .ml-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 28px;
+    }
+    .ml-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+    .ml-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .ml-card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; gap: 10px; }
+    .prog-track { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+    .prog-track > div { height: 100%; background: linear-gradient(90deg, #7c6cff, #2dd49b); }
+    .orders-table-wrap { overflow-x: auto; margin-top: 24px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-card); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); background: rgba(255, 255, 255, 0.03); }
+    @media (max-width: 960px) { .ml-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .ml-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <div id="lms-header-mount"></div>
+
+  <section class="ml-hero">
+    <div class="container">
+      <span class="section-label">STUDENT DASHBOARD</span>
+      <h1 style="font-size:clamp(1.8rem,3.4vw,2.5rem);">My Learning</h1>
+      <div class="ml-tabs">
+        <button type="button" class="ml-tab active" data-tab="courses">All Courses</button>
+        <button type="button" class="ml-tab" data-tab="wishlist">Wishlist</button>
+        <button type="button" class="ml-tab" data-tab="orders">Purchase History</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" style="padding-bottom:60px;">
+    <div id="ml-signed-out" class="empty-state" style="margin-top:34px;" hidden>
+      <i class="fa-solid fa-graduation-cap" style="font-size:2.8rem;color:var(--primary);margin-bottom:12px;"></i>
+      <h2>Sign in to access your courses</h2>
+      <p>Sign in with Google or email to view enrolled paid &amp; free courses, progress, certificates, and receipts.</p>
+      <button type="button" class="btn btn-primary btn-lg" id="ml-signin-btn" style="margin-top:14px;">
+        <i class="fa-brands fa-google"></i> Sign In / Create Account
+      </button>
+    </div>
+
+    <div id="panel-courses"></div>
+    <div id="panel-wishlist" hidden></div>
+    <div id="panel-orders" hidden></div>
+  </main>
+
+  <div id="lms-footer-mount"></div>
+
+  <script src="lms-core.js"></script>
+  <script>
+    (function () {
+      const initialTab = new URLSearchParams(window.location.search).get('tab') || 'courses';
+      let activeTab = initialTab;
+
+      function switchTab(tab) {
+        activeTab = tab;
+        document.querySelectorAll('.ml-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+        document.getElementById('panel-courses').hidden = tab !== 'courses';
+        document.getElementById('panel-wishlist').hidden = tab !== 'wishlist';
+        document.getElementById('panel-orders').hidden = tab !== 'orders';
+      }
+
+      async function loadDashboard() {
+        const esc = LMS.escapeHtml;
+        if (!LMS.state.user) {
+          document.getElementById('ml-signed-out').hidden = false;
+          document.getElementById('panel-courses').innerHTML = '';
+          document.getElementById('panel-wishlist').innerHTML = '';
+          document.getElementById('panel-orders').innerHTML = '';
+          return;
+        }
+        document.getElementById('ml-signed-out').hidden = true;
+
+        try {
+          const [learning, ordersRes] = await Promise.all([
+            LMS.api('/api/courses/my-learning'),
+            LMS.api('/api/payments/orders')
+          ]);
+
+          const courses = learning.courses || [];
+          const wishlist = learning.wishlist || [];
+          const orders = ordersRes.orders || [];
+
+          document.getElementById('panel-courses').innerHTML = courses.length
+            ? `<div class="ml-grid">${courses.map(({ course, enrollment }) => `
+                <article class="ml-card">
+                  <img src="${esc(course.thumbnail)}" alt="${esc(course.title)}">
+                  <div class="ml-card-body">
+                    <div style="font-size:0.75rem;color:var(--primary-hover);font-weight:700;text-transform:uppercase;">${esc(course.category)}</div>
+                    <h3 style="font-size:1rem;">${esc(course.title)}</h3>
+                    <div>
+                      <div class="prog-track"><div style="width:${Number(enrollment.progress) || 0}%;"></div></div>
+                      <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text-muted);margin-top:5px;">
+                        <span>${Number(enrollment.progress) || 0}% complete</span>
+                        ${enrollment.certificateId ? '<span style="color:var(--gold);"><i class="fa-solid fa-certificate"></i> Certified</span>' : ''}
+                      </div>
+                    </div>
+                    <a href="learn.html?id=${encodeURIComponent(course.slug)}" class="btn btn-primary btn-sm" style="margin-top:auto;">
+                      <i class="fa-solid fa-play"></i> ${enrollment.progress > 0 ? 'Continue Learning' : 'Start Course'}
+                    </a>
+                  </div>
+                </article>
+              `).join('')}</div>`
+            : `<div class="empty-state" style="margin-top:28px;"><h3>No enrolled courses yet</h3><p>Enroll in a free course or purchase a paid course to start learning.</p><a href="courses.html" class="btn btn-primary" style="margin-top:12px;">Explore Catalog</a></div>`;
+
+          document.getElementById('panel-wishlist').innerHTML = wishlist.length
+            ? `<div class="ml-grid">${wishlist.map((c) => `
+                <article class="ml-card">
+                  <img src="${esc(c.thumbnail)}" alt="${esc(c.title)}">
+                  <div class="ml-card-body">
+                    <h3 style="font-size:1rem;">${esc(c.title)}</h3>
+                    <div class="price-block">
+                      <span class="price-current ${c.isFree ? 'free' : ''}">${esc(LMS.formatINR(c.price, c.isFree))}</span>
+                      ${!c.isFree && c.originalPrice > c.price ? `<span class="price-original">${esc(LMS.formatINR(c.originalPrice))}</span>` : ''}
+                    </div>
+                    <div style="display:flex;gap:8px;margin-top:auto;">
+                      ${c.enrolled
+                        ? `<a href="learn.html?id=${encodeURIComponent(c.slug)}" class="btn btn-success btn-sm" style="flex:1;">Open Player</a>`
+                        : `<a href="course.html?id=${encodeURIComponent(c.slug)}" class="btn btn-primary btn-sm" style="flex:1;">View Course</a>`}
+                      <button type="button" class="btn btn-outline btn-sm" data-unwish="${esc(c.id)}"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                  </div>
+                </article>
+              `).join('')}</div>`
+            : `<div class="empty-state" style="margin-top:28px;"><h3>Your wishlist is empty</h3><p>Tap the heart icon on any course to save it for later.</p><a href="courses.html" class="btn btn-outline" style="margin-top:12px;">Browse Courses</a></div>`;
+
+          document.querySelectorAll('[data-unwish]').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              await LMS.toggleWishlist(btn.dataset.unwish);
+              loadDashboard();
+            });
+          });
+
+          document.getElementById('panel-orders').innerHTML = orders.length
+            ? `<div class="orders-table-wrap"><table>
+                <thead><tr><th>Date</th><th>Courses</th><th>Order ID</th><th>Amount</th><th>Status</th></tr></thead>
+                <tbody>${orders.map((o) => `
+                  <tr>
+                    <td>${new Date(o.createdAt).toLocaleDateString('en-IN')}</td>
+                    <td>${(o.items || []).map((i) => esc(i.title)).join(', ') || esc((o.courseIds || []).join(', '))}</td>
+                    <td style="font-family:monospace;font-size:0.8rem;">${esc(o.razorpayOrderId)}</td>
+                    <td><strong>${esc(LMS.formatINR(o.total))}</strong>${o.couponCode ? ` <span class="badge badge-discount">${esc(o.couponCode)}</span>` : ''}</td>
+                    <td><span class="badge ${o.status === 'paid' ? 'badge-enrolled' : 'badge-soon'}">${esc(o.status)}</span></td>
+                  </tr>
+                `).join('')}</tbody>
+              </table></div>`
+            : `<div class="empty-state" style="margin-top:28px;"><h3>No orders yet</h3><p>Your verified Razorpay receipts will appear here.</p></div>`;
+        } catch (err) {
+          LMS.toast(err.message, 'error');
+        }
+      }
+
+      document.querySelectorAll('.ml-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.getElementById('ml-signin-btn').addEventListener('click', () => LMS.openAuthModal('login'));
+
+      switchTab(activeTab);
+      LMS.init('learning').then(() => {
+        loadDashboard();
+        LMS.subscribe(() => loadDashboard());
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,268 +1,211 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <meta
-        name="description"
-        content="Explore Mohd Saqib's online courses in Generative AI, Agentic AI, RAG, Python, Machine Learning and Data Science."
-    >
-
-    <title>My Courses | Mohd Saqib</title>
-
-    <link
-        rel="stylesheet"
-        href="courses.css"
-    >
-
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-    >
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn Generative AI, Agentic AI, RAG, Python, Machine Learning, Data Science & MySQL with Mohd Saqib. Free and paid courses with lifetime access, Razorpay checkout, and certificates.">
+  <meta property="og:title" content="Mohd Saqib Academy | Practical AI, Python, ML & SQL Courses">
+  <meta property="og:description" content="Lifetime-access free and paid courses with YouTube trailers, hands-on projects, Google Sign-In, and instant Razorpay checkout.">
+  <meta property="og:image" content="https://mohd-saqib-portfolio.vercel.app/images/course-genai.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#070e1a">
+  <title>My Courses | Mohd Saqib Academy</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="lms.css">
+  <link rel="stylesheet" href="courses.css">
 </head>
-
 <body>
 
-    <header class="courses-header">
+  <!-- PROMO STRIP -->
+  <div class="promo-strip" id="promo-strip">
+    <div class="container promo-inner">
+      <span>
+        <i class="fa-solid fa-bolt"></i>
+        <strong>Launch Offer:</strong> Use code
+        <button type="button" class="coupon-pill" id="copy-promo-btn" data-code="WELCOME20" title="Click to copy coupon code">
+          WELCOME20 <i class="fa-regular fa-copy"></i>
+        </button>
+        for <strong>20% off</strong> paid courses · Lifetime access included!
+      </span>
+      <button type="button" class="promo-dismiss" id="promo-dismiss" aria-label="Dismiss banner">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  </div>
 
-        <div class="header-container">
+  <!-- SHARED HEADER -->
+  <div id="lms-header-mount"></div>
 
-            <a
-                href="../index.html"
-                class="brand"
-                aria-label="Back to Mohd Saqib portfolio"
-            >
-                <span class="brand-mark">MS</span>
-
-                <span class="brand-text">
-                    Mohd Saqib
-                </span>
+  <main>
+    <!-- HERO -->
+    <section class="academy-hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">
+            <i class="fa-solid fa-graduation-cap"></i>
+            LEARN • BUILD • SHIP
+          </span>
+          <h1>
+            Master Practical
+            <span class="gradient-text">AI, Python &amp; Computer Science</span>
+          </h1>
+          <p class="hero-subtitle">
+            Self-paced paid &amp; free courses built from real engineering experience. Watch trailers on YouTube, preview free lectures, sign in with Google, pay securely with Razorpay, and learn for life.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#catalog" class="btn btn-primary btn-lg">
+              <i class="fa-solid fa-compass"></i> Explore Courses
             </a>
-
-
-            <nav class="main-nav">
-
-                <a href="../index.html">
-                    Home
-                </a>
-
-                <a
-                    href="courses.html"
-                    class="active"
-                >
-                    Courses
-                </a>
-
-            </nav>
-
-
-            <a
-                href="../index.html"
-                class="back-button"
-            >
-                <i class="fa-solid fa-arrow-left"></i>
-                Portfolio
+            <a href="course.html?id=mysql-sql-crash-course" class="btn btn-outline btn-lg">
+              <i class="fa-solid fa-circle-play"></i> Start Free SQL Course
             </a>
-
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>4,869+</strong>
+              <span>Total Learners</span>
+            </div>
+            <div class="hero-stat">
+              <strong>4.8★</strong>
+              <span>Avg Course Rating</span>
+            </div>
+            <div class="hero-stat">
+              <strong>Lifetime</strong>
+              <span>Access &amp; Updates</span>
+            </div>
+            <div class="hero-stat">
+              <strong>100%</strong>
+              <span>Practical Projects</span>
+            </div>
+          </div>
         </div>
 
-    </header>
+        <!-- FEATURED SPOTLIGHT CARD -->
+        <div class="hero-spotlight" id="hero-spotlight">
+          <div class="spotlight-media">
+            <img src="../images/course-genai.jpg" alt="Complete Generative AI, Agentic AI & RAG Bootcamp" id="spotlight-img">
+            <button type="button" class="spotlight-play-btn" id="spotlight-play-btn" aria-label="Watch course trailer">
+              <i class="fa-solid fa-play"></i>
+              <span>Watch Trailer</span>
+            </button>
+            <span class="badge badge-bestseller spotlight-badge">Bestseller</span>
+          </div>
+          <div class="spotlight-body">
+            <span class="section-label">FEATURED FLAGSHIP</span>
+            <h2 id="spotlight-title">Complete Generative AI, Agentic AI &amp; RAG Bootcamp</h2>
+            <p id="spotlight-sub">Build autonomous AI agents, RAG pipelines, and real LLM apps with 30+ hours of hands-on lessons.</p>
+            <div class="spotlight-foot">
+              <div class="price-block" id="spotlight-price">
+                <span class="price-current">₹999</span>
+                <span class="price-original">₹2,999</span>
+              </div>
+              <a href="course.html?id=generative-ai-agentic-ai-rag" class="btn btn-primary btn-sm" id="spotlight-link">
+                View Course <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- TRUST BAR -->
+    <section class="trust-bar">
+      <div class="container trust-grid">
+        <div><i class="fa-solid fa-shield-halved"></i> Razorpay Secured (UPI, Cards, Netbanking)</div>
+        <div><i class="fa-brands fa-google"></i> One-Click Google Sign-In</div>
+        <div><i class="fa-solid fa-infinity"></i> Always Available · Lifetime Access</div>
+        <div><i class="fa-solid fa-certificate"></i> Certificate of Completion</div>
+      </div>
+    </section>
 
-    <main>
+    <!-- CATALOG -->
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <div class="catalog-head">
+          <div>
+            <span class="section-label">COURSE CATALOG</span>
+            <h2>Browse Free &amp; Paid Courses</h2>
+            <p id="course-subtitle">Filter by topic, price, or level and start learning at your own pace.</p>
+          </div>
+          <div class="catalog-count" id="course-count">0 courses</div>
+        </div>
 
-        <!-- HERO -->
-
-        <section class="courses-hero">
-
-            <div class="hero-content">
-
-                <span class="eyebrow">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                    LEARN • BUILD • GROW
-                </span>
-
-                <h1>
-                    Learn Practical
-                    <span>AI & Computer Science</span>
-                </h1>
-
-                <p>
-                    Explore my practical courses designed to help
-                    you build strong foundations and real-world
-                    skills in Python, Data Science, Machine Learning
-                    and Generative AI.
-                </p>
-
+        <!-- CONTROLS -->
+        <div class="catalog-controls">
+          <div class="control-row-top">
+            <div class="catalog-search">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input id="course-search" type="search" placeholder="Search courses, topics (e.g. RAG, Python, SQL)..." autocomplete="off">
             </div>
 
-        </section>
-
-
-        <!-- COURSE MARKETPLACE -->
-
-        <section class="course-marketplace">
-
-            <div class="section-heading">
-
-                <div>
-
-                    <span class="section-label">
-                        MY COURSES
-                    </span>
-
-                    <h2>
-                        Learn at Your Own Pace
-                    </h2>
-
-                    <p>
-                        Choose a course and start learning.
-                    </p>
-
-                </div>
-
-                <div
-                    id="course-count"
-                    class="course-count"
-                >
-                    0 courses
-                </div>
-
+            <div class="price-toggle" role="group" aria-label="Filter by price">
+              <button type="button" class="price-pill active" data-price="all">All</button>
+              <button type="button" class="price-pill" data-price="free">Free</button>
+              <button type="button" class="price-pill" data-price="paid">Paid</button>
             </div>
 
+            <select id="course-sort" class="sort-select" aria-label="Sort courses">
+              <option value="featured">Sort: Featured</option>
+              <option value="rating">Highest Rated</option>
+              <option value="students">Most Popular</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
 
-            <!-- SEARCH + FILTER -->
+          <div class="category-pills" id="category-pills">
+            <button type="button" class="cat-pill active" data-category="all">All Topics</button>
+          </div>
+        </div>
 
-            <div class="course-controls">
+        <!-- COURSE GRID -->
+        <div id="courses-grid" class="courses-grid">
+          <div class="loading-state" style="grid-column:1/-1;">
+            <div class="spinner"></div>
+            <p>Loading courses...</p>
+          </div>
+        </div>
 
-                <div class="search-box">
+        <!-- EMPTY STATE -->
+        <div id="empty-state" class="empty-state" hidden>
+          <i class="fa-solid fa-book-open" style="font-size:2.4rem;color:var(--text-muted);margin-bottom:12px;"></i>
+          <h3>No matching courses found</h3>
+          <p>Try clearing your search or choosing a different category.</p>
+          <button type="button" class="btn btn-outline btn-sm" id="reset-filters-btn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
 
-                    <i class="fa-solid fa-magnifying-glass"></i>
+    <!-- WHY LEARN HERE / INSTRUCTOR BAND -->
+    <section class="why-section">
+      <div class="container why-card">
+        <div class="why-copy">
+          <span class="section-label">YOUR INSTRUCTOR</span>
+          <h2>Learn directly from Mohd Saqib</h2>
+          <p>
+            B.Tech Computer Engineering graduate (Jamia Millia Islamia) &amp; IIT Madras Data Science student teaching practical Generative AI, Agentic AI, Machine Learning, Python, and SQL to 4,869+ learners worldwide.
+          </p>
+          <div class="why-pills">
+            <span><i class="fa-brands fa-youtube"></i> YouTube Trailers &amp; Free Previews</span>
+            <span><i class="fa-solid fa-code"></i> Real Portfolio Projects</span>
+            <span><i class="fa-solid fa-note-sticky"></i> Notes &amp; Progress Tracking</span>
+          </div>
+          <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="../index.html#about" class="btn btn-outline">View Portfolio Profile</a>
+            <a href="admin.html" class="btn btn-ghost">Instructor Studio <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="why-avatar-wrap">
+          <img src="../images/profile.jpg" alt="Mohd Saqib">
+        </div>
+      </div>
+    </section>
+  </main>
 
-                    <input
-                        id="course-search"
-                        type="search"
-                        placeholder="Search courses..."
-                        autocomplete="off"
-                    >
+  <div id="lms-footer-mount"></div>
 
-                </div>
-
-
-                <div class="filter-buttons">
-
-                    <button
-                        type="button"
-                        class="filter-button active"
-                        data-category="all"
-                    >
-                        All
-                    </button>
-
-                    <button
-                        type="button"
-                        class="filter-button"
-                        data-category="Generative AI"
-                    >
-                        Generative AI
-                    </button>
-
-                    <button
-                        type="button"
-                        class="filter-button"
-                        data-category="Python"
-                    >
-                        Python
-                    </button>
-
-                    <button
-                        type="button"
-                        class="filter-button"
-                        data-category="Machine Learning"
-                    >
-                        Machine Learning
-                    </button>
-
-                    <button
-                        type="button"
-                        class="filter-button"
-                        data-category="Data Science"
-                    >
-                        Data Science
-                    </button>
-
-                </div>
-
-            </div>
-
-
-            <!-- COURSE GRID -->
-
-            <div
-                id="courses-grid"
-                class="courses-grid"
-            >
-
-                <div class="loading-state">
-
-                    <div class="loading-spinner"></div>
-
-                    <p>
-                        Loading courses...
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <!-- EMPTY STATE -->
-
-            <div
-                id="empty-state"
-                class="empty-state"
-                hidden
-            >
-
-                <div class="empty-icon">
-                    <i class="fa-solid fa-book-open"></i>
-                </div>
-
-                <h3>
-                    No courses found
-                </h3>
-
-                <p>
-                    Try a different search or category.
-                </p>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <footer class="courses-footer">
-
-        <p>
-            © <span id="current-year"></span>
-            Mohd Saqib. All rights reserved.
-        </p>
-
-        <a href="../index.html">
-            Back to Portfolio
-        </a>
-
-    </footer>
-
-
-    <script src="courses.js"></script>
-
+  <script src="lms-core.js"></script>
+  <script src="courses.js"></script>
 </body>
 </html>
