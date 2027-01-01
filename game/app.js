@@ -920,8 +920,12 @@ class SnakeGame {
 
     startGame() {
         if (this.gameRunning) return;
+        if (this.direction.x === 0 && this.direction.y === 0) {
+            this.direction = { x: 20, y: 0 };
+        }
         this.gameRunning = true;
-        document.getElementById('startSnake').textContent = 'Running...';
+        const startBtn = document.getElementById('startSnake');
+        if (startBtn) startBtn.textContent = 'Running...';
         this.gameLoop = setInterval(() => this.update(), 150);
     }
 
@@ -931,10 +935,12 @@ class SnakeGame {
             clearInterval(this.gameLoop);
             this.gameLoop = null;
         }
-        document.getElementById('startSnake').textContent = 'Start Game';
+        const startBtn = document.getElementById('startSnake');
+        if (startBtn) startBtn.textContent = 'Start Game';
     }
 
     update() {
+        if (this.destroyed || (this.direction.x === 0 && this.direction.y === 0)) return;
         const head = {x: this.snake[0].x + this.direction.x, y: this.snake[0].y + this.direction.y};
 
         if (head.x < 0 || head.x >= 400 || head.y < 0 || head.y >= 400) {
