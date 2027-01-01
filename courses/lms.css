@@ -621,8 +621,15 @@ img { max-width: 100%; display: block; }
 .google-btn-wrap {
   display: flex;
   justify-content: center;
+  align-items: center;
   min-height: 44px;
   margin-bottom: 16px;
+  color-scheme: light;
+}
+
+[data-theme="dark"] .google-btn-wrap iframe {
+  color-scheme: dark;
+  border-radius: 999px;
 }
 
 .google-fallback-note {

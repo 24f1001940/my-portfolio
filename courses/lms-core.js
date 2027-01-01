@@ -759,7 +759,7 @@
       wrap.innerHTML = '';
       const isLight = (document.documentElement.getAttribute('data-theme') || 'dark') === 'light';
       global.google.accounts.id.renderButton(wrap, {
-        theme: isLight ? 'outline' : 'filled_blue',
+        theme: isLight ? 'outline' : 'filled_black',
         size: 'large',
         shape: 'pill',
         width: 340,
