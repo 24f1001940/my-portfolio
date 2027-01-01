@@ -1,6 +1,7 @@
 'use strict';
 
 const crypto = require('crypto');
+const { URLSearchParams } = require('url');
 
 const SESSION_COOKIE_NAME = 'ms_lms_session';
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 14; // 14 days
@@ -324,18 +325,32 @@ async function parseJsonBody(req) {
     }
   }
   if (typeof req.body === 'string' && req.body.trim()) {
-    try {
-      return JSON.parse(req.body);
-    } catch {
-      return {};
+    const trimmed = req.body.trim();
+    if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+      try {
+        return JSON.parse(trimmed);
+      } catch {
+        return {};
+      }
     }
+    const params = new URLSearchParams(trimmed);
+    const out = {};
+    params.forEach((v, k) => { out[k] = v; });
+    return out;
   }
   if (req.rawBody && typeof req.rawBody === 'string') {
-    try {
-      return JSON.parse(req.rawBody);
-    } catch {
-      return {};
+    const trimmed = req.rawBody.trim();
+    if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+      try {
+        return JSON.parse(trimmed);
+      } catch {
+        return {};
+      }
     }
+    const params = new URLSearchParams(trimmed);
+    const out = {};
+    params.forEach((v, k) => { out[k] = v; });
+    return out;
   }
   return new Promise((resolve) => {
     let data = '';
@@ -348,11 +363,19 @@ async function parseJsonBody(req) {
     });
     req.on('end', () => {
       req.rawBody = data;
-      try {
-        resolve(data ? JSON.parse(data) : {});
-      } catch {
-        resolve({});
+      const trimmed = data.trim();
+      if (!trimmed) return resolve({});
+      if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+        try {
+          return resolve(JSON.parse(trimmed));
+        } catch {
+          return resolve({});
+        }
       }
+      const params = new URLSearchParams(trimmed);
+      const out = {};
+      params.forEach((v, k) => { out[k] = v; });
+      return resolve(out);
     });
     req.on('error', () => resolve({}));
   });
@@ -419,6 +442,7 @@ module.exports = {
   verifySessionToken,
   setSessionCookie,
   clearSessionCookie,
+  parseCookies,
   getAuthSession,
   verifyGoogleIdToken,
   getRouteSegments,

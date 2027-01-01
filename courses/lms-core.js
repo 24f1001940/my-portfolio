@@ -712,11 +712,24 @@
     try {
       await loadGoogleGsiScript();
       if (!state.googleInitialized) {
+        const cleanReturn = `${window.location.pathname}${window.location.search}`
+          .replace(/([?&])(signed_in|auth_error)=[^&]*/g, '')
+          .replace(/\?&/, '?')
+          .replace(/[?&]$/, '');
+        const returnTo = cleanReturn.startsWith('/courses/') ? cleanReturn : '/courses/courses.html';
+        try {
+          localStorage.setItem('ms_lms_return_to', returnTo);
+        } catch {
+          // ignore
+        }
+        const loginUri = `${window.location.origin}/api/auth/google-redirect`;
         global.google.accounts.id.initialize({
           client_id: state.config.googleClientId,
-          ux_mode: 'popup',
+          ux_mode: 'redirect',
+          login_uri: loginUri,
           auto_select: false,
           cancel_on_tap_outside: true,
+          use_fedcm_for_button: false,
           callback: async (response) => {
             const errBox = document.getElementById('auth-error-box');
             if (errBox) errBox.hidden = true;
@@ -1219,6 +1232,54 @@
     }
     state.ready = true;
     emit();
+
+    // Handle redirect-mode Google Sign-In feedback query params
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      const signedIn = qs.get('signed_in');
+      const authError = qs.get('auth_error');
+      if (signedIn || authError) {
+        if (signedIn === 'google' && state.user) {
+          let desiredReturn = '';
+          try {
+            desiredReturn = localStorage.getItem('ms_lms_return_to') || '';
+            localStorage.removeItem('ms_lms_return_to');
+          } catch {
+            desiredReturn = '';
+          }
+          const here = `${window.location.pathname}${window.location.search}`
+            .replace(/([?&])(signed_in|auth_error)=[^&]*/g, '')
+            .replace(/\?&/, '?')
+            .replace(/[?&]$/, '');
+          if (
+            desiredReturn &&
+            desiredReturn.startsWith('/courses/') &&
+            !desiredReturn.startsWith('//') &&
+            desiredReturn !== here
+          ) {
+            const sep = desiredReturn.includes('?') ? '&' : '?';
+            window.location.replace(`${desiredReturn}${sep}signed_in=google`);
+            return state;
+          }
+          toast(`Signed in with Google as ${state.user.name}!`, 'success');
+        } else if (authError) {
+          toast(authError, 'error');
+          openAuthModal('login');
+          const errBox = document.getElementById('auth-error-box');
+          if (errBox) {
+            errBox.textContent = authError;
+            errBox.hidden = false;
+          }
+        }
+        qs.delete('signed_in');
+        qs.delete('auth_error');
+        const nextUrl = `${window.location.pathname}${qs.toString() ? `?${qs.toString()}` : ''}${window.location.hash}`;
+        window.history.replaceState({}, '', nextUrl);
+      }
+    } catch {
+      // ignore
+    }
+
     return state;
   }
 

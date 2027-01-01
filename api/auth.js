@@ -7,6 +7,7 @@ const {
   signSessionToken,
   setSessionCookie,
   clearSessionCookie,
+  parseCookies,
   getAuthSession,
   verifyGoogleIdToken,
   getRouteSegments,
@@ -125,6 +126,82 @@ module.exports = async function handler(req, res) {
 
     const db = await ensureLmsReady();
     const body = await parseJsonBody(req);
+
+    // --------------------------------------------------------
+    // POST /api/auth/google-redirect (GIS redirect mode — works in ALL browsers & WebViews!)
+    // --------------------------------------------------------
+    if (req.method === 'POST' && route === 'google-redirect') {
+      const credential = String(body.credential || '').trim();
+      const cookies = parseCookies(req);
+      const rawReturn = String(cookies.ms_lms_return_to || (req.query && req.query.returnTo) || body.returnTo || body.state || '/courses/courses.html').trim();
+      const safeReturn =
+        rawReturn.startsWith('/courses/') && !rawReturn.startsWith('//')
+          ? rawReturn
+          : '/courses/courses.html';
+      const redirectWithError = (msg) => {
+        const sep = safeReturn.includes('?') ? '&' : '?';
+        res.status(302).setHeader('Location', `${safeReturn}${sep}auth_error=${encodeURIComponent(msg)}`);
+        return res.end();
+      };
+
+      if (!credential) {
+        return redirectWithError('Google did not return a sign-in credential. Please try again.');
+      }
+
+      let googleUser;
+      try {
+        googleUser = await verifyGoogleIdToken(credential);
+      } catch (verifyErr) {
+        console.error('Google redirect token verification failed:', verifyErr.message);
+        return redirectWithError(verifyErr.message || 'Invalid Google sign-in token');
+      }
+
+      const now = new Date();
+      const role = isAdminEmail(googleUser.email) ? 'admin' : 'student';
+      let user = await db.collection('lms_users').findOne({ email: googleUser.email });
+
+      if (!user) {
+        const doc = {
+          name: googleUser.name,
+          email: googleUser.email,
+          avatar: googleUser.avatar,
+          provider: 'google',
+          googleSub: googleUser.sub,
+          passwordHash: null,
+          role,
+          wishlist: [],
+          cart: [],
+          createdAt: now,
+          updatedAt: now
+        };
+        const result = await db.collection('lms_users').insertOne(doc);
+        user = { ...doc, _id: result.insertedId };
+      } else {
+        await db.collection('lms_users').updateOne(
+          { _id: user._id },
+          {
+            $set: {
+              name: user.name || googleUser.name,
+              avatar: googleUser.avatar || user.avatar || '',
+              googleSub: googleUser.sub,
+              role: role === 'admin' ? 'admin' : user.role || 'student',
+              updatedAt: now
+            }
+          }
+        );
+        user = await db.collection('lms_users').findOne({ _id: user._id });
+      }
+
+      const token = signSessionToken({
+        sub: String(user._id),
+        email: user.email,
+        role: isAdminEmail(user.email) ? 'admin' : user.role || 'student'
+      });
+      setSessionCookie(req, res, token);
+      const sep = safeReturn.includes('?') ? '&' : '?';
+      res.status(302).setHeader('Location', `${safeReturn}${sep}signed_in=google`);
+      return res.end();
+    }
 
     // --------------------------------------------------------
     // POST /api/auth/google

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mohd-saqib-portfolio-v2026-12-19g';
+const CACHE_NAME = 'mohd-saqib-portfolio-v2027-01-01a';
 const ASSETS = [
   '/',
   '/index.html',
@@ -30,6 +30,8 @@ self.addEventListener('activate', (event) => {
 // Network-First Strategy so UI & content updates appear immediately
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const reqUrl = new URL(event.request.url);
+  if (reqUrl.pathname.startsWith('/api/') || reqUrl.pathname.startsWith('/courses/')) return;
   event.respondWith(
     fetch(event.request)
       .then((response) => {
