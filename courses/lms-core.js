@@ -697,7 +697,11 @@
   async function renderGoogleButton() {
     const wrap = document.getElementById('google-signin-button-wrap');
     if (!wrap) return;
-    if (!state.config || !state.config.googleClientId) {
+    if (!state.config) {
+      wrap.innerHTML = `<div class="google-fallback-note"><i class="fa-solid fa-spinner fa-spin"></i> Loading Google Sign-In...</div>`;
+      return;
+    }
+    if (!state.config.googleClientId) {
       wrap.innerHTML = `
         <div class="google-fallback-note">
           <i class="fa-brands fa-google"></i> Add <code>GOOGLE_CLIENT_ID</code> in Vercel/.env to enable one-click Sign in with Google.
@@ -707,34 +711,52 @@
     }
     try {
       await loadGoogleGsiScript();
-      wrap.innerHTML = '';
-      global.google.accounts.id.initialize({
-        client_id: state.config.googleClientId,
-        callback: async (response) => {
-          const errBox = document.getElementById('auth-error-box');
-          if (errBox) errBox.hidden = true;
-          try {
-            const res = await api('/api/auth/google', {
-              method: 'POST',
-              body: JSON.stringify({
-                credential: response.credential,
-                guestCart: state.cart,
-                guestWishlist: state.wishlist
-              })
-            });
-            applyAuthenticatedUser(res);
-            closeAuthModal();
-            toast(`Signed in with Google as ${res.user.name}!`, 'success');
-          } catch (err) {
-            if (errBox) {
-              errBox.textContent = err.message;
-              errBox.hidden = false;
-            } else {
-              toast(err.message, 'error');
+      if (!state.googleInitialized) {
+        global.google.accounts.id.initialize({
+          client_id: state.config.googleClientId,
+          ux_mode: 'popup',
+          auto_select: false,
+          cancel_on_tap_outside: true,
+          callback: async (response) => {
+            const errBox = document.getElementById('auth-error-box');
+            if (errBox) errBox.hidden = true;
+            if (!response || !response.credential) {
+              const msg = 'Google did not return a sign-in credential. Please try again.';
+              if (errBox) {
+                errBox.textContent = msg;
+                errBox.hidden = false;
+              } else {
+                toast(msg, 'error');
+              }
+              return;
+            }
+            try {
+              const res = await api('/api/auth/google', {
+                method: 'POST',
+                body: JSON.stringify({
+                  credential: response.credential,
+                  guestCart: state.cart,
+                  guestWishlist: state.wishlist
+                })
+              });
+              applyAuthenticatedUser(res);
+              closeAuthModal();
+              toast(`Signed in with Google as ${res.user.name}!`, 'success');
+            } catch (err) {
+              console.error('Google sign-in API error:', err);
+              const msg = err.message || 'Could not complete Google Sign-In.';
+              if (errBox) {
+                errBox.textContent = msg;
+                errBox.hidden = false;
+              } else {
+                toast(msg, 'error');
+              }
             }
           }
-        }
-      });
+        });
+        state.googleInitialized = true;
+      }
+      wrap.innerHTML = '';
       const isLight = (document.documentElement.getAttribute('data-theme') || 'dark') === 'light';
       global.google.accounts.id.renderButton(wrap, {
         theme: isLight ? 'outline' : 'filled_blue',
@@ -1178,6 +1200,14 @@
         fetchCatalog()
       ]);
       if (cfg.status === 'fulfilled') state.config = cfg.value;
+      const openModal = document.getElementById('lms-auth-modal');
+      if (openModal && !openModal.hidden) {
+        const setupNote = document.getElementById('auth-setup-note');
+        if (setupNote) {
+          setupNote.hidden = !(state.config && state.config.mongoConfigured === false);
+        }
+        renderGoogleButton();
+      }
       if (me.status === 'fulfilled' && me.value.user) {
         applyAuthenticatedUser(me.value);
       }

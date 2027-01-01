@@ -4,6 +4,16 @@
       "includeFiles": "**/*"
     }
   },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin-allow-popups" },
+        { "key": "Cross-Origin-Resource-Policy", "value": "cross-origin" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ],
   "rewrites": [
     { "source": "/api/auth/(.*)", "destination": "/api/auth?route=$1" },
     { "source": "/api/courses/(.*)", "destination": "/api/courses?route=$1" },

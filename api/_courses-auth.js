@@ -241,8 +241,14 @@ async function verifyGoogleIdToken(idToken) {
     throw new Error('Unsupported Google token algorithm');
   }
 
-  const keys = await fetchGooglePublicKeys();
-  const key = keys.get(header.kid);
+  let keys = await fetchGooglePublicKeys();
+  let key = keys.get(header.kid);
+  if (!key) {
+    // Force refresh once in case Google rotated signing keys
+    googleCertsCache = { expiresAt: 0, keys: new Map() };
+    keys = await fetchGooglePublicKeys();
+    key = keys.get(header.kid);
+  }
   if (!key) {
     throw new Error('Google signing key not found');
   }
@@ -264,7 +270,7 @@ async function verifyGoogleIdToken(idToken) {
   if (!payload.exp || Number(payload.exp) < now - 30) {
     throw new Error('Google ID token has expired');
   }
-  if (!payload.email || payload.email_verified !== true) {
+  if (!payload.email || (payload.email_verified !== true && payload.email_verified !== 'true')) {
     throw new Error('Google account email is not verified');
   }
 

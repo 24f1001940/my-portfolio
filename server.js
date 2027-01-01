@@ -45,10 +45,16 @@ const isProduction =
 // inline scripts. We can migrate those scripts to external
 // files later and enable a strict CSP properly.
 //
-// Other Helmet security headers remain enabled.
+// Other Helmet security headers remain enabled, tuned for Google Sign-In (GIS)
+// popup communication and origin checks:
+// - crossOriginOpenerPolicy: 'same-origin-allow-popups' (required for GIS popup postMessage)
+// - referrerPolicy: 'strict-origin-when-cross-origin' (required for GIS origin verification)
 app.use(
     helmet({
-        contentSecurityPolicy: false
+        contentSecurityPolicy: false,
+        crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' },
+        crossOriginResourcePolicy: { policy: 'cross-origin' },
+        referrerPolicy: { policy: 'strict-origin-when-cross-origin' }
     })
 );
 
