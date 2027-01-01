@@ -181,8 +181,21 @@ class GameHub {
         this.modal.classList.add('hidden');
         document.body.style.overflow = 'auto';
         
-        if (this.currentGame && this.currentGame.destroy) {
-            this.currentGame.destroy();
+        if (this.currentGame) {
+            this.currentGame.destroyed = true;
+            ['gameLoop', 'gameTimer', 'loop', 'timer', 'interval'].forEach((k) => {
+                if (this.currentGame[k]) {
+                    clearInterval(this.currentGame[k]);
+                    this.currentGame[k] = null;
+                }
+            });
+            if (this.currentGame.gameOverTimer) {
+                clearTimeout(this.currentGame.gameOverTimer);
+                this.currentGame.gameOverTimer = null;
+            }
+            if (typeof this.currentGame.destroy === 'function') {
+                this.currentGame.destroy();
+            }
         }
         this.currentGame = null;
     }
@@ -975,8 +988,11 @@ class SnakeGame {
 
     gameOver() {
         this.pauseGame();
-        setTimeout(() => {
-            alert(`Game Over! Your score: ${this.score}`);
+        if (this.destroyed) return;
+        this.gameOverTimer = setTimeout(() => {
+            if (!this.destroyed) {
+                alert(`Game Over! Your score: ${this.score}`);
+            }
         }, 100);
     }
 
@@ -985,14 +1001,22 @@ class SnakeGame {
         this.snake = [{x: 200, y: 200}];
         this.direction = {x: 0, y: 0};
         this.score = 0;
-        document.getElementById('snakeScore').textContent = '0';
+        const scoreEl = document.getElementById('snakeScore');
+        if (scoreEl) scoreEl.textContent = '0';
         this.generateFood();
         this.draw();
     }
 
     destroy() {
+        this.destroyed = true;
+        this.isPlaying = false;
         if (this.gameLoop) {
             clearInterval(this.gameLoop);
+            this.gameLoop = null;
+        }
+        if (this.gameOverTimer) {
+            clearTimeout(this.gameOverTimer);
+            this.gameOverTimer = null;
         }
     }
 }

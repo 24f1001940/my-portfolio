@@ -13,10 +13,13 @@
     <!-- Header -->
     <header class="header">
         <div class="container flex justify-between items-center py-16">
-            <div class="flex items-center gap-16">
+            <div class="flex items-center gap-16" style="flex-wrap:wrap;">
+                <a href="index.html" class="btn btn--outline btn--sm" style="gap:6px;white-space:nowrap;" aria-label="Back to portfolio">
+                    <i class="fa-solid fa-arrow-left"></i> Portfolio
+                </a>
                 <h1 class="logo">⌨️ Typing Master Pro</h1>
                 <div class="difficulty-selector">
-                    <select id="difficulty" class="form-control">
+                    <select id="difficulty" class="form-control" aria-label="Difficulty level">
                         <option value="easy">Easy</option>
                         <option value="medium">Medium</option>
                         <option value="hard">Hard</option>
@@ -91,17 +94,17 @@
                     </div>
 
                     <!-- Control Buttons -->
-                    <div class="control-buttons flex gap-8 mb-8">
-                        <button id="start-btn" class="btn btn--primary">
-                            <i class="fa-solid fa-play"></i> Start Test
+                    <div class="control-buttons flex gap-8 mb-8" style="flex-wrap:wrap;">
+                        <button id="start-btn" class="btn btn--primary" style="gap:8px;">
+                            <i class="fa-solid fa-play"></i> <span>Start Test</span>
                         </button>
-                        <button id="pause-btn" class="btn btn--secondary hidden">
-                            <i class="fa-solid fa-pause"></i> Pause
+                        <button id="pause-btn" class="btn btn--secondary hidden" style="gap:8px;">
+                            <i class="fa-solid fa-pause"></i> <span>Pause</span>
                         </button>
-                        <button id="restart-btn" class="btn btn--outline">
-                            <i class="fa-solid fa-refresh"></i> Restart
+                        <button id="restart-btn" class="btn btn--outline" style="gap:8px;">
+                            <i class="fa-solid fa-rotate-right"></i> <span>Restart</span>
                         </button>
-                        <button id="sound-toggle" class="btn btn--outline">
+                        <button id="sound-toggle" class="btn btn--outline" aria-label="Toggle typing sound effects" title="Toggle sound effects">
                             <i class="fa-solid fa-volume-high"></i>
                         </button>
                     </div>

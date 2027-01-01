@@ -248,22 +248,33 @@ class TypingMaster {
         const text = this.gameState.currentText;
         const userInput = this.gameState.userInput;
         let html = '';
+        let i = 0;
 
-        for (let i = 0; i < text.length; i++) {
-            let className = '';
-            
-            if (i < userInput.length) {
-                if (userInput[i] === text[i]) {
-                    className = 'correct';
-                } else {
-                    className = 'incorrect';
+        while (i < text.length) {
+            if (text[i] === ' ') {
+                let className = '';
+                if (i < userInput.length) {
+                    className = userInput[i] === ' ' ? 'correct' : 'incorrect';
+                } else if (i === userInput.length && this.gameState.isActive && !this.gameState.isPaused) {
+                    className = 'current';
                 }
-            } else if (i === userInput.length && this.gameState.isActive && !this.gameState.isPaused) {
-                className = 'current';
+                html += `<span class="char ${className}"> </span>`;
+                i++;
+                continue;
             }
 
-            const char = text[i] === ' ' ? '&nbsp;' : this.escapeHtml(text[i]);
-            html += `<span class="char ${className}">${char}</span>`;
+            let wordHtml = '';
+            while (i < text.length && text[i] !== ' ') {
+                let className = '';
+                if (i < userInput.length) {
+                    className = userInput[i] === text[i] ? 'correct' : 'incorrect';
+                } else if (i === userInput.length && this.gameState.isActive && !this.gameState.isPaused) {
+                    className = 'current';
+                }
+                wordHtml += `<span class="char ${className}">${this.escapeHtml(text[i])}</span>`;
+                i++;
+            }
+            html += `<span class="word">${wordHtml}</span>`;
         }
 
         textDisplay.innerHTML = html;

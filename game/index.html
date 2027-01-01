@@ -12,11 +12,19 @@
     
     <header class="hero-header">
         <div class="container">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+                <a href="../index.html" class="arcade-top-btn" aria-label="Back to portfolio">
+                    ← Back to Portfolio
+                </a>
+                <button type="button" id="arcadeThemeToggle" class="arcade-top-btn" aria-label="Toggle light or dark theme">
+                    ☀️ Light Mode
+                </button>
+            </div>
             <h1 class="hero-title">
                 <span class="title-text">Game Hub</span>
                 <span class="title-glow"></span>
             </h1>
-            <p class="hero-subtitle">Experience Premium Gaming in Your Browser</p>
+            <p class="hero-subtitle">Experience 20+ Classic Browser Games — Beginner to Advanced</p>
         </div>
     </header>
 
@@ -286,6 +294,27 @@
         </div>
     </div>
 
+    <script>
+        (function () {
+            const KEY = 'ms_arcade_theme';
+            const btn = document.getElementById('arcadeThemeToggle');
+            const apply = (mode) => {
+                const next = mode === 'light' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-arcade-theme', next);
+                if (btn) btn.textContent = next === 'light' ? '🌙 Dark Mode' : '☀️ Light Mode';
+                try { localStorage.setItem(KEY, next); } catch (_) {}
+            };
+            let saved = 'dark';
+            try { saved = localStorage.getItem(KEY) || 'dark'; } catch (_) {}
+            apply(saved);
+            if (btn) {
+                btn.addEventListener('click', () => {
+                    const cur = document.documentElement.getAttribute('data-arcade-theme') || 'dark';
+                    apply(cur === 'light' ? 'dark' : 'light');
+                });
+            }
+        })();
+    </script>
     <script src="app.js"></script>
     <script src="../effects.js"></script>
 </body>

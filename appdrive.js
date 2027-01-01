@@ -236,10 +236,17 @@
             
             if (days === 0) return 'Today';
             if (days === 1) return 'Yesterday';
-            if (days < 7) return `${days} days ago`;
-            if (days < 30) return `${Math.floor(days / 7)} weeks ago`;
-            if (days < 365) return `${Math.floor(days / 30)} months ago`;
-            return `${Math.floor(days / 365)} years ago`;
+            if (days < 7) return `${days} day${days === 1 ? '' : 's'} ago`;
+            if (days < 30) {
+                const weeks = Math.floor(days / 7);
+                return `${weeks} week${weeks === 1 ? '' : 's'} ago`;
+            }
+            if (days < 365) {
+                const months = Math.floor(days / 30);
+                return `${months} month${months === 1 ? '' : 's'} ago`;
+            }
+            const years = Math.floor(days / 365);
+            return `${years} year${years === 1 ? '' : 's'} ago`;
         },
 
         /**
@@ -704,7 +711,8 @@
          */
         renderFileList() {
             if (!STATE.filteredFiles.length) {
-                this.showEmptyState();
+                this.showEmptyState(STATE.searchQuery ? `No files match "${STATE.searchQuery}"` : 'No files found');
+                this.updateStatusBar?.();
                 return;
             }
 
@@ -1413,14 +1421,18 @@ rel="noopener noreferrer"
             }
             
             // Apply search filter
-            if (STATE.searchQuery) {
-                const query = STATE.searchQuery.toLowerCase();
+            if (STATE.searchQuery && STATE.searchQuery.trim()) {
+                const query = STATE.searchQuery.trim().toLowerCase();
                 filtered = filtered.filter(file => 
                     file.name.toLowerCase().includes(query)
                 );
             }
             
             STATE.filteredFiles = filtered;
+            const visibleIds = new Set(filtered.map(f => f.id));
+            STATE.selectedFiles.forEach(id => {
+                if (!visibleIds.has(id)) STATE.selectedFiles.delete(id);
+            });
         },
 
         /**
@@ -1596,7 +1608,12 @@ rel="noopener noreferrer"
             }, CONFIG.DEBOUNCE_DELAY);
 
             DOM.searchInput?.addEventListener('input', (e) => {
-                debouncedSearch(e.target.value);
+                const val = e.target.value;
+                if (!val.trim()) {
+                    FileManager.searchFiles('');
+                    return;
+                }
+                debouncedSearch(val);
             });
 
             DOM.searchInput?.addEventListener('keydown', (e) => {

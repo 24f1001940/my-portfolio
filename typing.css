@@ -501,6 +501,14 @@ select.form-control {
   padding-right: var(--space-32);
 }
 
+select#difficulty {
+  background-image: none;
+  -webkit-appearance: menulist;
+  -moz-appearance: menulist;
+  appearance: menulist;
+  padding-right: var(--space-12);
+}
+
 /* Add a dark mode specific caret */
 @media (prefers-color-scheme: dark) {
   select.form-control {
@@ -515,6 +523,16 @@ select.form-control {
 
 [data-color-scheme="light"] select.form-control {
   background-image: var(--select-caret-light);
+}
+
+[data-color-scheme="dark"] select#difficulty,
+[data-color-scheme="light"] select#difficulty,
+select#difficulty {
+  background-image: none !important;
+  -webkit-appearance: menulist;
+  -moz-appearance: menulist;
+  appearance: menulist;
+  padding-right: var(--space-12);
 }
 
 .form-control:focus {
@@ -858,12 +876,18 @@ select.form-control {
 .typing-text {
     font-family: var(--font-family-mono);
     font-size: 18px;
-    line-height: 1.8;
-    letter-spacing: 0.02em;
+    line-height: 1.9;
+    letter-spacing: 0.015em;
     color: var(--color-text);
     user-select: none;
-    white-space: pre-wrap;
-    word-wrap: break-word;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+.typing-text .word {
+    display: inline-block;
+    white-space: nowrap;
 }
 
 .typing-text .char {

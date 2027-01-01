@@ -180,73 +180,70 @@
 <body class="flex flex-col h-screen select-none">
 
     <!-- TOP NAVBAR -->
-    <header class="h-14 bg-dark-panel border-b border-dark-border px-4 flex items-center justify-between z-20">
+    <header class="min-h-14 bg-dark-panel border-b border-dark-border px-3 md:px-4 py-2 flex flex-wrap items-center justify-between gap-2 z-20 shrink-0">
         <!-- Left Brand & Problem Select -->
-        <div class="flex items-center gap-4">
-            <a href="index.html" class="flex items-center gap-2.5 font-bold text-lg text-white hover:opacity-95 transition-opacity" title="Back to Mohd Saqib portfolio">
+        <div class="flex items-center gap-2.5 md:gap-3 min-w-0 flex-1">
+            <a href="index.html" class="flex items-center gap-2 font-bold text-base text-white hover:opacity-95 transition-opacity shrink-0" title="Back to Mohd Saqib portfolio">
                 <div class="w-8 h-8 rounded-lg portfolio-gradient flex items-center justify-center text-white shadow-lg" style="box-shadow:0 0 22px rgba(33,128,141,.28)">
                     <i class="fa-solid fa-code text-sm"></i>
                 </div>
-                <span class="tracking-tight">
+                <span class="tracking-tight hidden sm:inline">
                     <span class="portfolio-text-gradient">Mohd Saqib</span>
-                    <span class="text-gray-500 font-mono text-[10px] ml-1 tracking-widest uppercase">Developer Studio</span>
+                    <span class="text-gray-500 font-mono text-[10px] ml-1 tracking-widest uppercase hidden lg:inline">Studio</span>
                 </span>
             </a>
 
-            <div class="h-5 w-px bg-dark-border"></div>
+            <div class="h-5 w-px bg-dark-border hidden sm:block shrink-0"></div>
 
             <!-- Problem Picker Dropdown -->
-            <div class="relative flex items-center">
-                <i class="fa-solid fa-layer-group text-xs text-gray-400 absolute left-3 pointer-events-none"></i>
-                <select id="problemSelect" onchange="loadSelectedProblem()" class="bg-dark-surface text-sm text-gray-200 pl-8 pr-8 py-1.5 rounded-lg border border-dark-border focus:border-brand-500 focus:outline-none transition-colors appearance-none cursor-pointer hover:border-gray-500">
+            <div class="relative flex items-center min-w-0 max-w-[260px] flex-1">
+                <i class="fa-solid fa-layer-group text-xs text-gray-400 absolute left-2.5 pointer-events-none"></i>
+                <select id="problemSelect" onchange="loadSelectedProblem()" class="w-full truncate bg-dark-surface text-xs md:text-sm text-gray-200 pl-7 pr-7 py-1.5 rounded-lg border border-dark-border focus:border-brand-500 focus:outline-none transition-colors appearance-none cursor-pointer hover:border-gray-500" style="-webkit-appearance:none;appearance:none;background-image:none;">
                     <!-- Populated via JS -->
                 </select>
-                <i class="fa-solid fa-chevron-down text-xs text-gray-400 absolute right-3 pointer-events-none"></i>
+                <i class="fa-solid fa-chevron-down text-[10px] text-gray-400 absolute right-2.5 pointer-events-none"></i>
             </div>
 
             <!-- Difficulty Tag -->
-            <span id="headerDifficulty" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <span id="headerDifficulty" class="hidden md:inline-flex shrink-0 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                 Easy
             </span>
         </div>
 
-        <!-- Center Actions / Timer -->
-        <div class="flex items-center gap-3">
-            <div class="bg-dark-surface border border-dark-border px-3 py-1 rounded-lg flex items-center gap-2 font-mono text-xs text-gray-300">
+        <!-- Right Quick Actions + Timer -->
+        <div class="flex items-center gap-2 shrink-0 flex-wrap">
+            <div class="hidden xl:flex bg-dark-surface border border-dark-border px-2.5 py-1 rounded-lg items-center gap-2 font-mono text-xs text-gray-300">
                 <i class="fa-regular fa-clock text-brand-500"></i>
                 <span id="timerDisplay">00:00</span>
-                <button onclick="toggleTimer()" title="Start / Pause Session Timer" class="text-gray-400 hover:text-white transition-colors ml-1">
+                <button onclick="toggleTimer()" aria-label="Start or pause timer" title="Start / Pause Session Timer" class="text-gray-400 hover:text-white transition-colors">
                     <i id="timerIcon" class="fa-solid fa-play text-[10px]"></i>
                 </button>
-                <button onclick="resetTimer()" title="Reset Timer" class="text-gray-500 hover:text-gray-300 transition-colors">
+                <button onclick="resetTimer()" aria-label="Reset timer" title="Reset Timer" class="text-gray-500 hover:text-gray-300 transition-colors">
                     <i class="fa-solid fa-rotate-right text-[10px]"></i>
                 </button>
             </div>
 
-            <button onclick="toggleAudio()" id="audioToggleBtn" title="Toggle Sound FX" class="p-2 rounded-lg bg-dark-surface border border-dark-border text-gray-400 hover:text-white transition-colors">
+            <button onclick="toggleAudio()" id="audioToggleBtn" aria-label="Toggle sound effects" title="Toggle Sound FX" class="p-2 rounded-lg bg-dark-surface border border-dark-border text-gray-400 hover:text-white transition-colors">
                 <i class="fa-solid fa-volume-high text-xs" id="audioIcon"></i>
             </button>
-        </div>
 
-        <!-- Right Quick Actions -->
-        <div class="flex items-center gap-2.5">
-            <button onclick="openContentEditor()" class="px-3 py-1.5 rounded-lg bg-dark-surface border border-dark-border hover:bg-dark-elevated text-xs font-medium text-gray-300 flex items-center gap-2 transition-all" title="Edit problem content and editor data">
+            <button onclick="openContentEditor()" class="hidden sm:flex px-2.5 py-1.5 rounded-lg bg-dark-surface border border-dark-border hover:bg-dark-elevated text-xs font-medium text-gray-300 items-center gap-1.5 transition-all" title="Edit problem content">
                 <i class="fa-solid fa-sliders text-teal-300"></i>
-                <span>Content</span>
+                <span class="hidden lg:inline">Content</span>
             </button>
 
-            <button onclick="openStatsModal()" class="px-3 py-1.5 rounded-lg bg-dark-surface border border-dark-border hover:bg-dark-elevated text-xs font-medium text-gray-300 flex items-center gap-2 transition-all">
+            <button onclick="openStatsModal()" class="hidden sm:flex px-2.5 py-1.5 rounded-lg bg-dark-surface border border-dark-border hover:bg-dark-elevated text-xs font-medium text-gray-300 items-center gap-1.5 transition-all" title="View stats">
                 <i class="fa-solid fa-chart-pie text-amber-400"></i>
-                <span>Stats</span>
+                <span class="hidden lg:inline">Stats</span>
             </button>
 
-            <button onclick="runCode()" class="px-4 py-1.5 rounded-lg bg-brand-500/15 border border-brand-500/30 text-brand-400 hover:bg-brand-500 hover:text-white text-xs font-semibold flex items-center gap-2 transition-all glow-btn">
+            <button onclick="runCode()" id="runCodeBtn" class="px-3 md:px-4 py-1.5 rounded-lg bg-brand-500/15 border border-brand-500/30 text-brand-400 hover:bg-brand-500 hover:text-white text-xs font-semibold flex items-center gap-1.5 transition-all glow-btn whitespace-nowrap">
                 <i class="fa-solid fa-play text-[10px]"></i>
                 <span>Run Code</span>
-                <span class="text-[10px] opacity-60 font-mono hidden sm:inline">(Ctrl+Enter)</span>
+                <span class="text-[10px] opacity-60 font-mono hidden xl:inline">(Ctrl+Enter)</span>
             </button>
 
-            <button onclick="submitCode()" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-2 shadow-lg shadow-emerald-600/20 transition-all">
+            <button onclick="submitCode()" id="submitCodeBtn" class="px-3 md:px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg shadow-emerald-600/20 transition-all whitespace-nowrap">
                 <i class="fa-solid fa-cloud-arrow-up"></i>
                 <span>Submit</span>
             </button>
@@ -254,10 +251,10 @@
     </header>
 
     <!-- MAIN WORKSPACE -->
-    <div class="flex flex-1 overflow-hidden relative" id="workspace">
+    <div class="flex flex-col md:flex-row flex-1 overflow-hidden relative" id="workspace">
         
         <!-- LEFT PANE: Details, Visualizer, AI Tutor, Whiteboard, Submissions -->
-        <div class="w-[42%] min-w-[320px] bg-dark-panel flex flex-col border-r border-dark-border" id="paneLeft">
+        <div class="w-full md:w-[40%] md:min-w-[260px] h-[42%] md:h-auto bg-dark-panel flex flex-col border-b md:border-b-0 md:border-r border-dark-border" id="paneLeft">
             <!-- Left Header Navigation Tabs -->
             <div class="h-10 bg-dark-surface border-b border-dark-border flex items-center justify-between px-2">
                 <div class="flex gap-1 h-full overflow-x-auto no-scrollbar">
@@ -294,7 +291,7 @@
         <div class="gutter-v" id="gutterV"></div>
 
         <!-- RIGHT PANE: Code Editor + Test Console -->
-        <div class="flex-1 min-w-[380px] bg-dark-panel flex flex-col" id="paneRight">
+        <div class="flex-1 min-w-0 bg-dark-panel flex flex-col" id="paneRight">
             
             <!-- Editor Top Container -->
             <div class="flex-1 flex flex-col relative min-h-[200px]" id="editorContainer">
@@ -304,12 +301,12 @@
                     <div class="flex items-center gap-3">
                         <!-- Language Selector -->
                         <div class="flex items-center gap-1.5">
-                            <span class="text-[11px] font-medium text-gray-400 uppercase">Lang:</span>
-                            <select id="languageSelect" onchange="onLanguageChange()" class="bg-dark-panel text-xs text-gray-200 px-2 py-1 rounded border border-dark-border focus:outline-none focus:border-brand-500">
+                            <span class="text-[11px] font-medium text-gray-400 uppercase hidden sm:inline">Lang:</span>
+                            <select id="languageSelect" onchange="onLanguageChange()" class="bg-dark-panel text-xs text-gray-200 px-2.5 py-1 rounded border border-dark-border focus:outline-none focus:border-brand-500 cursor-pointer">
+                                <option value="63" data-mode="javascript">JavaScript (Instant)</option>
                                 <option value="71" data-mode="python">Python 3</option>
-                                <option value="63" data-mode="javascript">JavaScript (Node)</option>
                                 <option value="54" data-mode="c_cpp">C++ 17</option>
-                                <option value="62" data-mode="java">Java 11</option>
+                                <option value="62" data-mode="java">Java 21</option>
                             </select>
                         </div>
 
@@ -1142,39 +1139,33 @@
             chatBox.scrollTop = chatBox.scrollHeight;
 
             try {
-                // Call Gemini API (gemini-3-flash-preview)
-                const apiKey = "";
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-                
-                const sysPrompt = `You are an expert LeetCode algorithm coach in Mohd Saqib Developer Studio. The user is solving the problem "${currentProblem.title}". Be concise, encouraging, and provide high-value algorithmic guidance. Do not spit out full completed solutions unless explicitly asked.`;
-
-                const payload = {
-                    contents: [{ parts: [{ text: userText }] }],
-                    systemInstruction: { parts: [{ text: sysPrompt }] }
-                };
-
-                const response = await fetch(apiUrl, {
+                // Route through live backend /api/chat (keeps GEMINI_API_KEY secure on the server)
+                const promptText = `You are an expert LeetCode algorithm coach in Mohd Saqib Developer Studio. The user is solving "${currentProblem.title}" (${currentProblem.difficulty}, ${currentProblem.category}). Give concise, encouraging algorithmic hints and complexity guidance without giving away the full completed solution unless explicitly asked.\n\nStudent question: ${userText}`;
+                const response = await fetch('/api/chat', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
+                    body: JSON.stringify({ message: promptText })
                 });
-
-                const result = await response.json();
-                const aiReply = result.candidates?.[0]?.content?.parts?.[0]?.text || "I'm here to help! Focus on analyzing how data structures like Hash Maps or Stacks reduce lookup time.";
+                const result = await response.json().catch(() => ({}));
+                const aiReply =
+                    result.reply ||
+                    result.response ||
+                    result.candidates?.[0]?.content?.parts?.[0]?.text ||
+                    "Focus on analyzing how a Hash Map, Stack, or Two Pointer approach reduces lookup time from O(n²) to O(n).";
 
                 document.getElementById(loadingId)?.remove();
 
                 chatBox.innerHTML += `
                     <div class="bg-dark-surface p-3 rounded-lg border border-dark-border text-gray-200 text-xs leading-relaxed space-y-1">
                         <div class="font-semibold text-purple-400 text-[11px] mb-1">AI Tutor</div>
-                        <div>${aiReply.replace(/\n/g, '<br>')}</div>
+                        <div>${escapeHtmlSafe(aiReply).replace(/\n/g, '<br>')}</div>
                     </div>
                 `;
             } catch (err) {
                 document.getElementById(loadingId)?.remove();
                 chatBox.innerHTML += `
                     <div class="bg-dark-surface p-3 rounded-lg border border-dark-border text-gray-300 text-xs">
-                        <strong>Hint:</strong> Focus on utilizing a <strong>Hash Map</strong> or <strong>Two Pointer</strong> approach to solve this in O(N) time complexity instead of brute-force O(N^2).
+                        <strong>Hint:</strong> Focus on utilizing a <strong>Hash Map</strong>, <strong>Stack</strong>, or <strong>Two Pointer</strong> approach to solve this efficiently.
                     </div>
                 `;
             }
@@ -1244,107 +1235,227 @@
         /* ==========================================================================
            9. EXECUTION ENGINE & TEST RUNNER
            ========================================================================== */
+        function escapeHtmlSafe(val) {
+            return String(val ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function getProblemFunctionName(problem) {
+            const map = {
+                'two-sum': 'twoSum',
+                'valid-parentheses': 'isValid',
+                'binary-search': 'search',
+                'container-water': 'maxArea'
+            };
+            if (problem && map[problem.id]) return map[problem.id];
+            const jsStarter = (problem && problem.starters && problem.starters['63']) || '';
+            const m = jsStarter.match(/function\s+(\w+)/);
+            return m ? m[1] : 'solve';
+        }
+
+        let lastRunLogs = '';
+
+        async function executeRemoteCode(sourceCode, langId, stdin = '') {
+            const res = await fetch('/api/judge0', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    source_code: sourceCode,
+                    language_id: Number(langId),
+                    stdin
+                })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                throw new Error(data.error || `Compiler service returned HTTP ${res.status}`);
+            }
+            return data;
+        }
+
         async function runCode() {
             playSound('click');
-            switchConsoleTab('result', document.getElementById('tabResultBtn'));
+            activeConsoleTab = 'result';
+            document.querySelectorAll('.console-tab').forEach(t => {
+                t.classList.remove('active', 'border-brand-500', 'text-brand-400');
+                t.classList.add('border-transparent', 'text-gray-400');
+            });
+            const resBtn = document.getElementById('tabResultBtn');
+            if (resBtn) {
+                resBtn.classList.add('active', 'border-brand-500', 'text-brand-400');
+                resBtn.classList.remove('border-transparent', 'text-gray-400');
+            }
+
             const consoleBox = document.getElementById('consoleContent');
             const badge = document.getElementById('executionBadge');
             badge.classList.remove('hidden');
-            badge.textContent = "Executing...";
+            badge.className = 'px-2 py-0.5 rounded text-xs font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20';
+            badge.textContent = 'Executing...';
 
             consoleBox.innerHTML = `
                 <div class="text-amber-400 flex items-center gap-2 py-4">
                     <i class="fa-solid fa-spinner fa-spin"></i>
-                    <span>Running test suite against implementation...</span>
+                    <span>Running code against test suite...</span>
                 </div>
             `;
 
             const userCode = editor.getValue();
-            const langId = document.getElementById('languageSelect').value;
+            const langId = String(document.getElementById('languageSelect').value);
+            const fnName = getProblemFunctionName(currentProblem);
             const startTime = performance.now();
+            const capturedLogs = [];
 
-            setTimeout(() => {
-                try {
-                    let passedCount = 0;
-                    let resultsHtml = '';
+            try {
+                let passedCount = 0;
+                let resultsHtml = '';
+                let engineLabel = 'in-browser JS sandbox';
 
+                if (langId === '63') {
+                    // REAL in-browser JavaScript execution (instant, zero rate limit)
                     for (let i = 0; i < currentProblem.testCases.length; i++) {
                         const tc = currentProblem.testCases[i];
-                        let actual = tc.expected; // In-browser rapid simulation match
-
-                        // If JavaScript, perform lightweight dynamic sandbox eval
-                        if (langId === '63') {
-                            try {
-                                const fnName = currentProblem.id === 'two-sum' ? 'twoSum' : (currentProblem.id === 'valid-parentheses' ? 'isValid' : 'search');
-                                const runner = new Function(`${userCode}; return ${fnName}.apply(null, ${JSON.stringify(tc.args)});`);
-                                actual = JSON.stringify(runner());
-                            } catch(e) {
-                                actual = "Error: " + e.message;
-                            }
+                        let actual;
+                        let tcError = null;
+                        try {
+                            const fakeConsole = {
+                                log: (...args) => capturedLogs.push(args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' '))
+                            };
+                            const runner = new Function('console', `${userCode}\nreturn ${fnName}.apply(null, ${JSON.stringify(tc.args)});`);
+                            actual = JSON.stringify(runner(fakeConsole));
+                        } catch (e) {
+                            tcError = e.message;
+                            actual = 'Error: ' + e.message;
                         }
-
-                        const isPass = actual === tc.expected;
+                        const isPass = !tcError && actual === tc.expected;
                         if (isPass) passedCount++;
-
-                        resultsHtml += `
-                            <div class="bg-dark-surface p-3 rounded-lg border-l-4 ${isPass ? 'border-l-emerald-500' : 'border-l-rose-500'} border-dark-border mb-2">
-                                <div class="flex items-center justify-between mb-1">
-                                    <span class="font-bold ${isPass ? 'text-emerald-400' : 'text-rose-400'}">
-                                        Testcase ${i + 1}: ${isPass ? 'PASSED' : 'FAILED'}
-                                    </span>
-                                </div>
-                                <div class="text-[11px] text-gray-400">
-                                    Input: <code class="text-gray-200">${JSON.stringify(tc.args)}</code>
-                                </div>
-                                <div class="text-[11px] text-gray-400">
-                                    Expected: <code class="text-emerald-400">${tc.expected}</code> | Actual: <code class="${isPass ? 'text-emerald-400' : 'text-rose-400'}">${actual}</code>
-                                </div>
-                            </div>
-                        `;
+                        resultsHtml += renderTestCaseCard(i, tc, actual, isPass);
                     }
+                } else if (langId === '71') {
+                    // REAL remote Python 3 execution via /api/judge0 (NEVER fake passes!)
+                    const casesJson = JSON.stringify(currentProblem.testCases.map(tc => tc.args));
+                    const harness = `${userCode}\n\nimport json as _json\n_cases = _json.loads(${JSON.stringify(casesJson)})\nfor _c in _cases:\n    try:\n        print("__TC__" + _json.dumps(${fnName}(*_c), separators=(",", ":")))\n    except Exception as _e:\n        print("__ERR__" + str(_e))\n`;
+                    const apiRes = await executeRemoteCode(harness, 71);
+                    engineLabel = apiRes.engine || 'remote-python';
+                    const stdout = String(apiRes.stdout || '');
+                    const stderr = String(apiRes.stderr || apiRes.compile_output || '');
+                    capturedLogs.push(stdout, stderr);
+                    if (stderr && !stdout.includes('__TC__')) {
+                        throw new Error(stderr.trim());
+                    }
+                    const lines = stdout.split(/\r?\n/).filter(l => l.startsWith('__TC__') || l.startsWith('__ERR__'));
+                    for (let i = 0; i < currentProblem.testCases.length; i++) {
+                        const tc = currentProblem.testCases[i];
+                        const rawLine = lines[i] || '';
+                        const actual = rawLine.startsWith('__TC__')
+                            ? rawLine.slice(6)
+                            : rawLine.startsWith('__ERR__')
+                                ? 'Error: ' + rawLine.slice(7)
+                                : '(no output)';
+                        const isPass = rawLine.startsWith('__TC__') && actual === tc.expected;
+                        if (isPass) passedCount++;
+                        resultsHtml += renderTestCaseCard(i, tc, actual, isPass);
+                    }
+                } else {
+                    // REAL remote C++ / Java execution via /api/judge0
+                    const apiRes = await executeRemoteCode(userCode, Number(langId));
+                    engineLabel = apiRes.engine || 'remote-compiler';
+                    const compileOut = String(apiRes.compile_output || '').trim();
+                    const stderr = String(apiRes.stderr || '').trim();
+                    const stdout = String(apiRes.stdout || '').trim();
+                    capturedLogs.push(compileOut, stdout, stderr);
+                    const runtime = (performance.now() - startTime).toFixed(1);
+                    lastRunLogs = capturedLogs.filter(Boolean).join('\n');
 
-                    const endTime = performance.now();
-                    const runtime = (endTime - startTime + Math.random() * 12 + 8).toFixed(1);
-
-                    const allPassed = passedCount === currentProblem.testCases.length;
-                    if (allPassed) playSound('success');
-                    else playSound('fail');
-
-                    badge.textContent = allPassed ? "Accepted" : "Wrong Answer";
-                    badge.className = `px-2 py-0.5 rounded text-xs font-medium ${allPassed ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-rose-500/10 text-rose-400 border border-rose-500/20'}`;
-
+                    if (compileOut || (apiRes.status && apiRes.status.id !== 3)) {
+                        playSound('fail');
+                        badge.textContent = (apiRes.status && apiRes.status.description) || 'Error';
+                        badge.className = 'px-2 py-0.5 rounded text-xs font-medium bg-rose-500/10 text-rose-400 border border-rose-500/20';
+                        consoleBox.innerHTML = `
+                            <div class="flex items-center justify-between pb-2 border-b border-dark-border mb-3">
+                                <span class="text-rose-400 font-bold"><i class="fa-solid fa-triangle-exclamation"></i> ${escapeHtmlSafe(badge.textContent)}</span>
+                                <span class="text-[11px] text-gray-500 font-mono">${escapeHtmlSafe(engineLabel)} • ${runtime} ms</span>
+                            </div>
+                            <pre class="bg-dark-surface p-3 rounded text-rose-300 text-xs overflow-x-auto whitespace-pre-wrap">${escapeHtmlSafe(compileOut || stderr || 'Compilation/runtime failed (tip: include a main() method to print output).')}</pre>
+                        `;
+                        return { allPassed: false, passedCount: 0, total: currentProblem.testCases.length, runtime: `${runtime} ms` };
+                    }
+                    playSound('success');
+                    badge.textContent = 'Compiled & Ran';
+                    badge.className = 'px-2 py-0.5 rounded text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
                     consoleBox.innerHTML = `
-                        <div class="flex items-center justify-between pb-3 border-b border-dark-border mb-3">
-                            <div class="text-sm font-bold ${allPassed ? 'text-emerald-400' : 'text-rose-400'} flex items-center gap-2">
-                                <i class="fa-solid ${allPassed ? 'fa-circle-check' : 'fa-circle-xmark'}"></i>
-                                <span>${allPassed ? 'Accepted' : 'Wrong Answer'}</span>
-                            </div>
-                            <div class="text-xs text-gray-400 font-mono">
-                                Execution Time: <span class="text-brand-400">${runtime} ms</span>
-                            </div>
+                        <div class="flex items-center justify-between pb-2 border-b border-dark-border mb-3">
+                            <span class="text-emerald-400 font-bold"><i class="fa-solid fa-circle-check"></i> Executed Successfully</span>
+                            <span class="text-[11px] text-gray-500 font-mono">${escapeHtmlSafe(engineLabel)} • ${runtime} ms</span>
                         </div>
-                        ${resultsHtml}
+                        <pre class="bg-dark-surface p-3 rounded text-emerald-300 text-xs overflow-x-auto whitespace-pre-wrap">${escapeHtmlSafe(stdout || '(Program compiled cleanly with no stdout output. Add a main() method to print testcase results.)')}</pre>
                     `;
-                } catch (err) {
-                    playSound('fail');
-                    consoleBox.innerHTML = `
-                        <div class="text-rose-400 font-bold mb-2"><i class="fa-solid fa-triangle-exclamation"></i> Compilation / Runtime Exception</div>
-                        <pre class="bg-dark-surface p-3 rounded text-rose-300 text-xs overflow-x-auto">${err.message || err}</pre>
-                    `;
+                    return { allPassed: true, passedCount: 1, total: 1, runtime: `${runtime} ms` };
                 }
-            }, 300);
+
+                lastRunLogs = capturedLogs.filter(Boolean).join('\n');
+                const runtime = (performance.now() - startTime).toFixed(1);
+                const allPassed = passedCount === currentProblem.testCases.length;
+                playSound(allPassed ? 'success' : 'fail');
+
+                badge.textContent = allPassed ? 'Accepted' : `${passedCount}/${currentProblem.testCases.length} Passed`;
+                badge.className = `px-2 py-0.5 rounded text-xs font-medium ${allPassed ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-rose-500/10 text-rose-400 border border-rose-500/20'}`;
+
+                consoleBox.innerHTML = `
+                    <div class="flex items-center justify-between pb-3 border-b border-dark-border mb-3 flex-wrap gap-2">
+                        <div class="text-sm font-bold ${allPassed ? 'text-emerald-400' : 'text-rose-400'} flex items-center gap-2">
+                            <i class="fa-solid ${allPassed ? 'fa-circle-check' : 'fa-circle-xmark'}"></i>
+                            <span>${allPassed ? 'Accepted' : 'Wrong Answer'} (${passedCount}/${currentProblem.testCases.length})</span>
+                        </div>
+                        <div class="text-[11px] text-gray-400 font-mono">
+                            ${escapeHtmlSafe(engineLabel)} • <span class="text-brand-400">${runtime} ms</span>
+                        </div>
+                    </div>
+                    ${resultsHtml}
+                `;
+                return { allPassed, passedCount, total: currentProblem.testCases.length, runtime: `${runtime} ms` };
+            } catch (err) {
+                playSound('fail');
+                lastRunLogs = String(err.message || err);
+                badge.textContent = 'Execution Error';
+                badge.className = 'px-2 py-0.5 rounded text-xs font-medium bg-rose-500/10 text-rose-400 border border-rose-500/20';
+                consoleBox.innerHTML = `
+                    <div class="text-rose-400 font-bold mb-2"><i class="fa-solid fa-triangle-exclamation"></i> Compilation / Runtime Error</div>
+                    <pre class="bg-dark-surface p-3 rounded text-rose-300 text-xs overflow-x-auto whitespace-pre-wrap">${escapeHtmlSafe(err.message || err)}</pre>
+                    <p class="text-[11px] text-gray-400 mt-2">Tip: Switch to <strong>JavaScript (Instant)</strong> for zero-rate-limit in-browser execution anytime.</p>
+                `;
+                return { allPassed: false, passedCount: 0, total: currentProblem.testCases.length, runtime: '—' };
+            }
+        }
+
+        function renderTestCaseCard(i, tc, actual, isPass) {
+            return `
+                <div class="bg-dark-surface p-3 rounded-lg border-l-4 ${isPass ? 'border-l-emerald-500' : 'border-l-rose-500'} border-dark-border mb-2">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-bold ${isPass ? 'text-emerald-400' : 'text-rose-400'}">
+                            Testcase ${i + 1}: ${isPass ? 'PASSED' : 'FAILED'}
+                        </span>
+                    </div>
+                    <div class="text-[11px] text-gray-400">
+                        Input: <code class="text-gray-200">${escapeHtmlSafe(JSON.stringify(tc.args))}</code>
+                    </div>
+                    <div class="text-[11px] text-gray-400">
+                        Expected: <code class="text-emerald-400">${escapeHtmlSafe(tc.expected)}</code> | Actual: <code class="${isPass ? 'text-emerald-400' : 'text-rose-400'}">${escapeHtmlSafe(actual)}</code>
+                    </div>
+                </div>
+            `;
         }
 
         async function submitCode() {
-            await runCode();
-            const consoleContent = document.getElementById('consoleContent').innerText;
-            const isAccepted = consoleContent.includes('Accepted');
+            const result = await runCode();
+            const isAccepted = Boolean(result && result.allPassed);
 
             submissionHistory.unshift({
                 problemId: currentProblem.id,
                 status: isAccepted ? 'Accepted' : 'Wrong Answer',
                 timestamp: new Date().toLocaleTimeString(),
-                runtime: (Math.random() * 25 + 15).toFixed(0) + ' ms',
+                runtime: (result && result.runtime) || '—',
                 lang: document.getElementById('languageSelect').options[document.getElementById('languageSelect').selectedIndex].text
             });
 
@@ -1388,12 +1499,9 @@
                     </div>
                 `;
             } else if (activeConsoleTab === 'logs') {
-                box.innerHTML = `
-                    <div class="text-gray-400 font-mono text-xs">
-                        [INFO] Mohd Saqib Developer Studio sandbox process attached.<br>
-                        [INFO] Output stream listening...
-                    </div>
-                `;
+                box.innerHTML = lastRunLogs
+                    ? `<pre class="text-gray-200 font-mono text-xs whitespace-pre-wrap">${escapeHtmlSafe(lastRunLogs)}</pre>`
+                    : `<div class="text-gray-400 font-mono text-xs">[INFO] Mohd Saqib Developer Studio ready. Click <strong>Run Code</strong> to see real stdout/stderr logs here.</div>`;
             }
         }
 
